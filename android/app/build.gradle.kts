@@ -15,10 +15,13 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "org.aepyornis.app"
-    compileSdk = 36
-    compileSdkExtension = 19
+    compileSdk = 37
     // ndkVersion = flutter.ndkVersion
     ndkVersion = "28.2.13676358"
+
+    buildFeatures {
+        resValues = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -27,8 +30,10 @@ android {
         isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        }
     }
 
     defaultConfig {

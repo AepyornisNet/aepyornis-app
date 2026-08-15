@@ -502,6 +502,7 @@ class _FeedPostItemState extends State<_FeedPostItem> {
                     child: WorkoutDetailMap(
                       workout: workout,
                       mapPadding: const EdgeInsets.all(20),
+                      interactive: false,
                     ),
                   ),
                 ),

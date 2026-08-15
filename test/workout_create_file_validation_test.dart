@@ -1,3 +1,4 @@
+import 'package:aepyornis_app/data/services/app_platform_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:aepyornis_app/ui/workout/create/view_models/workout_create_viewmodel.dart';
@@ -26,18 +27,18 @@ void main() {
   group('WorkoutCreateViewModel File Validation', () {
     test('isSupportedFile correctly identifies allowed file extensions', () {
       final validFiles = [
-        PlatformFile(name: 'activity.fit', size: 100),
-        PlatformFile(name: 'track.GPX', size: 100),
-        PlatformFile(name: 'workout.tcx', size: 100),
-        PlatformFile(name: 'data.ftb', size: 100),
-        PlatformFile(name: 'archive.zip', size: 100),
+        AppPlatformFile(name: 'activity.fit', size: 100),
+        AppPlatformFile(name: 'track.GPX', size: 100),
+        AppPlatformFile(name: 'workout.tcx', size: 100),
+        AppPlatformFile(name: 'data.ftb', size: 100),
+        AppPlatformFile(name: 'archive.zip', size: 100),
       ];
 
       final invalidFiles = [
-        PlatformFile(name: 'document.pdf', size: 100),
-        PlatformFile(name: 'image.png', size: 100),
-        PlatformFile(name: 'notes.txt', size: 100),
-        PlatformFile(name: 'video.mp4', size: 100),
+        AppPlatformFile(name: 'document.pdf', size: 100),
+        AppPlatformFile(name: 'image.png', size: 100),
+        AppPlatformFile(name: 'notes.txt', size: 100),
+        AppPlatformFile(name: 'video.mp4', size: 100),
       ];
 
       for (final file in validFiles) {
@@ -57,8 +58,8 @@ void main() {
       );
 
       final mixedFiles = [
-        PlatformFile(name: 'run.fit', size: 100),
-        PlatformFile(name: 'bad.pdf', size: 100),
+        AppPlatformFile(name: 'run.fit', size: 100),
+        AppPlatformFile(name: 'bad.pdf', size: 100),
       ];
 
       vm.addFiles(mixedFiles);
@@ -76,7 +77,7 @@ void main() {
       );
 
       final invalidFiles = [
-        PlatformFile(name: 'unsupported.docx', size: 100),
+        AppPlatformFile(name: 'unsupported.docx', size: 100),
       ];
 
       vm.addFiles(invalidFiles);

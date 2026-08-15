@@ -28,7 +28,9 @@ mixin _$Profile {
       get preferredUnits; /* Whether social sharing buttons are disabled when viewing a workout */
   @JsonKey(name: "socials_disabled")
   bool get socialsDisabled; /* The user's preferred color scheme */
-  String get theme; /* The user's preferred timezone */
+  String get theme; /* The user's preferred map style/theme */
+  @JsonKey(name: "map_theme")
+  String? get mapTheme; /* The user's preferred timezone */
   String get timezone; /* What workout type of totals to show */
   @JsonKey(name: "totals_show")
   WorkoutType? get totalsShow; /* The ID of the user who owns this profile */
@@ -68,6 +70,8 @@ mixin _$Profile {
             (identical(other.socialsDisabled, socialsDisabled) ||
                 other.socialsDisabled == socialsDisabled) &&
             (identical(other.theme, theme) || other.theme == theme) &&
+            (identical(other.mapTheme, mapTheme) ||
+                other.mapTheme == mapTheme) &&
             (identical(other.timezone, timezone) ||
                 other.timezone == timezone) &&
             (identical(other.totalsShow, totalsShow) ||
@@ -89,13 +93,14 @@ mixin _$Profile {
       preferredUnits,
       socialsDisabled,
       theme,
+      mapTheme,
       timezone,
       totalsShow,
       userID);
 
   @override
   String toString() {
-    return 'Profile(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, apiActive: $apiActive, autoImportDirectory: $autoImportDirectory, language: $language, preferFullDate: $preferFullDate, preferredUnits: $preferredUnits, socialsDisabled: $socialsDisabled, theme: $theme, timezone: $timezone, totalsShow: $totalsShow, userID: $userID)';
+    return 'Profile(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, apiActive: $apiActive, autoImportDirectory: $autoImportDirectory, language: $language, preferFullDate: $preferFullDate, preferredUnits: $preferredUnits, socialsDisabled: $socialsDisabled, theme: $theme, mapTheme: $mapTheme, timezone: $timezone, totalsShow: $totalsShow, userID: $userID)';
   }
 }
 
@@ -115,6 +120,7 @@ abstract mixin class $ProfileCopyWith<$Res> {
       UserPreferredUnits? preferredUnits,
       @JsonKey(name: "socials_disabled") bool socialsDisabled,
       String theme,
+      @JsonKey(name: "map_theme") String? mapTheme,
       String timezone,
       @JsonKey(name: "totals_show") WorkoutType? totalsShow,
       @JsonKey(name: "userID") int? userID});
@@ -144,6 +150,7 @@ class _$ProfileCopyWithImpl<$Res> implements $ProfileCopyWith<$Res> {
     Object? preferredUnits = freezed,
     Object? socialsDisabled = null,
     Object? theme = null,
+    Object? mapTheme = freezed,
     Object? timezone = null,
     Object? totalsShow = freezed,
     Object? userID = freezed,
@@ -189,6 +196,10 @@ class _$ProfileCopyWithImpl<$Res> implements $ProfileCopyWith<$Res> {
           ? _self.theme
           : theme // ignore: cast_nullable_to_non_nullable
               as String,
+      mapTheme: freezed == mapTheme
+          ? _self.mapTheme
+          : mapTheme // ignore: cast_nullable_to_non_nullable
+              as String?,
       timezone: null == timezone
           ? _self.timezone
           : timezone // ignore: cast_nullable_to_non_nullable
@@ -323,6 +334,7 @@ extension ProfilePatterns on Profile {
             UserPreferredUnits? preferredUnits,
             @JsonKey(name: "socials_disabled") bool socialsDisabled,
             String theme,
+            @JsonKey(name: "map_theme") String? mapTheme,
             String timezone,
             @JsonKey(name: "totals_show") WorkoutType? totalsShow,
             @JsonKey(name: "userID") int? userID)?
@@ -343,6 +355,7 @@ extension ProfilePatterns on Profile {
             _that.preferredUnits,
             _that.socialsDisabled,
             _that.theme,
+            _that.mapTheme,
             _that.timezone,
             _that.totalsShow,
             _that.userID);
@@ -377,6 +390,7 @@ extension ProfilePatterns on Profile {
             UserPreferredUnits? preferredUnits,
             @JsonKey(name: "socials_disabled") bool socialsDisabled,
             String theme,
+            @JsonKey(name: "map_theme") String? mapTheme,
             String timezone,
             @JsonKey(name: "totals_show") WorkoutType? totalsShow,
             @JsonKey(name: "userID") int? userID)
@@ -396,6 +410,7 @@ extension ProfilePatterns on Profile {
             _that.preferredUnits,
             _that.socialsDisabled,
             _that.theme,
+            _that.mapTheme,
             _that.timezone,
             _that.totalsShow,
             _that.userID);
@@ -429,6 +444,7 @@ extension ProfilePatterns on Profile {
             UserPreferredUnits? preferredUnits,
             @JsonKey(name: "socials_disabled") bool socialsDisabled,
             String theme,
+            @JsonKey(name: "map_theme") String? mapTheme,
             String timezone,
             @JsonKey(name: "totals_show") WorkoutType? totalsShow,
             @JsonKey(name: "userID") int? userID)?
@@ -448,6 +464,7 @@ extension ProfilePatterns on Profile {
             _that.preferredUnits,
             _that.socialsDisabled,
             _that.theme,
+            _that.mapTheme,
             _that.timezone,
             _that.totalsShow,
             _that.userID);
@@ -471,6 +488,7 @@ class _Profile implements Profile {
       this.preferredUnits,
       @JsonKey(name: "socials_disabled") this.socialsDisabled = false,
       this.theme = "system",
+      @JsonKey(name: "map_theme") this.mapTheme,
       this.timezone = "UTC",
       @JsonKey(name: "totals_show") this.totalsShow,
       @JsonKey(name: "userID") this.userID});
@@ -510,6 +528,10 @@ class _Profile implements Profile {
   @override
   @JsonKey()
   final String theme;
+/* The user's preferred map style/theme */
+  @override
+  @JsonKey(name: "map_theme")
+  final String? mapTheme;
 /* The user's preferred timezone */
   @override
   @JsonKey()
@@ -561,6 +583,8 @@ class _Profile implements Profile {
             (identical(other.socialsDisabled, socialsDisabled) ||
                 other.socialsDisabled == socialsDisabled) &&
             (identical(other.theme, theme) || other.theme == theme) &&
+            (identical(other.mapTheme, mapTheme) ||
+                other.mapTheme == mapTheme) &&
             (identical(other.timezone, timezone) ||
                 other.timezone == timezone) &&
             (identical(other.totalsShow, totalsShow) ||
@@ -582,13 +606,14 @@ class _Profile implements Profile {
       preferredUnits,
       socialsDisabled,
       theme,
+      mapTheme,
       timezone,
       totalsShow,
       userID);
 
   @override
   String toString() {
-    return 'Profile(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, apiActive: $apiActive, autoImportDirectory: $autoImportDirectory, language: $language, preferFullDate: $preferFullDate, preferredUnits: $preferredUnits, socialsDisabled: $socialsDisabled, theme: $theme, timezone: $timezone, totalsShow: $totalsShow, userID: $userID)';
+    return 'Profile(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, apiActive: $apiActive, autoImportDirectory: $autoImportDirectory, language: $language, preferFullDate: $preferFullDate, preferredUnits: $preferredUnits, socialsDisabled: $socialsDisabled, theme: $theme, mapTheme: $mapTheme, timezone: $timezone, totalsShow: $totalsShow, userID: $userID)';
   }
 }
 
@@ -609,6 +634,7 @@ abstract mixin class _$ProfileCopyWith<$Res> implements $ProfileCopyWith<$Res> {
       UserPreferredUnits? preferredUnits,
       @JsonKey(name: "socials_disabled") bool socialsDisabled,
       String theme,
+      @JsonKey(name: "map_theme") String? mapTheme,
       String timezone,
       @JsonKey(name: "totals_show") WorkoutType? totalsShow,
       @JsonKey(name: "userID") int? userID});
@@ -639,6 +665,7 @@ class __$ProfileCopyWithImpl<$Res> implements _$ProfileCopyWith<$Res> {
     Object? preferredUnits = freezed,
     Object? socialsDisabled = null,
     Object? theme = null,
+    Object? mapTheme = freezed,
     Object? timezone = null,
     Object? totalsShow = freezed,
     Object? userID = freezed,
@@ -684,6 +711,10 @@ class __$ProfileCopyWithImpl<$Res> implements _$ProfileCopyWith<$Res> {
           ? _self.theme
           : theme // ignore: cast_nullable_to_non_nullable
               as String,
+      mapTheme: freezed == mapTheme
+          ? _self.mapTheme
+          : mapTheme // ignore: cast_nullable_to_non_nullable
+              as String?,
       timezone: null == timezone
           ? _self.timezone
           : timezone // ignore: cast_nullable_to_non_nullable

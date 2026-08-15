@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:aepyornis_app/data/services/app_platform_file.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:receive_sharing_intent/receive_sharing_intent.dart';
@@ -39,7 +40,7 @@ class ShareIntentService extends ChangeNotifier {
 
     final platformFiles = sharedFiles.map((file) {
       final name = file.path.split('/').last.split('\\').last;
-      return PlatformFile(
+      return AppPlatformFile(
         path: file.path,
         name: name,
         size: 0,

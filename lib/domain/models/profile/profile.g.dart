@@ -20,6 +20,7 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
               json['preferredUnits'] as Map<String, dynamic>),
       socialsDisabled: json['socials_disabled'] as bool? ?? false,
       theme: json['theme'] as String? ?? "system",
+      mapTheme: json['map_theme'] as String?,
       timezone: json['timezone'] as String? ?? "UTC",
       totalsShow: json['totals_show'] == null
           ? null
@@ -38,6 +39,7 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
       'preferredUnits': instance.preferredUnits,
       'socials_disabled': instance.socialsDisabled,
       'theme': instance.theme,
+      'map_theme': instance.mapTheme,
       'timezone': instance.timezone,
       'totals_show': instance.totalsShow,
       'userID': instance.userID,

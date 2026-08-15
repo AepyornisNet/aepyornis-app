@@ -629,20 +629,21 @@ class ApiClient {
       request.headers.addAll(headers);
 
       for (final file in files) {
-        if (file.bytes != null) {
-          request.files.add(
-            http.MultipartFile.fromBytes(
-              'file',
-              file.bytes!,
-              filename: file.name,
-              contentType: MediaType('application', 'octet-stream'),
-            ),
-          );
-        } else if (file.path != null) {
+        if (file.path != null && file.path!.isNotEmpty) {
           request.files.add(
             await http.MultipartFile.fromPath(
               'file',
               file.path!,
+              filename: file.name,
+              contentType: MediaType('application', 'octet-stream'),
+            ),
+          );
+        } else {
+          final bytes = await file.readAsBytes();
+          request.files.add(
+            http.MultipartFile.fromBytes(
+              'file',
+              bytes,
               filename: file.name,
               contentType: MediaType('application', 'octet-stream'),
             ),

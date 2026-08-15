@@ -213,10 +213,9 @@ class WorkoutCreateViewModel extends ChangeNotifier {
   }
 
   static bool isSupportedFile(PlatformFile file) {
-    final ext = file.extension?.toLowerCase() ??
-        (file.name.contains('.')
-            ? file.name.split('.').last.toLowerCase()
-            : '');
+    final ext = file.name.contains('.')
+        ? file.name.split('.').last.toLowerCase()
+        : '';
     return supportedExtensions.contains(ext);
   }
 
@@ -255,14 +254,13 @@ class WorkoutCreateViewModel extends ChangeNotifier {
 
   Future<void> pickFiles() async {
     try {
-      final result = await FilePicker.pickFiles(
-        allowMultiple: true,
+      final files = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: supportedExtensions,
       );
 
-      if (result != null && result.files.isNotEmpty) {
-        addFiles(result.files);
+      if (files.isNotEmpty) {
+        addFiles(files);
       }
     } catch (e) {
       _errorMessage = 'Failed to pick files: $e';

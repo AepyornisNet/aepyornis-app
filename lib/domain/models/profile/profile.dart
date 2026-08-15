@@ -35,6 +35,9 @@ abstract class Profile with _$Profile {
     /* The user's preferred color scheme */
     @Default("system") String theme,
 
+    /* The user's preferred map style/theme */
+    @JsonKey(name: "map_theme") String? mapTheme,
+
     /* The user's preferred timezone */
     @Default("UTC") String timezone,
 
@@ -53,6 +56,15 @@ Map<String, dynamic> _normalizeProfileJson(Map<String, dynamic> json) {
   final normalized = Map<String, dynamic>.from(json);
   if (!normalized.containsKey('userID') && json.containsKey('user_id')) {
     normalized['userID'] = json['user_id'];
+  }
+  if (!normalized.containsKey('map_theme') && json.containsKey('mapTheme')) {
+    normalized['map_theme'] = json['mapTheme'];
+  }
+  if (!normalized.containsKey('map_theme') && json.containsKey('map_style')) {
+    normalized['map_theme'] = json['map_style'];
+  }
+  if (!normalized.containsKey('map_theme') && json.containsKey('mapStyle')) {
+    normalized['map_theme'] = json['mapStyle'];
   }
   if (normalized['preferredUnits'] == null ||
       normalized['preferredUnits'] is! Map<String, dynamic>) {
