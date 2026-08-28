@@ -465,42 +465,42 @@ packages:
     dependency: "direct main"
     description:
       name: health_connector
-      sha256: "9e9cef0297dd036e886f74944120ac39e3c2ca0b804a192ff5fb4186d300bede"
+      sha256: e582adf2030dce855a2a8b688c0cfea149560bd509717f4de0246576e2337a5d
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.4"
+    version: "3.10.0"
   health_connector_core:
     dependency: transitive
     description:
       name: health_connector_core
-      sha256: "8a2aa99574dcd8868447af7ab16dc9a26caba48a194e8141e6f6e54f7848f82d"
+      sha256: "08f92bd2ae2be2186c439b6f6e1661a459680b311cc546b3c7097dfac18ec204"
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.2"
+    version: "3.9.3"
   health_connector_hc_android:
     dependency: transitive
     description:
       name: health_connector_hc_android
-      sha256: "063023a7ee4ec2acb4e2d4166de68df145ddaaa58e67d251926f22eed28a306c"
+      sha256: "2b5cb6d0a161267cefc99fc0a25f55b2bb6c2d20d16e1f97e3278e9e0f3c1912"
       url: "https://pub.dev"
     source: hosted
-    version: "3.6.2"
+    version: "3.7.0"
   health_connector_hk_ios:
     dependency: transitive
     description:
       name: health_connector_hk_ios
-      sha256: "12e958e5481c493319a1972460be369f38ac494d103359fc09ba121b46f5d6eb"
+      sha256: b14f570c1add37edabdc2ae5dc58a242449660be69f53b8d5dc8b0c2e1af9058
       url: "https://pub.dev"
     source: hosted
-    version: "3.9.2"
+    version: "3.9.4"
   health_connector_logger:
     dependency: transitive
     description:
       name: health_connector_logger
-      sha256: eb5bf901502329c216d8ac8f2f16fb5a6c2a2725431651293cf96b74005a022b
+      sha256: "031be7bb55bf219450322fb654cb91ca5bd2c6d69f6fc0f9e96486b5c9e5d2a3"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.0"
+    version: "4.0.1"
   hooks:
     dependency: transitive
     description:
