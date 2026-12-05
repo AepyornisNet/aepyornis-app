@@ -140,7 +140,8 @@ void main() {
       expect(resolvedUrl, AppMapTheme.darkStyle);
     });
 
-    testWidgets('resolveStyleUrl falls back to user theme if map_theme is not set',
+    testWidgets(
+        'resolveStyleUrl falls back to user theme if map_theme is not set',
         (tester) async {
       final fakeAuth = FakeAuthRepository(
         user: const User(

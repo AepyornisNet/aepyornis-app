@@ -164,7 +164,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: _knownServers
                             .map(
                               (server) => ActionChip(
-                                avatar: const Icon(Icons.dns_outlined, size: 16),
+                                avatar:
+                                    const Icon(Icons.dns_outlined, size: 16),
                                 label: Text(server),
                                 onPressed: _isSubmitting
                                     ? null
@@ -243,8 +244,7 @@ class _LoginScreenState extends State<LoginScreen> {
     setState(() {
       _isSubmitting = false;
     });
-    final message =
-        commandError.error.toString().replaceAll('Exception: ', '');
+    final message = commandError.error.toString().replaceAll('Exception: ', '');
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(message.isNotEmpty

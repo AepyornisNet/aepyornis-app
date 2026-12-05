@@ -97,8 +97,7 @@ class AuthStorageService {
 
   Future<OAuthClientRegistration?> getClientRegistration(
       String serverUrl) async {
-    final raw =
-        await _store.read(key: _serverKey(_clientPrefix, serverUrl));
+    final raw = await _store.read(key: _serverKey(_clientPrefix, serverUrl));
     if (raw == null || raw.isEmpty) {
       return null;
     }
@@ -126,8 +125,7 @@ class AuthStorageService {
   }
 
   Future<AuthTokens?> getTokens(String serverUrl) async {
-    final raw =
-        await _store.read(key: _serverKey(_tokensPrefix, serverUrl));
+    final raw = await _store.read(key: _serverKey(_tokensPrefix, serverUrl));
     if (raw == null || raw.isEmpty) {
       return null;
     }

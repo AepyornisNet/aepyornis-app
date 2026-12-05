@@ -262,8 +262,7 @@ void main() {
       expect(equipmentCalls, 2);
       expect(notificationsCalls, 2);
 
-      final updatedTokens =
-          await storage.getTokens('https://fit.example.com');
+      final updatedTokens = await storage.getTokens('https://fit.example.com');
       expect(updatedTokens?.accessToken, 'fresh_access');
       expect(updatedTokens?.refreshToken, 'refresh_v2');
     });
@@ -338,7 +337,8 @@ void main() {
       expect(await authRepo.isAuthenticated, isFalse);
     });
 
-    test('invalid_grant on refresh clears tokens and transitions to unauthenticated',
+    test(
+        'invalid_grant on refresh clears tokens and transitions to unauthenticated',
         () async {
       final store = InMemorySecureStore();
       final storage = AuthStorageService(store: store);
@@ -434,8 +434,7 @@ void main() {
       });
 
       final oauth = OAuthService(storage: storage, httpClient: mockHttp);
-      final metadata =
-          await oauth.discoverServer('http://192.168.178.93:8080');
+      final metadata = await oauth.discoverServer('http://192.168.178.93:8080');
       expect(metadata.registrationEndpoint,
           'http://192.168.178.93:8080/oauth/register');
 

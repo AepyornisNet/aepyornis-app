@@ -264,21 +264,19 @@ class OAuthService {
     required String code,
     required String codeVerifier,
   }) async {
-    final response = await _httpClient
-        .post(
-          Uri.parse(registration.metadata.tokenEndpoint),
-          headers: {
-            HttpHeaders.contentTypeHeader: 'application/x-www-form-urlencoded',
-          },
-          body: {
-            'grant_type': 'authorization_code',
-            'code': code,
-            'redirect_uri': registration.redirectUri,
-            'client_id': registration.clientId,
-            'code_verifier': codeVerifier,
-          },
-        )
-        .timeout(_requestTimeout);
+    final response = await _httpClient.post(
+      Uri.parse(registration.metadata.tokenEndpoint),
+      headers: {
+        HttpHeaders.contentTypeHeader: 'application/x-www-form-urlencoded',
+      },
+      body: {
+        'grant_type': 'authorization_code',
+        'code': code,
+        'redirect_uri': registration.redirectUri,
+        'client_id': registration.clientId,
+        'code_verifier': codeVerifier,
+      },
+    ).timeout(_requestTimeout);
 
     if (response.statusCode != 200) {
       final errorCode = _extractOAuthError(response.bodyBytes);
@@ -325,19 +323,17 @@ class OAuthService {
       throw OAuthInvalidGrantException('No stored OAuth session');
     }
 
-    final response = await _httpClient
-        .post(
-          Uri.parse(registration.metadata.tokenEndpoint),
-          headers: {
-            HttpHeaders.contentTypeHeader: 'application/x-www-form-urlencoded',
-          },
-          body: {
-            'grant_type': 'refresh_token',
-            'refresh_token': tokens.refreshToken,
-            'client_id': registration.clientId,
-          },
-        )
-        .timeout(_requestTimeout);
+    final response = await _httpClient.post(
+      Uri.parse(registration.metadata.tokenEndpoint),
+      headers: {
+        HttpHeaders.contentTypeHeader: 'application/x-www-form-urlencoded',
+      },
+      body: {
+        'grant_type': 'refresh_token',
+        'refresh_token': tokens.refreshToken,
+        'client_id': registration.clientId,
+      },
+    ).timeout(_requestTimeout);
 
     if (response.statusCode == 200) {
       final newTokens = _parseTokenResponse(

@@ -62,7 +62,8 @@ class AuthRepositoryRemote extends AuthRepository {
     if (tokens.expiresAt
         .isBefore(DateTime.now().add(const Duration(seconds: 30)))) {
       try {
-        final refreshed = await _oauthService.refreshAccessToken(serverUrl: url);
+        final refreshed =
+            await _oauthService.refreshAccessToken(serverUrl: url);
         _authToken = refreshed.accessToken;
       } on OAuthInvalidGrantException {
         _clearInMemorySession();
