@@ -9,7 +9,11 @@ import '../data/repositories/workout/workout_repository.dart';
 import '../data/repositories/workout/workout_repository_remote.dart';
 import '../data/services/api/api_client.dart';
 import '../data/services/auth_storage_service.dart';
+import '../data/services/background_sync_service.dart';
+import '../data/services/garmin/garmin_connect_service.dart';
+import '../data/services/garmin/garmin_storage_service.dart';
 import '../data/services/health_connect/health_connect_service.dart';
+import '../data/services/measurement_sync_service.dart';
 import '../data/services/oauth_service.dart';
 import '../data/services/share_intent_service.dart';
 import '../data/services/shared_preferences_service.dart';
@@ -32,6 +36,10 @@ List<SingleChildWidget> get providersRemote {
     Provider(
       create: (context) => OAuthService(storage: context.read()),
     ),
+    Provider(create: (context) => GarminStorageService()),
+    Provider(
+      create: (context) => GarminConnectService(storage: context.read()),
+    ),
     Provider(create: (context) => HealthConnectService()),
     ChangeNotifierProvider(create: (context) => ShareIntentService()),
     ChangeNotifierProvider(
@@ -44,6 +52,17 @@ List<SingleChildWidget> get providersRemote {
         create: (context) =>
             MeasurementRepositoryRemote(apiClient: context.read())
                 as MeasurementRepository),
+    Provider(
+        create: (context) => MeasurementSyncService(
+              measurementRepository: context.read(),
+              healthConnectService: context.read(),
+              garminService: context.read(),
+              sharedPreferencesService: context.read(),
+            )),
+    Provider(
+        create: (context) => BackgroundSyncService(
+              sharedPreferencesService: context.read(),
+            )),
     Provider(
         create: (context) => WorkoutRepositoryRemote(apiClient: context.read())
             as WorkoutRepository),

@@ -7,6 +7,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/api/model/api_response/api_response.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
+import 'package:aepyornis_app/domain/models/hammerhead/hammerhead_connection.dart';
 import 'package:aepyornis_app/domain/models/measurement/measurement.dart';
 import 'package:aepyornis_app/domain/models/notification/app_notification.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
@@ -921,6 +922,94 @@ class ApiClient {
         return Failure(
           HttpException(
               "Failed to mark notifications as read (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<HammerheadConnection>> getHammerheadConnection() async {
+    try {
+      final response = await _get(_url('/api/v2/profile/apps/hammerhead'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['results'] is Map<String, dynamic>) {
+          return Success(
+            HammerheadConnection.fromJson(
+              decoded['results'] as Map<String, dynamic>,
+            ),
+          );
+        }
+        return Failure(HttpException('Invalid response structure'));
+      } else {
+        return Failure(
+          HttpException(
+              'Failed to load Hammerhead connection (${response.statusCode})'),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<String>> connectHammerhead({
+    String returnTo = 'aepyornis://hammerhead',
+  }) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/apps/hammerhead/connect'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'return_to': returnTo}),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['results'] is Map<String, dynamic>) {
+          final results = decoded['results'] as Map<String, dynamic>;
+          final authorizeUrl = results['authorize_url'] as String?;
+          if (authorizeUrl != null && authorizeUrl.isNotEmpty) {
+            return Success(authorizeUrl);
+          }
+        }
+        return Failure(HttpException('Authorize URL missing in response'));
+      } else {
+        String message =
+            'Failed to start Hammerhead connection (${response.statusCode})';
+        try {
+          final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+          if (decoded is Map<String, dynamic> &&
+              decoded['errors'] is List &&
+              (decoded['errors'] as List).isNotEmpty) {
+            message = (decoded['errors'] as List).first.toString();
+          }
+        } catch (_) {}
+        return Failure(HttpException(message));
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<String>> disconnectHammerhead() async {
+    try {
+      final response = await _delete(_url('/api/v2/profile/apps/hammerhead'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['results'] is Map<String, dynamic>) {
+          final results = decoded['results'] as Map<String, dynamic>;
+          final message = results['message'] as String?;
+          if (message != null && message.isNotEmpty) {
+            return Success(message);
+          }
+        }
+        return const Success('Hammerhead disconnected');
+      } else {
+        return Failure(
+          HttpException(
+              'Failed to disconnect Hammerhead (${response.statusCode})'),
         );
       }
     } on Exception catch (e) {
