@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_command/flutter_command.dart';
+import 'package:command_it/command_it.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/shared_preferences_service.dart';
 import 'package:aepyornis_app/data/services/workout_sync_inbox_service.dart';

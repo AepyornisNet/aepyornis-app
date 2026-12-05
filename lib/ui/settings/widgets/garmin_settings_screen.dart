@@ -131,7 +131,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
       );
       return;
     }
-    widget.viewModel.connect.execute(key);
+    widget.viewModel.connect.run(key);
   }
 
   void _onSyncPressed() {
@@ -144,7 +144,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
       );
       return;
     }
-    widget.viewModel.syncMeasurements.execute(days);
+    widget.viewModel.syncMeasurements.run(days);
   }
 
   @override
@@ -228,7 +228,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
                         ),
                         const SizedBox(height: 12),
                         ValueListenableBuilder<bool>(
-                          valueListenable: widget.viewModel.connect.isExecuting,
+                          valueListenable: widget.viewModel.connect.isRunning,
                           builder: (context, isExecuting, _) {
                             return FilledButton.icon(
                               onPressed: isExecuting ? null : _onConnectPressed,
@@ -252,7 +252,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
               if (isConnected) ...[
                 Card(
                   child: ValueListenableBuilder<bool>(
-                    valueListenable: widget.viewModel.setAutoSync.isExecuting,
+                    valueListenable: widget.viewModel.setAutoSync.isRunning,
                     builder: (context, isUpdating, _) {
                       return SwitchListTile(
                         title: Text(l10n.autoSyncMeasurements),
@@ -261,7 +261,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
                         onChanged: isUpdating
                             ? null
                             : (value) =>
-                                widget.viewModel.setAutoSync.execute(value),
+                                widget.viewModel.setAutoSync.run(value),
                       );
                     },
                   ),
@@ -297,7 +297,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
                         const SizedBox(height: 12),
                         ValueListenableBuilder<bool>(
                           valueListenable:
-                              widget.viewModel.syncMeasurements.isExecuting,
+                              widget.viewModel.syncMeasurements.isRunning,
                           builder: (context, isExecuting, _) {
                             return FilledButton.icon(
                               onPressed: isExecuting ? null : _onSyncPressed,
@@ -338,7 +338,7 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
                     foregroundColor: colorScheme.error,
                     side: BorderSide(color: colorScheme.error),
                   ),
-                  onPressed: () => widget.viewModel.disconnect.execute(),
+                  onPressed: () => widget.viewModel.disconnect.run(),
                   icon: const Icon(Icons.link_off),
                   label: Text(l10n.garminDisconnectButton),
                 ),

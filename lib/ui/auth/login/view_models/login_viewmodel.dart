@@ -1,4 +1,4 @@
-import 'package:flutter_command/flutter_command.dart';
+import 'package:command_it/command_it.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/services/auth_storage_service.dart';

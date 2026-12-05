@@ -22,7 +22,7 @@ class _WorkoutListScreenState extends State<WorkoutListScreen> {
     super.initState();
     _scrollController.addListener(_onScroll);
     if (widget.viewModel.workouts.isEmpty) {
-      widget.viewModel.loadWorkouts.execute();
+      widget.viewModel.loadWorkouts.run();
     }
   }
 
@@ -63,7 +63,7 @@ class _WorkoutListScreenState extends State<WorkoutListScreen> {
           builder: (context, child) {
             final workouts = widget.viewModel.workouts;
             final isLoadingInitial =
-                widget.viewModel.loadWorkouts.isExecuting.value;
+                widget.viewModel.loadWorkouts.isRunning.value;
 
             if (isLoadingInitial && workouts.isEmpty) {
               return const Center(child: CircularProgressIndicator());

@@ -106,7 +106,7 @@ class _HammerheadSettingsScreenState extends State<HammerheadSettingsScreen> {
       ),
     );
     if (confirmed == true && mounted) {
-      widget.viewModel.disconnect.execute();
+      widget.viewModel.disconnect.run();
     }
   }
 
@@ -121,12 +121,12 @@ class _HammerheadSettingsScreenState extends State<HammerheadSettingsScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
-            onPressed: () => widget.viewModel.loadConnection.execute(),
+            onPressed: () => widget.viewModel.loadConnection.run(),
           ),
         ],
       ),
       body: ValueListenableBuilder<bool>(
-        valueListenable: widget.viewModel.loadConnection.isExecuting,
+        valueListenable: widget.viewModel.loadConnection.isRunning,
         builder: (context, isLoading, _) {
           return ListenableBuilder(
             listenable: widget.viewModel,
@@ -201,13 +201,12 @@ class _HammerheadSettingsScreenState extends State<HammerheadSettingsScreen> {
                           else if (!conn.connected)
                             ValueListenableBuilder<bool>(
                               valueListenable:
-                                  widget.viewModel.connect.isExecuting,
+                                  widget.viewModel.connect.isRunning,
                               builder: (context, isConnecting, _) {
                                 return FilledButton.icon(
                                   onPressed: isConnecting
                                       ? null
-                                      : () =>
-                                          widget.viewModel.connect.execute(),
+                                      : () => widget.viewModel.connect.run(),
                                   icon: isConnecting
                                       ? const SizedBox(
                                           width: 18,
@@ -224,7 +223,7 @@ class _HammerheadSettingsScreenState extends State<HammerheadSettingsScreen> {
                           else
                             ValueListenableBuilder<bool>(
                               valueListenable:
-                                  widget.viewModel.disconnect.isExecuting,
+                                  widget.viewModel.disconnect.isRunning,
                               builder: (context, isDisconnecting, _) {
                                 return OutlinedButton.icon(
                                   onPressed: isDisconnecting

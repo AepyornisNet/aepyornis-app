@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_command/flutter_command.dart';
+import 'package:command_it/command_it.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
@@ -18,7 +18,7 @@ class HammerheadSettingsViewModel extends ChangeNotifier {
     );
     connect = Command.createAsyncNoParam(_connect, initialValue: null);
     disconnect = Command.createAsyncNoParam(_disconnect, initialValue: null);
-    loadConnection.execute();
+    loadConnection.run();
   }
 
   static Future<String> _defaultWebAuthLauncher({

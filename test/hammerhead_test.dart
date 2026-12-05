@@ -72,12 +72,12 @@ void main() {
       await Future<void>.delayed(Duration.zero);
       expect(vm.connection.connected, isFalse);
 
-      await vm.connect.executeWithFuture();
+      await vm.connect.runAsync();
       expect(vm.connect.value?.isSuccess(), isTrue);
       expect(vm.connection.connected, isTrue);
       expect(vm.connection.hammerheadUserId, 'hh_user_42');
 
-      await vm.disconnect.executeWithFuture();
+      await vm.disconnect.runAsync();
       expect(vm.disconnect.value?.isSuccess(), isTrue);
       expect(vm.connection.connected, isFalse);
     });
@@ -120,7 +120,7 @@ void main() {
       );
 
       await Future<void>.delayed(Duration.zero);
-      await vm.connect.executeWithFuture();
+      await vm.connect.runAsync();
 
       expect(vm.connect.value?.isError(), isTrue);
       expect(vm.connection.connected, isFalse);

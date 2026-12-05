@@ -291,11 +291,11 @@ void main() {
       expect(vm.isConnected, isTrue);
       expect(vm.isAutoSyncEnabled, isFalse);
 
-      await vm.setAutoSync.executeWithFuture(true);
+      await vm.setAutoSync.runAsync(true);
       expect(vm.isAutoSyncEnabled, isTrue);
       expect(await prefs.getAutoSyncGarminMeasurements(), isTrue);
 
-      await vm.disconnect.executeWithFuture();
+      await vm.disconnect.runAsync();
       expect(vm.isConnected, isFalse);
       expect(vm.isAutoSyncEnabled, isFalse);
       expect(await prefs.getAutoSyncGarminMeasurements(), isFalse);
@@ -315,13 +315,13 @@ void main() {
       );
       await vm.loadHealthStatus();
 
-      final deniedRes = await vm.setHealthAutoSync.executeWithFuture(true);
+      final deniedRes = await vm.setHealthAutoSync.runAsync(true);
       expect(deniedRes?.isError(), isTrue);
       expect(vm.isHealthAutoSyncEnabled, isFalse);
       expect(health.requestBgPermissionsCalls, 1);
 
       health.bgGranted = true;
-      final okRes = await vm.setHealthAutoSync.executeWithFuture(true);
+      final okRes = await vm.setHealthAutoSync.runAsync(true);
       expect(okRes?.isSuccess(), isTrue);
       expect(vm.isHealthAutoSyncEnabled, isTrue);
       expect(await prefs.getAutoSyncHealthMeasurements(), isTrue);

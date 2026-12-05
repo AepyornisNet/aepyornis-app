@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_command/flutter_command.dart';
+import 'package:command_it/command_it.dart';
 import 'package:health_connector/health_connector.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
@@ -125,7 +125,7 @@ class HealthWorkoutsViewModel extends ChangeNotifier {
 
   void loadMore() {
     daysToLoad += 30;
-    loadWorkouts.execute();
+    loadWorkouts.run();
   }
 
   bool _checkIsSynced(

@@ -179,7 +179,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 l10n.logout,
                 style: TextStyle(color: colorScheme.error),
               ),
-              onTap: () => widget.viewModel.logout.execute(),
+              onTap: () => widget.viewModel.logout.run(),
             ),
           ),
         ],

@@ -121,7 +121,7 @@ class _HealthConnectSettingsScreenState
       return;
     }
 
-    widget.viewModel.syncHealthMeasurements.execute(days);
+    widget.viewModel.syncHealthMeasurements.run(days);
   }
 
   @override
@@ -186,7 +186,7 @@ class _HealthConnectSettingsScreenState
                           width: double.infinity,
                           child: FilledButton.icon(
                             onPressed: () {
-                              widget.viewModel.connectHealth.execute();
+                              widget.viewModel.connectHealth.run();
                             },
                             icon: const Icon(Icons.link_rounded),
                             label: Text(l10n.connectHealth),
@@ -203,7 +203,7 @@ class _HealthConnectSettingsScreenState
                   margin: EdgeInsets.zero,
                   child: ValueListenableBuilder<bool>(
                     valueListenable:
-                        widget.viewModel.setHealthAutoSync.isExecuting,
+                        widget.viewModel.setHealthAutoSync.isRunning,
                     builder: (context, isUpdating, _) {
                       return SwitchListTile(
                         title: Text(l10n.autoSyncMeasurements),
@@ -211,8 +211,8 @@ class _HealthConnectSettingsScreenState
                         value: widget.viewModel.isHealthAutoSyncEnabled,
                         onChanged: isUpdating
                             ? null
-                            : (value) => widget.viewModel.setHealthAutoSync
-                                .execute(value),
+                            : (value) =>
+                                widget.viewModel.setHealthAutoSync.run(value),
                       );
                     },
                   ),
@@ -245,10 +245,10 @@ class _HealthConnectSettingsScreenState
                       const SizedBox(height: 12),
                       ListenableBuilder(
                         listenable:
-                            widget.viewModel.syncHealthMeasurements.isExecuting,
+                            widget.viewModel.syncHealthMeasurements.isRunning,
                         builder: (context, child) {
-                          final syncing = widget.viewModel
-                              .syncHealthMeasurements.isExecuting.value;
+                          final syncing = widget
+                              .viewModel.syncHealthMeasurements.isRunning.value;
                           return SizedBox(
                             width: double.infinity,
                             child: FilledButton.tonalIcon(
@@ -304,7 +304,7 @@ class _HealthConnectSettingsScreenState
                     foregroundColor: colorScheme.error,
                     side: BorderSide(color: colorScheme.error),
                   ),
-                  onPressed: () => widget.viewModel.disconnectHealth.execute(),
+                  onPressed: () => widget.viewModel.disconnectHealth.run(),
                   icon: const Icon(Icons.link_off),
                   label: Text(l10n.disconnectHealth),
                 ),

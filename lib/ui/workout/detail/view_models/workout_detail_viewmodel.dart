@@ -1,4 +1,4 @@
-import 'package:flutter_command/flutter_command.dart';
+import 'package:command_it/command_it.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
@@ -57,7 +57,7 @@ class WorkoutDetailViewModel {
     final result = await _workoutRepository.toggleWorkoutLock(_workout!.id!);
     if (result.isSuccess()) {
       _workout = result.getOrThrow();
-      loadWorkout.execute(_workout!.id!);
+      loadWorkout.run(_workout!.id!);
     }
     return result;
   }
@@ -71,7 +71,7 @@ class WorkoutDetailViewModel {
     }
     final result = await _workoutRepository.refreshWorkout(_workout!.id!);
     if (result.isSuccess()) {
-      loadWorkout.execute(_workout!.id!);
+      loadWorkout.run(_workout!.id!);
     }
     return result;
   }

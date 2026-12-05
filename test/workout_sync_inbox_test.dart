@@ -271,7 +271,7 @@ void main() {
         sharedPreferencesService: prefs,
       );
 
-      await vm.loadWorkouts.executeWithFuture();
+      await vm.loadWorkouts.runAsync();
       expect(vm.workouts.length, 2);
 
       await vm.markAsRead(vm.workouts.first);

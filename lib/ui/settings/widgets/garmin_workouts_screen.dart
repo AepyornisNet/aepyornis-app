@@ -17,7 +17,7 @@ class _GarminWorkoutsScreenState extends State<GarminWorkoutsScreen> {
   @override
   void initState() {
     super.initState();
-    widget.viewModel.loadWorkouts.execute();
+    widget.viewModel.loadWorkouts.run();
     widget.viewModel.syncAll.addListener(_onSyncAllResult);
     widget.viewModel.syncWorkout.addListener(_onSyncWorkoutResult);
   }
@@ -70,10 +70,10 @@ class _GarminWorkoutsScreenState extends State<GarminWorkoutsScreen> {
     return SyncableWorkoutsView(
       title: l10n.garminWorkouts,
       viewModelListenable: widget.viewModel,
-      isLoadingListenable: widget.viewModel.loadWorkouts.isExecuting,
-      isSyncingAllListenable: widget.viewModel.syncAll.isExecuting,
-      onRefresh: () => widget.viewModel.loadWorkouts.execute(),
-      onSyncAll: () => widget.viewModel.syncAll.execute(),
+      isLoadingListenable: widget.viewModel.loadWorkouts.isRunning,
+      isSyncingAllListenable: widget.viewModel.syncAll.isRunning,
+      onRefresh: () => widget.viewModel.loadWorkouts.run(),
+      onSyncAll: () => widget.viewModel.syncAll.run(),
       emptyText: l10n.garminNoUnsyncedWorkouts,
       itemsBuilder: () => widget.viewModel.workouts.map((item) {
         final activity = item.activity;
@@ -90,7 +90,7 @@ class _GarminWorkoutsScreenState extends State<GarminWorkoutsScreen> {
           isSynced: item.isSynced,
           isSyncing: item.isSyncing,
           errorMessage: item.errorMessage,
-          onSync: () => widget.viewModel.syncWorkout.execute(item),
+          onSync: () => widget.viewModel.syncWorkout.run(item),
         );
       }).toList(),
     );

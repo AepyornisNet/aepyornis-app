@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _isSubmitting = true;
     });
 
-    widget.viewModel.login.execute(normalized);
+    widget.viewModel.login.run(normalized);
   }
 
   @override

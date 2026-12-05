@@ -121,7 +121,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                       authRepository: context.read(),
                     );
 
-                    workoutDetailViewModel.loadWorkout.execute(id);
+                    workoutDetailViewModel.loadWorkout.run(id);
 
                     return MaterialPage(
                       key: ValueKey(state.uri.toString()),
