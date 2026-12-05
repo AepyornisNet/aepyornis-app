@@ -116,6 +116,9 @@
                 <data
                     android:scheme="aepyornis"
                     android:host="callback" />
+                <data
+                    android:scheme="aepyornis"
+                    android:host="hammerhead" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

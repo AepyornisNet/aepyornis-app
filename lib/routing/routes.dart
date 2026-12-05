@@ -19,5 +19,12 @@ abstract final class Routes {
   static const settingsHealthWorkoutsRelative = 'workouts';
   static const settingsHealthWorkouts =
       '$settingsHealth/$settingsHealthWorkoutsRelative';
+  static const settingsGarminRelative = 'garmin';
+  static const settingsGarmin = '$settings/$settingsGarminRelative';
+  static const settingsGarminWorkoutsRelative = 'workouts';
+  static const settingsGarminWorkouts =
+      '$settingsGarmin/$settingsGarminWorkoutsRelative';
+  static const settingsHammerheadRelative = 'hammerhead';
+  static const settingsHammerhead = '$settings/$settingsHammerheadRelative';
   static const notifications = '/notifications';
 }

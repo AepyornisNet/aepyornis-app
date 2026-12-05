@@ -347,6 +347,18 @@ abstract class AppLocalizations {
   /// **'Health permission denied'**
   String get connectHealthFailure;
 
+  /// No description provided for @healthConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get healthConnected;
+
+  /// No description provided for @disconnectHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnectHealth;
+
   /// No description provided for @syncHealthDaysLabel.
   ///
   /// In en, this message translates to:
@@ -400,6 +412,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Configure step tracking and body measurements sync'**
   String get healthConnectSubtitle;
+
+  /// No description provided for @garminConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Garmin Connect'**
+  String get garminConnect;
+
+  /// No description provided for @garminConnectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync measurements and workouts using a Personal API Key'**
+  String get garminConnectSubtitle;
+
+  /// No description provided for @garminStatusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Garmin Connect'**
+  String get garminStatusConnected;
+
+  /// No description provided for @garminStatusDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get garminStatusDisconnected;
+
+  /// No description provided for @garminApiKeyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a Personal API Key in your Garmin Connect account settings and paste it below.'**
+  String get garminApiKeyDescription;
+
+  /// No description provided for @garminApiKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal API Key'**
+  String get garminApiKey;
+
+  /// No description provided for @garminApiKeyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your Garmin Personal API Key'**
+  String get garminApiKeyRequired;
+
+  /// No description provided for @garminConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get garminConnectButton;
+
+  /// No description provided for @garminDisconnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get garminDisconnectButton;
+
+  /// No description provided for @garminConnectSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Garmin Connect'**
+  String get garminConnectSuccess;
+
+  /// No description provided for @garminConnectFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to connect to Garmin Connect'**
+  String get garminConnectFailure;
+
+  /// No description provided for @garminDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected from Garmin Connect'**
+  String get garminDisconnected;
+
+  /// No description provided for @garminWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Garmin Workouts'**
+  String get garminWorkouts;
+
+  /// No description provided for @garminWorkoutsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse and import activities from Garmin Connect'**
+  String get garminWorkoutsSubtitle;
+
+  /// No description provided for @garminNoUnsyncedWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'No unsynced Garmin workouts found'**
+  String get garminNoUnsyncedWorkouts;
+
+  /// No description provided for @syncAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync All'**
+  String get syncAll;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @hammerhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead'**
+  String get hammerhead;
+
+  /// No description provided for @hammerheadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-sync completed rides from Hammerhead'**
+  String get hammerheadSubtitle;
+
+  /// No description provided for @hammerheadDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync completed activities from Hammerhead and automatically create workouts on your server.'**
+  String get hammerheadDescription;
+
+  /// No description provided for @hammerheadConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to Hammerhead'**
+  String get hammerheadConnected;
+
+  /// No description provided for @hammerheadNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hammerheadNotConnected;
+
+  /// No description provided for @hammerheadConnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Hammerhead'**
+  String get hammerheadConnectButton;
+
+  /// No description provided for @hammerheadDisconnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get hammerheadDisconnectButton;
+
+  /// No description provided for @hammerheadDisconnectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect Hammerhead from your account?'**
+  String get hammerheadDisconnectConfirm;
+
+  /// No description provided for @hammerheadConnectSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead connected'**
+  String get hammerheadConnectSuccess;
+
+  /// No description provided for @hammerheadConnectFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to connect Hammerhead'**
+  String get hammerheadConnectFailure;
+
+  /// No description provided for @hammerheadDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead disconnected'**
+  String get hammerheadDisconnected;
+
+  /// No description provided for @hammerheadDisconnectFailure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to disconnect Hammerhead'**
+  String get hammerheadDisconnectFailure;
+
+  /// No description provided for @hammerheadNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead OAuth is not configured on this server.'**
+  String get hammerheadNotConfigured;
+
+  /// No description provided for @hammerheadUserIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Hammerhead User ID: {userId}'**
+  String hammerheadUserIdLabel(String userId);
 
   /// No description provided for @aboutTitle.
   ///
@@ -1486,6 +1690,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re all caught up!'**
   String get noNotificationsDescription;
+
+  /// No description provided for @autoSyncMeasurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-sync measurements'**
+  String get autoSyncMeasurements;
+
+  /// No description provided for @autoSyncMeasurementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically sync daily measurements in the background'**
+  String get autoSyncMeasurementsSubtitle;
+
+  /// No description provided for @healthBackgroundPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Background health read permission was denied'**
+  String get healthBackgroundPermissionDenied;
 }
 
 class _AppLocalizationsDelegate

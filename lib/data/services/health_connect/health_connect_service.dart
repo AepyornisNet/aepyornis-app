@@ -129,6 +129,57 @@ class HealthConnectService {
     }
   }
 
+  /// Checks whether background health data read access is granted.
+  ///
+  /// Only Android Health Connect requires an explicit background-read
+  /// permission; on iOS this returns `true`.
+  Future<bool> hasBackgroundReadPermission() async {
+    if (Platform.isIOS) {
+      return true;
+    }
+    if (!await isReady()) {
+      return false;
+    }
+
+    final connector = await _ensureConnector();
+    if (connector == null) {
+      return false;
+    }
+
+    try {
+      final status = await connector.getPermissionStatus(
+        HealthPlatformFeature.readHealthDataInBackground.permission,
+      );
+      return status == PermissionStatus.granted;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Requests Android Health Connect background read permission if needed.
+  Future<bool> requestBackgroundReadPermission() async {
+    if (Platform.isIOS) {
+      return true;
+    }
+    if (await hasBackgroundReadPermission()) {
+      return true;
+    }
+
+    final connector = await _ensureConnector();
+    if (connector == null) {
+      return false;
+    }
+
+    try {
+      final results = await connector.requestPermissions([
+        HealthPlatformFeature.readHealthDataInBackground.permission,
+      ]);
+      return results.any((result) => result.status == PermissionStatus.granted);
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<DailyHealthMetrics?> readDailyMetrics(DateTime date) async {
     final connector = await _ensureConnector();
     if (connector == null) {

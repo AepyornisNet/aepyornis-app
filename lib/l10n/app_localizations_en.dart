@@ -136,6 +136,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get connectHealthFailure => 'Health permission denied';
 
   @override
+  String get healthConnected => 'Connected';
+
+  @override
+  String get disconnectHealth => 'Disconnect';
+
+  @override
   String get syncHealthDaysLabel => 'Days to sync';
 
   @override
@@ -165,6 +171,111 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthConnectSubtitle =>
       'Configure step tracking and body measurements sync';
+
+  @override
+  String get garminConnect => 'Garmin Connect';
+
+  @override
+  String get garminConnectSubtitle =>
+      'Sync measurements and workouts using a Personal API Key';
+
+  @override
+  String get garminStatusConnected => 'Connected to Garmin Connect';
+
+  @override
+  String get garminStatusDisconnected => 'Not connected';
+
+  @override
+  String get garminApiKeyDescription =>
+      'Generate a Personal API Key in your Garmin Connect account settings and paste it below.';
+
+  @override
+  String get garminApiKey => 'Personal API Key';
+
+  @override
+  String get garminApiKeyRequired =>
+      'Please enter your Garmin Personal API Key';
+
+  @override
+  String get garminConnectButton => 'Connect';
+
+  @override
+  String get garminDisconnectButton => 'Disconnect';
+
+  @override
+  String get garminConnectSuccess => 'Connected to Garmin Connect';
+
+  @override
+  String get garminConnectFailure => 'Failed to connect to Garmin Connect';
+
+  @override
+  String get garminDisconnected => 'Disconnected from Garmin Connect';
+
+  @override
+  String get garminWorkouts => 'Garmin Workouts';
+
+  @override
+  String get garminWorkoutsSubtitle =>
+      'Browse and import activities from Garmin Connect';
+
+  @override
+  String get garminNoUnsyncedWorkouts => 'No unsynced Garmin workouts found';
+
+  @override
+  String get syncAll => 'Sync All';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get hammerhead => 'Hammerhead';
+
+  @override
+  String get hammerheadSubtitle => 'Auto-sync completed rides from Hammerhead';
+
+  @override
+  String get hammerheadDescription =>
+      'Sync completed activities from Hammerhead and automatically create workouts on your server.';
+
+  @override
+  String get hammerheadConnected => 'Connected to Hammerhead';
+
+  @override
+  String get hammerheadNotConnected => 'Not connected';
+
+  @override
+  String get hammerheadConnectButton => 'Connect Hammerhead';
+
+  @override
+  String get hammerheadDisconnectButton => 'Disconnect';
+
+  @override
+  String get hammerheadDisconnectConfirm =>
+      'Disconnect Hammerhead from your account?';
+
+  @override
+  String get hammerheadConnectSuccess => 'Hammerhead connected';
+
+  @override
+  String get hammerheadConnectFailure => 'Failed to connect Hammerhead';
+
+  @override
+  String get hammerheadDisconnected => 'Hammerhead disconnected';
+
+  @override
+  String get hammerheadDisconnectFailure => 'Failed to disconnect Hammerhead';
+
+  @override
+  String get hammerheadNotConfigured =>
+      'Hammerhead OAuth is not configured on this server.';
+
+  @override
+  String hammerheadUserIdLabel(String userId) {
+    return 'Hammerhead User ID: $userId';
+  }
 
   @override
   String get aboutTitle => 'About Workout Tracker';
@@ -713,4 +824,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noNotificationsDescription => 'You\'re all caught up!';
+
+  @override
+  String get autoSyncMeasurements => 'Auto-sync measurements';
+
+  @override
+  String get autoSyncMeasurementsSubtitle =>
+      'Automatically sync daily measurements in the background';
+
+  @override
+  String get healthBackgroundPermissionDenied =>
+      'Background health read permission was denied';
 }

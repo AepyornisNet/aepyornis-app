@@ -136,6 +136,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get connectHealthFailure => 'Zugriff verweigert';
 
   @override
+  String get healthConnected => 'Verbunden';
+
+  @override
+  String get disconnectHealth => 'Trennen';
+
+  @override
   String get syncHealthDaysLabel => 'Tage zum Synchronisieren';
 
   @override
@@ -165,6 +171,115 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get healthConnectSubtitle =>
       'Schritt- und Körperwert-Synchronisierung verwalten';
+
+  @override
+  String get garminConnect => 'Garmin Connect';
+
+  @override
+  String get garminConnectSubtitle =>
+      'Messwerte und Workouts mit Personal API Key synchronisieren';
+
+  @override
+  String get garminStatusConnected => 'Mit Garmin Connect verbunden';
+
+  @override
+  String get garminStatusDisconnected => 'Nicht verbunden';
+
+  @override
+  String get garminApiKeyDescription =>
+      'Erstelle einen Personal API Key in deinen Garmin-Connect-Kontoeinstellungen und füge ihn hier ein.';
+
+  @override
+  String get garminApiKey => 'Personal API Key';
+
+  @override
+  String get garminApiKeyRequired => 'Bitte Garmin Personal API Key eingeben';
+
+  @override
+  String get garminConnectButton => 'Verbinden';
+
+  @override
+  String get garminDisconnectButton => 'Trennen';
+
+  @override
+  String get garminConnectSuccess => 'Mit Garmin Connect verbunden';
+
+  @override
+  String get garminConnectFailure =>
+      'Verbindung zu Garmin Connect fehlgeschlagen';
+
+  @override
+  String get garminDisconnected => 'Verbindung zu Garmin Connect getrennt';
+
+  @override
+  String get garminWorkouts => 'Garmin Workouts';
+
+  @override
+  String get garminWorkoutsSubtitle =>
+      'Aktivitäten von Garmin Connect durchsuchen und importieren';
+
+  @override
+  String get garminNoUnsyncedWorkouts =>
+      'Keine nicht synchronisierten Garmin-Workouts gefunden';
+
+  @override
+  String get syncAll => 'Alle synchronisieren';
+
+  @override
+  String get refresh => 'Aktualisieren';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get hammerhead => 'Hammerhead';
+
+  @override
+  String get hammerheadSubtitle =>
+      'Abgeschlossene Fahrten von Hammerhead automatisch synchronisieren';
+
+  @override
+  String get hammerheadDescription =>
+      'Synchronisiere abgeschlossene Aktivitäten von Hammerhead und erstelle automatisch Workouts auf deinem Server.';
+
+  @override
+  String get hammerheadConnected => 'Mit Hammerhead verbunden';
+
+  @override
+  String get hammerheadNotConnected => 'Nicht verbunden';
+
+  @override
+  String get hammerheadConnectButton => 'Hammerhead verbinden';
+
+  @override
+  String get hammerheadDisconnectButton => 'Trennen';
+
+  @override
+  String get hammerheadDisconnectConfirm =>
+      'Hammerhead von deinem Konto trennen?';
+
+  @override
+  String get hammerheadConnectSuccess => 'Hammerhead verbunden';
+
+  @override
+  String get hammerheadConnectFailure =>
+      'Verbindung zu Hammerhead fehlgeschlagen';
+
+  @override
+  String get hammerheadDisconnected => 'Hammerhead getrennt';
+
+  @override
+  String get hammerheadDisconnectFailure =>
+      'Trennen von Hammerhead fehlgeschlagen';
+
+  @override
+  String get hammerheadNotConfigured =>
+      'Hammerhead OAuth ist auf diesem Server nicht konfiguriert.';
+
+  @override
+  String hammerheadUserIdLabel(String userId) {
+    return 'Hammerhead-Benutzer-ID: $userId';
+  }
 
   @override
   String get aboutTitle => 'Über Workout Tracker';
@@ -716,4 +831,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noNotificationsDescription => 'Du bist auf dem neuesten Stand!';
+
+  @override
+  String get autoSyncMeasurements => 'Messwerte automatisch synchronisieren';
+
+  @override
+  String get autoSyncMeasurementsSubtitle =>
+      'Tägliche Messwerte automatisch im Hintergrund synchronisieren';
+
+  @override
+  String get healthBackgroundPermissionDenied =>
+      'Berechtigung für Hintergrundzugriff auf Gesundheitsdaten verweigert';
 }

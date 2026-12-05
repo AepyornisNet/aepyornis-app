@@ -7,8 +7,14 @@ import 'package:aepyornis_app/ui/home/view_models/home_viewmodel.dart';
 import 'package:aepyornis_app/ui/home/widgets/home_screen.dart';
 import 'package:aepyornis_app/ui/notification/view_models/notification_viewmodel.dart';
 import 'package:aepyornis_app/ui/notification/widgets/notification_screen.dart';
+import 'package:aepyornis_app/ui/settings/view_models/garmin_settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/view_models/garmin_workouts_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/view_models/hammerhead_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/health_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/widgets/garmin_settings_screen.dart';
+import 'package:aepyornis_app/ui/settings/widgets/garmin_workouts_screen.dart';
+import 'package:aepyornis_app/ui/settings/widgets/hammerhead_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/health_connect_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/health_workouts_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/settings_screen.dart';
@@ -130,6 +136,45 @@ GoRouter createRouter(AuthRepository authRepository) {
                     ),
                   ],
                 ),
+                GoRoute(
+                  path: Routes.settingsGarminRelative,
+                  builder: (context, state) {
+                    return GarminSettingsScreen(
+                      viewModel: GarminSettingsViewModel(
+                        garminService: context.read(),
+                        measurementRepository: context.read(),
+                        sharedPreferencesService: context.read(),
+                        measurementSyncService: context.read(),
+                        backgroundSyncService: context.read(),
+                      ),
+                    );
+                  },
+                  routes: [
+                    GoRoute(
+                      path: Routes.settingsGarminWorkoutsRelative,
+                      builder: (context, state) {
+                        return GarminWorkoutsScreen(
+                          viewModel: GarminWorkoutsViewModel(
+                            garminService: context.read(),
+                            garminStorage: context.read(),
+                            workoutRepository: context.read(),
+                            apiClient: context.read(),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: Routes.settingsHammerheadRelative,
+                  builder: (context, state) {
+                    return HammerheadSettingsScreen(
+                      viewModel: HammerheadSettingsViewModel(
+                        apiClient: context.read(),
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           ]),
@@ -172,6 +217,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     sharedPreferencesService: context.read(),
                     healthConnectService: context.read(),
                     measurementRepository: context.read(),
+                    apiClient: context.read(),
                   ),
                 );
               },
@@ -185,6 +231,8 @@ GoRouter createRouter(AuthRepository authRepository) {
                         sharedPreferencesService: context.read(),
                         healthConnectService: context.read(),
                         measurementRepository: context.read(),
+                        measurementSyncService: context.read(),
+                        backgroundSyncService: context.read(),
                       ),
                     );
                   },
@@ -202,6 +250,45 @@ GoRouter createRouter(AuthRepository authRepository) {
                       },
                     ),
                   ],
+                ),
+                GoRoute(
+                  path: Routes.settingsGarminRelative,
+                  builder: (context, state) {
+                    return GarminSettingsScreen(
+                      viewModel: GarminSettingsViewModel(
+                        garminService: context.read(),
+                        measurementRepository: context.read(),
+                        sharedPreferencesService: context.read(),
+                        measurementSyncService: context.read(),
+                        backgroundSyncService: context.read(),
+                      ),
+                    );
+                  },
+                  routes: [
+                    GoRoute(
+                      path: Routes.settingsGarminWorkoutsRelative,
+                      builder: (context, state) {
+                        return GarminWorkoutsScreen(
+                          viewModel: GarminWorkoutsViewModel(
+                            garminService: context.read(),
+                            garminStorage: context.read(),
+                            workoutRepository: context.read(),
+                            apiClient: context.read(),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: Routes.settingsHammerheadRelative,
+                  builder: (context, state) {
+                    return HammerheadSettingsScreen(
+                      viewModel: HammerheadSettingsViewModel(
+                        apiClient: context.read(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

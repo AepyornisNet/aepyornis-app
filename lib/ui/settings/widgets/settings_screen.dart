@@ -79,6 +79,62 @@ class _SettingsScreenState extends State<SettingsScreen> {
               onTap: () => context.push(Routes.settingsHealth),
             ),
           ),
+          const SizedBox(height: 10),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: colorScheme.secondaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.watch_rounded,
+                  color: colorScheme.onSecondaryContainer,
+                ),
+              ),
+              title: Text(l10n.garminConnect),
+              subtitle: Text(l10n.garminConnectSubtitle),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => context.push(Routes.settingsGarmin),
+            ),
+          ),
+          ListenableBuilder(
+            listenable: widget.viewModel,
+            builder: (context, _) {
+              if (!widget.viewModel.isHammerheadAvailable) {
+                return const SizedBox.shrink();
+              }
+              return Column(
+                children: [
+                  const SizedBox(height: 10),
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    margin: EdgeInsets.zero,
+                    child: ListTile(
+                      leading: Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                          color: colorScheme.tertiaryContainer,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Icons.directions_bike_rounded,
+                          color: colorScheme.onTertiaryContainer,
+                        ),
+                      ),
+                      title: Text(l10n.hammerhead),
+                      subtitle: Text(l10n.hammerheadSubtitle),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                      onTap: () => context.push(Routes.settingsHammerhead),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
           const SizedBox(height: 20),
           _buildSectionHeader(context, l10n.sectionGeneral),
           const SizedBox(height: 6),
