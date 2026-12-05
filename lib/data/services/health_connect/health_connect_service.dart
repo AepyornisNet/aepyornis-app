@@ -50,8 +50,9 @@ class HealthConnectService {
     ];
 
     return candidates
-        .where(
-            (type) => type.supportedHealthPlatforms.contains(currentPlatform))
+        .where((type) => type
+            .healthPlatformRequirements.supportedHealthPlatforms
+            .contains(currentPlatform))
         .map((type) => HealthDataPermission.read(type))
         .toList();
   }
