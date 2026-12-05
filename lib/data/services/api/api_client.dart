@@ -16,14 +16,18 @@ import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
 typedef AuthHeaderProvider = String? Function();
 typedef ApiUrlProvider = String? Function();
+typedef UnauthorizedRefreshHandler = Future<bool> Function();
 
 class ApiClient {
   ApiClient({
     String? base,
-  });
+    http.Client? httpClient,
+  }) : _httpClient = httpClient ?? http.Client();
 
+  final http.Client _httpClient;
   AuthHeaderProvider? _authHeaderProvider;
   ApiUrlProvider? _apiUrlProvider;
+  UnauthorizedRefreshHandler? _onUnauthorizedRefresh;
 
   set apiUrlProvider(ApiUrlProvider value) {
     _apiUrlProvider = value;
@@ -31,6 +35,10 @@ class ApiClient {
 
   set authHeaderProvider(AuthHeaderProvider value) {
     _authHeaderProvider = value;
+  }
+
+  set onUnauthorizedRefresh(UnauthorizedRefreshHandler? value) {
+    _onUnauthorizedRefresh = value;
   }
 
   Map<String, String> get authHeaders {
@@ -74,10 +82,77 @@ class ApiClient {
     return headers;
   }
 
+  Future<http.Response> _authorizedRequest(
+    Future<http.Response> Function(Map<String, String> headers) send, {
+    Map<String, String>? extraHeaders,
+  }) async {
+    final headers = <String, String>{
+      ...?extraHeaders,
+      ...await _headers(),
+    };
+    var response = await send(headers);
+    if (response.statusCode == 401 && _onUnauthorizedRefresh != null) {
+      final refreshed = await _onUnauthorizedRefresh!.call();
+      if (refreshed) {
+        final retryHeaders = <String, String>{
+          ...?extraHeaders,
+          ...await _headers(),
+        };
+        response = await send(retryHeaders);
+      }
+    }
+    return response;
+  }
+
+  Future<http.Response> _get(Uri uri) =>
+      _authorizedRequest((headers) => _httpClient.get(uri, headers: headers));
+
+  Future<http.Response> _post(
+    Uri uri, {
+    Map<String, String>? extraHeaders,
+    Object? body,
+  }) =>
+      _authorizedRequest(
+        (headers) => _httpClient.post(uri, headers: headers, body: body),
+        extraHeaders: extraHeaders,
+      );
+
+  Future<http.Response> _put(
+    Uri uri, {
+    Map<String, String>? extraHeaders,
+    Object? body,
+  }) =>
+      _authorizedRequest(
+        (headers) => _httpClient.put(uri, headers: headers, body: body),
+        extraHeaders: extraHeaders,
+      );
+
+  Future<http.Response> _delete(Uri uri) => _authorizedRequest(
+      (headers) => _httpClient.delete(uri, headers: headers));
+
+  Future<http.Response> _sendMultipart(
+    Future<http.MultipartRequest> Function() buildRequest,
+  ) async {
+    Future<http.Response> sendOnce() async {
+      final request = await buildRequest();
+      request.headers.addAll(await _headers());
+      final streamedResponse = await _httpClient.send(request);
+      return http.Response.fromStream(streamedResponse);
+    }
+
+    var response = await sendOnce();
+    if (response.statusCode == 401 && _onUnauthorizedRefresh != null) {
+      final refreshed = await _onUnauthorizedRefresh!.call();
+      if (refreshed) {
+        response = await sendOnce();
+      }
+    }
+    return response;
+  }
+
   Future<Result<List<Measurement>>> getDailyMeasurements() async {
     try {
-      final response = await http.get(_url('/api/v2/measurements'),
-          headers: await _headers());
+      final response = await _get(_url('/api/v2/measurements'));
       if (response.statusCode == 200) {
         final apiResponse =
             ApiResponse.fromJson<List<Measurement>, List<dynamic>>(
@@ -129,12 +204,11 @@ class ApiClient {
     }
 
     try {
-      final response = await http.post(_url('/api/v2/measurements'),
-          headers: {
-            HttpHeaders.contentTypeHeader: 'application/json',
-            ...await _headers(),
-          },
-          body: jsonEncode(payload));
+      final response = await _post(
+        _url('/api/v2/measurements'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
       if (response.statusCode == 200 || response.statusCode == 201) {
         return Success(0);
       } else {
@@ -155,7 +229,7 @@ class ApiClient {
       }
       final uri = baseUri.replace(queryParameters: queryParams);
 
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -191,8 +265,7 @@ class ApiClient {
 
   Future<Result<Workout>> getWorkout(int id) async {
     try {
-      final response = await http.get(_url('/api/v2/workouts/$id'),
-          headers: await _headers());
+      final response = await _get(_url('/api/v2/workouts/$id'));
       if (response.statusCode == 200) {
         final apiResponse = ApiResponse.fromJson<Workout, dynamic>(
             jsonDecode(utf8.decode(response.bodyBytes)),
@@ -213,8 +286,7 @@ class ApiClient {
 
   Future<Result<User>> whoAmI() async {
     try {
-      final response =
-          await http.get(_url('/api/v2/whoami'), headers: await _headers());
+      final response = await _get(_url('/api/v2/whoami'));
       if (response.statusCode == 200) {
         final apiResponse = ApiResponse.fromJson<User, dynamic>(
             jsonDecode(utf8.decode(response.bodyBytes)),
@@ -235,45 +307,6 @@ class ApiClient {
     }
   }
 
-  Future<Result<String>> signIn({
-    required String email,
-    required String password,
-  }) async {
-    try {
-      final response = await http.post(
-        _url('/api/v2/auth/signin'),
-        headers: {
-          HttpHeaders.contentTypeHeader: 'application/json',
-        },
-        body: jsonEncode({
-          'email': email,
-          'password': password,
-        }),
-      );
-
-      if (response.statusCode == 200) {
-        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-        if (decoded is Map<String, dynamic> &&
-            decoded['results'] is Map<String, dynamic>) {
-          final results = decoded['results'] as Map<String, dynamic>;
-          final token = results['token'] as String?;
-          if (token != null && token.isNotEmpty) {
-            return Success(token);
-          }
-        }
-        return Failure(HttpException("Token missing in response"));
-      } else if (response.statusCode == 401) {
-        return Failure(HttpException("Invalid email or password"));
-      } else {
-        return Failure(
-          HttpException("Sign in failed (${response.statusCode})"),
-        );
-      }
-    } on Exception catch (e) {
-      return Failure(e);
-    }
-  }
-
   Future<Result<Workout>> uploadWorkoutFile({
     required List<int> bytes,
     required String filename,
@@ -282,28 +315,24 @@ class ApiClient {
   }) async {
     try {
       final uri = _url('/api/v2/workouts');
-      final request = http.MultipartRequest('POST', uri);
-      final headers = await _headers();
-      request.headers.addAll(headers);
-
-      request.files.add(
-        http.MultipartFile.fromBytes(
-          'file',
-          bytes,
-          filename: filename,
-          contentType: MediaType('application', 'octet-stream'),
-        ),
-      );
-
-      if (type != null) {
-        request.fields['type'] = type;
-      }
-      if (notes != null) {
-        request.fields['notes'] = notes;
-      }
-
-      final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
+      final response = await _sendMultipart(() async {
+        final request = http.MultipartRequest('POST', uri);
+        request.files.add(
+          http.MultipartFile.fromBytes(
+            'file',
+            bytes,
+            filename: filename,
+            contentType: MediaType('application', 'octet-stream'),
+          ),
+        );
+        if (type != null) {
+          request.fields['type'] = type;
+        }
+        if (notes != null) {
+          request.fields['notes'] = notes;
+        }
+        return request;
+      });
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -352,7 +381,7 @@ class ApiClient {
       queryParams['scope'] = scope;
       final uri = baseUri.replace(queryParameters: queryParams);
 
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -388,10 +417,7 @@ class ApiClient {
 
   Future<Result<Map<String, dynamic>>> likeWorkout(int id) async {
     try {
-      final response = await http.post(
-        _url('/api/v2/workouts/$id/like'),
-        headers: await _headers(),
-      );
+      final response = await _post(_url('/api/v2/workouts/$id/like'));
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic> && decoded.containsKey('results')) {
@@ -413,10 +439,7 @@ class ApiClient {
 
   Future<Result<List<WorkoutReply>>> getWorkoutReplies(int workoutId) async {
     try {
-      final response = await http.get(
-        _url('/api/v2/workouts/$workoutId/replies'),
-        headers: await _headers(),
-      );
+      final response = await _get(_url('/api/v2/workouts/$workoutId/replies'));
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -453,12 +476,9 @@ class ApiClient {
   Future<Result<WorkoutReply>> createReply(
       int workoutId, String content) async {
     try {
-      final response = await http.post(
+      final response = await _post(
         _url('/api/v2/workouts/$workoutId/replies'),
-        headers: {
-          HttpHeaders.contentTypeHeader: 'application/json',
-          ...await _headers(),
-        },
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
         body: jsonEncode({'content': content}),
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -497,7 +517,7 @@ class ApiClient {
 
       final uri = _url('/api/v2/statistics').replace(
           queryParameters: queryParams.isNotEmpty ? queryParams : null);
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
@@ -531,7 +551,7 @@ class ApiClient {
 
       final uri = _url('/api/v2/records').replace(
           queryParameters: queryParams.isNotEmpty ? queryParams : null);
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
 
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
@@ -581,7 +601,7 @@ class ApiClient {
       queryParams['per_page'] = perPage.toString();
       final uri = baseUri.replace(queryParameters: queryParams);
 
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -624,42 +644,41 @@ class ApiClient {
   }) async {
     try {
       final uri = _url('/api/v2/workouts');
-      final request = http.MultipartRequest('POST', uri);
-      final headers = await _headers();
-      request.headers.addAll(headers);
+      final response = await _sendMultipart(() async {
+        final request = http.MultipartRequest('POST', uri);
 
-      for (final file in files) {
-        if (file.path != null && file.path!.isNotEmpty) {
-          request.files.add(
-            await http.MultipartFile.fromPath(
-              'file',
-              file.path!,
-              filename: file.name,
-              contentType: MediaType('application', 'octet-stream'),
-            ),
-          );
-        } else {
-          final bytes = await file.readAsBytes();
-          request.files.add(
-            http.MultipartFile.fromBytes(
-              'file',
-              bytes,
-              filename: file.name,
-              contentType: MediaType('application', 'octet-stream'),
-            ),
-          );
+        for (final file in files) {
+          if (file.path != null && file.path!.isNotEmpty) {
+            request.files.add(
+              await http.MultipartFile.fromPath(
+                'file',
+                file.path!,
+                filename: file.name,
+                contentType: MediaType('application', 'octet-stream'),
+              ),
+            );
+          } else {
+            final bytes = await file.readAsBytes();
+            request.files.add(
+              http.MultipartFile.fromBytes(
+                'file',
+                bytes,
+                filename: file.name,
+                contentType: MediaType('application', 'octet-stream'),
+              ),
+            );
+          }
         }
-      }
 
-      if (type != null && type.isNotEmpty && type != 'auto') {
-        request.fields['type'] = type;
-      }
-      if (notes != null && notes.isNotEmpty) {
-        request.fields['notes'] = notes;
-      }
+        if (type != null && type.isNotEmpty && type != 'auto') {
+          request.fields['type'] = type;
+        }
+        if (notes != null && notes.isNotEmpty) {
+          request.fields['notes'] = notes;
+        }
 
-      final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
+        return request;
+      });
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -692,12 +711,9 @@ class ApiClient {
 
   Future<Result<Workout>> createWorkoutManual(Map<String, dynamic> data) async {
     try {
-      final response = await http.post(
+      final response = await _post(
         _url('/api/v2/workouts'),
-        headers: {
-          HttpHeaders.contentTypeHeader: 'application/json',
-          ...await _headers(),
-        },
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
         body: jsonEncode(data),
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -729,7 +745,7 @@ class ApiClient {
   Future<Result<List<Equipment>>> getEquipment() async {
     try {
       final uri = _url('/api/v2/equipment');
-      final response = await http.get(uri, headers: await _headers());
+      final response = await _get(uri);
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -762,12 +778,9 @@ class ApiClient {
   Future<Result<Workout>> updateWorkout(
       int id, Map<String, dynamic> data) async {
     try {
-      final response = await http.put(
+      final response = await _put(
         _url('/api/v2/workouts/$id'),
-        headers: {
-          HttpHeaders.contentTypeHeader: 'application/json',
-          ...await _headers(),
-        },
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
         body: jsonEncode(data),
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
@@ -798,10 +811,7 @@ class ApiClient {
 
   Future<Result<void>> deleteWorkout(int id) async {
     try {
-      final response = await http.delete(
-        _url('/api/v2/workouts/$id'),
-        headers: await _headers(),
-      );
+      final response = await _delete(_url('/api/v2/workouts/$id'));
       if (response.statusCode == 200 || response.statusCode == 204) {
         return Success(0);
       } else {
@@ -816,10 +826,7 @@ class ApiClient {
 
   Future<Result<Workout>> toggleWorkoutLock(int id) async {
     try {
-      final response = await http.post(
-        _url('/api/v2/workouts/$id/toggle-lock'),
-        headers: await _headers(),
-      );
+      final response = await _post(_url('/api/v2/workouts/$id/toggle-lock'));
       if (response.statusCode == 200 || response.statusCode == 201) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -848,10 +855,7 @@ class ApiClient {
 
   Future<Result<void>> refreshWorkout(int id) async {
     try {
-      final response = await http.post(
-        _url('/api/v2/workouts/$id/refresh'),
-        headers: await _headers(),
-      );
+      final response = await _post(_url('/api/v2/workouts/$id/refresh'));
       if (response.statusCode == 200 || response.statusCode == 201) {
         return Success(0);
       } else {
@@ -866,10 +870,7 @@ class ApiClient {
 
   Future<Result<List<AppNotification>>> getNotifications() async {
     try {
-      final response = await http.get(
-        _url('/api/v2/notifications'),
-        headers: await _headers(),
-      );
+      final response = await _get(_url('/api/v2/notifications'));
       if (response.statusCode == 200) {
         final decoded = jsonDecode(utf8.decode(response.bodyBytes));
         if (decoded is Map<String, dynamic>) {
@@ -909,12 +910,9 @@ class ApiClient {
       if (ids != null && ids.isNotEmpty) {
         payload['ids'] = ids;
       }
-      final response = await http.post(
+      final response = await _post(
         _url('/api/v2/notifications/read'),
-        headers: {
-          HttpHeaders.contentTypeHeader: 'application/json',
-          ...await _headers(),
-        },
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
         body: jsonEncode(payload),
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
