@@ -26,7 +26,6 @@ class WorkoutDetailMap extends StatefulWidget {
 class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
   MapController? _mapController;
   List<Geographic> _points = [];
-  LngLatBounds? _bounds;
   Geographic? _center;
   String? _currentStyleUrl;
 
@@ -65,10 +64,10 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
     _points = validPoints;
 
     if (_points.isNotEmpty) {
-      _bounds = LngLatBounds.fromPoints(_points);
+      final box = GeoBox.from(_points);
       _center = Geographic(
-        lon: (_bounds!.longitudeWest + _bounds!.longitudeEast) / 2,
-        lat: (_bounds!.latitudeSouth + _bounds!.latitudeNorth) / 2,
+        lon: (box.west + box.east) / 2,
+        lat: (box.south + box.north) / 2,
       );
     } else if (widget.workout.data?.center != null) {
       _center = Geographic(
@@ -83,12 +82,22 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
       context: context,
       explicitTheme: widget.mapTheme,
     );
-    if (_currentStyleUrl != null && _currentStyleUrl != styleUrl) {
-      _currentStyleUrl = styleUrl;
-      _mapController?.setStyle(styleUrl);
-    } else {
-      _currentStyleUrl = styleUrl;
+    if (_currentStyleUrl != styleUrl) {
+      if (mounted) {
+        setState(() {
+          _currentStyleUrl = styleUrl;
+        });
+      } else {
+        _currentStyleUrl = styleUrl;
+      }
     }
+  }
+
+  MapStyle _mapStyleFromUrl(String url) {
+    if (url.startsWith('asset://')) {
+      return MapStyle.asset(url.substring('asset://'.length));
+    }
+    return MapStyle.url(url);
   }
 
   void _onMapCreated(MapController controller) {
@@ -96,29 +105,29 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
     _fitBoundsOrCenter(animated: false);
   }
 
+  CameraUpdate? _buildCameraUpdate() {
+    if (_points.isNotEmpty) {
+      return CameraUpdate.points(_points, padding: widget.mapPadding);
+    }
+    if (_center != null) {
+      return CameraUpdate.position(center: _center, zoom: 14.0);
+    }
+    return null;
+  }
+
   void _fitBoundsOrCenter({bool animated = true}) {
     if (_mapController == null) return;
-    if (_bounds != null) {
-      _mapController!.fitBounds(
-        bounds: _bounds!,
-        padding: widget.mapPadding,
-        nativeDuration: animated
-            ? const Duration(milliseconds: 600)
-            : const Duration(milliseconds: 1),
+    final update = _buildCameraUpdate();
+    if (update == null) return;
+    if (animated) {
+      _mapController!.animateCamera(
+        update,
+        animation: const CameraAnimation.ease(
+          duration: Duration(milliseconds: 600),
+        ),
       );
-    } else if (_center != null) {
-      if (animated) {
-        _mapController!.animateCamera(
-          center: _center,
-          zoom: 14.0,
-          nativeDuration: const Duration(milliseconds: 600),
-        );
-      } else {
-        _mapController!.moveCamera(
-          center: _center,
-          zoom: 14.0,
-        );
-      }
+    } else {
+      _mapController!.moveCamera(update);
     }
   }
 
@@ -147,11 +156,11 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
       children: [
         MapLibreMap(
           options: MapOptions(
-            initStyle: styleUrl,
-            initCenter: initialCenter,
-            initZoom: _bounds != null ? 10 : 14,
+            style: _mapStyleFromUrl(styleUrl),
+            initCamera: _buildCameraUpdate() ??
+                CameraUpdate.position(center: initialCenter, zoom: 14),
             gestures: widget.interactive
-                ? const MapGestures.all()
+                ? const MapGestures()
                 : const MapGestures.none(),
           ),
           onMapCreated: _onMapCreated,
@@ -163,8 +172,8 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
                     geometry: LineString.from(_points),
                   ),
                 ],
-                color: const Color(0xFF0055FF),
-                width: 5,
+                color: const Expression.literal(Color(0xFF0055FF)),
+                width: const Expression.literal(5),
               ),
           ],
           children: [
