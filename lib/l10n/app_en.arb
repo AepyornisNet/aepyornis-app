@@ -298,5 +298,17 @@
   "noNotificationsDescription": "You're all caught up!",
   "autoSyncMeasurements": "Auto-sync measurements",
   "autoSyncMeasurementsSubtitle": "Automatically sync daily measurements in the background",
-  "healthBackgroundPermissionDenied": "Background health read permission was denied"
+  "healthBackgroundPermissionDenied": "Background health read permission was denied",
+  "newWorkoutsAvailable": "{count, plural, =1{1 new workout available} other{{count} new workouts available}}",
+  "@newWorkoutsAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewAndSync": "Sync",
+  "markAsRead": "Mark as read",
+  "availableWorkouts": "Available Workouts",
+  "garminOpenApiTokenPage": "Open Garmin API Token Settings"
 }

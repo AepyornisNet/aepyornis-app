@@ -27,4 +27,5 @@ abstract final class Routes {
   static const settingsHammerheadRelative = 'hammerhead';
   static const settingsHammerhead = '$settings/$settingsHammerheadRelative';
   static const notifications = '/notifications';
+  static const syncWorkouts = '/sync-workouts';
 }

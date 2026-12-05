@@ -7,11 +7,13 @@ import 'package:aepyornis_app/ui/home/view_models/home_viewmodel.dart';
 import 'package:aepyornis_app/ui/home/widgets/home_screen.dart';
 import 'package:aepyornis_app/ui/notification/view_models/notification_viewmodel.dart';
 import 'package:aepyornis_app/ui/notification/widgets/notification_screen.dart';
+import 'package:aepyornis_app/ui/settings/view_models/combined_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/hammerhead_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/health_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/widgets/combined_workouts_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/garmin_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/garmin_workouts_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/hammerhead_settings_screen.dart';
@@ -61,6 +63,18 @@ GoRouter createRouter(AuthRepository authRepository) {
             ),
           ),
         ),
+      ),
+      GoRoute(
+        path: Routes.syncWorkouts,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          return CombinedWorkoutsScreen(
+            viewModel: CombinedWorkoutsViewModel(
+              inboxService: context.read(),
+              sharedPreferencesService: context.read(),
+            ),
+          );
+        },
       ),
       StatefulShellRoute.indexedStack(
         branches: [

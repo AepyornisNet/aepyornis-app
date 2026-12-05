@@ -5,6 +5,7 @@ class SharedPreferencesService {
   static const _legacySyncPedometer = 'SYNC_PEDOMETER';
   static const _autoSyncHealthMeasurements = 'AUTO_SYNC_HEALTH_MEASUREMENTS';
   static const _autoSyncGarminMeasurements = 'AUTO_SYNC_GARMIN_MEASUREMENTS';
+  static const _readWorkoutIds = 'READ_WORKOUT_IDS';
 
   Future<void> setSyncHealthConnect(bool value) async {
     final prefs = await SharedPreferences.getInstance();
@@ -38,6 +39,22 @@ class SharedPreferencesService {
   Future<bool> getAutoSyncGarminMeasurements() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool(_autoSyncGarminMeasurements) ?? false;
+  }
+
+  Future<Set<String>> getReadWorkoutIds() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_readWorkoutIds) ?? const []).toSet();
+  }
+
+  Future<void> markWorkoutAsRead(String workoutKey) async {
+    await markWorkoutsAsRead([workoutKey]);
+  }
+
+  Future<void> markWorkoutsAsRead(Iterable<String> workoutKeys) async {
+    final prefs = await SharedPreferences.getInstance();
+    final existing = (prefs.getStringList(_readWorkoutIds) ?? const []).toSet();
+    existing.addAll(workoutKeys);
+    await prefs.setStringList(_readWorkoutIds, existing.toList());
   }
 
   @Deprecated('Use setSyncHealthConnect instead')

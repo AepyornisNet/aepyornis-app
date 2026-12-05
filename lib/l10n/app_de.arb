@@ -298,5 +298,17 @@
   "noNotificationsDescription": "Du bist auf dem neuesten Stand!",
   "autoSyncMeasurements": "Messwerte automatisch synchronisieren",
   "autoSyncMeasurementsSubtitle": "Tägliche Messwerte automatisch im Hintergrund synchronisieren",
-  "healthBackgroundPermissionDenied": "Berechtigung für Hintergrundzugriff auf Gesundheitsdaten verweigert"
+  "healthBackgroundPermissionDenied": "Berechtigung für Hintergrundzugriff auf Gesundheitsdaten verweigert",
+  "newWorkoutsAvailable": "{count, plural, =1{1 neues Workout verfügbar} other{{count} neue Workouts verfügbar}}",
+  "@newWorkoutsAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewAndSync": "Synchronisieren",
+  "markAsRead": "Als gelesen markieren",
+  "availableWorkouts": "Verfügbare Workouts",
+  "garminOpenApiTokenPage": "Garmin API-Token-Einstellungen öffnen"
 }

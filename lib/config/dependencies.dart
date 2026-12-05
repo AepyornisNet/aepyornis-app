@@ -17,6 +17,7 @@ import '../data/services/measurement_sync_service.dart';
 import '../data/services/oauth_service.dart';
 import '../data/services/share_intent_service.dart';
 import '../data/services/shared_preferences_service.dart';
+import '../data/services/workout_sync_inbox_service.dart';
 import '../ui/home/view_models/home_viewmodel.dart';
 import '../ui/workout/list/view_models/workout_list_viewmodel.dart';
 
@@ -67,6 +68,15 @@ List<SingleChildWidget> get providersRemote {
         create: (context) => WorkoutRepositoryRemote(apiClient: context.read())
             as WorkoutRepository),
     Provider(
+        create: (context) => WorkoutSyncInboxService(
+              healthConnectService: context.read(),
+              garminService: context.read(),
+              garminStorage: context.read(),
+              workoutRepository: context.read(),
+              sharedPreferencesService: context.read(),
+              apiClient: context.read(),
+            )),
+    Provider(
         create: (context) =>
             StatisticsRepositoryRemote(apiClient: context.read())
                 as StatisticsRepository),
@@ -87,6 +97,7 @@ List<SingleChildWidget> get providersRemote {
               healthConnectService: context.read(),
               workoutRepository: context.read(),
               apiClient: context.read(),
+              workoutSyncInboxService: context.read(),
             )),
     ChangeNotifierProvider(
         create: (context) => StatisticOverviewViewModel(

@@ -835,4 +835,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get healthBackgroundPermissionDenied =>
       'Background health read permission was denied';
+
+  @override
+  String newWorkoutsAvailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new workouts available',
+      one: '1 new workout available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get viewAndSync => 'Sync';
+
+  @override
+  String get markAsRead => 'Mark as read';
+
+  @override
+  String get availableWorkouts => 'Available Workouts';
+
+  @override
+  String get garminOpenApiTokenPage => 'Open Garmin API Token Settings';
 }
