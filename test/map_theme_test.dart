@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
@@ -19,16 +19,13 @@ class FakeAuthRepository extends ChangeNotifier implements AuthRepository {
   Future<bool> get isAuthenticated async => user != null;
 
   @override
-  Future<Result<void>> loginApi(
-          {required String url, required String apiKey}) async =>
-      const Success(0);
+  String? get currentServerUrl => 'https://example.com';
 
   @override
-  Future<Result<void>> loginEmailPassword({
-    required String url,
-    required String email,
-    required String password,
-  }) async =>
+  Future<List<String>> getKnownServerUrls() async => ['https://example.com'];
+
+  @override
+  Future<Result<void>> loginWithOAuth({required String serverUrl}) async =>
       const Success(0);
 
   @override

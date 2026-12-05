@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/map_data_details/map_data_details.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
 
