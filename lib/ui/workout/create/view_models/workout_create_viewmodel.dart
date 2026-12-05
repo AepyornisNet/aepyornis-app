@@ -213,9 +213,8 @@ class WorkoutCreateViewModel extends ChangeNotifier {
   }
 
   static bool isSupportedFile(PlatformFile file) {
-    final ext = file.name.contains('.')
-        ? file.name.split('.').last.toLowerCase()
-        : '';
+    final ext =
+        file.name.contains('.') ? file.name.split('.').last.toLowerCase() : '';
     return supportedExtensions.contains(ext);
   }
 
