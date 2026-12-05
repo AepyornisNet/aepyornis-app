@@ -3,19 +3,17 @@ import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 
 abstract class AuthRepository extends ChangeNotifier {
-  /// Returns true when the user is logged in
+  /// Returns true when the user is logged in.
   /// Returns [Future] because it will load a stored auth state the first time.
   Future<bool> get isAuthenticated;
 
   User? get currentUser;
 
-  Future<Result<void>> loginApi({required String url, required String apiKey});
+  String? get currentServerUrl;
 
-  Future<Result<void>> loginEmailPassword({
-    required String url,
-    required String email,
-    required String password,
-  });
+  Future<List<String>> getKnownServerUrls();
+
+  Future<Result<void>> loginWithOAuth({required String serverUrl});
 
   Future<Result<void>> logout();
 }

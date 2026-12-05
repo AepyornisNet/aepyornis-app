@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/workout_type/workout_type_generated.dart';
 
 export 'package:aepyornis_app/domain/models/workout_type/workout_type_generated.dart';
