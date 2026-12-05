@@ -19,7 +19,8 @@ class FakeAuthRepository extends ChangeNotifier implements AuthRepository {
   Future<bool> get isAuthenticated async => user != null;
 
   @override
-  Future<Result<void>> loginApi({required String url, required String apiKey}) async =>
+  Future<Result<void>> loginApi(
+          {required String url, required String apiKey}) async =>
       const Success(0);
 
   @override
@@ -142,7 +143,8 @@ void main() {
       expect(resolvedUrl, AppMapTheme.darkStyle);
     });
 
-    testWidgets('resolveStyleUrl falls back to user theme if map_theme is not set',
+    testWidgets(
+        'resolveStyleUrl falls back to user theme if map_theme is not set',
         (tester) async {
       final fakeAuth = FakeAuthRepository(
         user: const User(
