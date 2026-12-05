@@ -2,7 +2,8 @@ import 'dart:io';
 
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
-import 'package:aepyornis_app/data/services/shared_preferences_service.dart';
+import 'package:aepyornis_app/data/services/auth_storage_service.dart';
+import 'package:aepyornis_app/data/services/oauth_service.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 
 import 'auth_repository.dart';
@@ -10,15 +11,19 @@ import 'auth_repository.dart';
 class AuthRepositoryRemote extends AuthRepository {
   AuthRepositoryRemote({
     required ApiClient apiClient,
-    required SharedPreferencesService sharedPreferencesService,
-  })  : _sharedPreferencesService = sharedPreferencesService,
-        _apiClient = apiClient {
+    required OAuthService oauthService,
+    required AuthStorageService authStorageService,
+  })  : _apiClient = apiClient,
+        _oauthService = oauthService,
+        _authStorageService = authStorageService {
     apiClient.authHeaderProvider = _authHeaderProvider;
     apiClient.apiUrlProvider = _apiUrlProvider;
+    apiClient.onUnauthorizedRefresh = _handleUnauthorizedRefresh;
   }
 
-  final SharedPreferencesService _sharedPreferencesService;
   final ApiClient _apiClient;
+  final OAuthService _oauthService;
+  final AuthStorageService _authStorageService;
 
   bool? _isAuthenticated;
   String? _authToken;
@@ -26,9 +31,14 @@ class AuthRepositoryRemote extends AuthRepository {
   User? _currentUser;
 
   @override
-  User? get currentUser {
-    return _currentUser;
-  }
+  User? get currentUser => _currentUser;
+
+  @override
+  String? get currentServerUrl => _url;
+
+  @override
+  Future<List<String>> getKnownServerUrls() =>
+      _authStorageService.getKnownServerUrls();
 
   @override
   Future<bool> get isAuthenticated async {
@@ -36,21 +46,36 @@ class AuthRepositoryRemote extends AuthRepository {
       return _isAuthenticated!;
     }
 
-    final apiKey = await _sharedPreferencesService.getApiKey();
-    if (apiKey == null) {
-      return false;
-    }
-
-    final url = await _sharedPreferencesService.getUrl();
+    final url = await _authStorageService.getActiveServerUrl();
     if (url == null) {
       return false;
     }
 
-    _authToken = apiKey;
+    final tokens = await _authStorageService.getTokens(url);
+    if (tokens == null) {
+      return false;
+    }
+
     _url = url;
+    _authToken = tokens.accessToken;
+
+    if (tokens.expiresAt
+        .isBefore(DateTime.now().add(const Duration(seconds: 30)))) {
+      try {
+        final refreshed = await _oauthService.refreshAccessToken(serverUrl: url);
+        _authToken = refreshed.accessToken;
+      } on OAuthInvalidGrantException {
+        _clearInMemorySession();
+        _isAuthenticated = false;
+        return false;
+      } catch (_) {
+        // Proceed and let _fetchUser / offline fallback decide.
+      }
+    }
+
     try {
       _isAuthenticated = await _fetchUser();
-    } catch (e) {
+    } catch (_) {
       _isAuthenticated = true;
     }
 
@@ -58,75 +83,62 @@ class AuthRepositoryRemote extends AuthRepository {
   }
 
   @override
-  Future<Result<void>> loginApi({
-    required String url,
-    required String apiKey,
-  }) async {
+  Future<Result<void>> loginWithOAuth({required String serverUrl}) async {
     try {
-      await _sharedPreferencesService.setUrl(url);
-      await _sharedPreferencesService.setApiKey(apiKey);
-      _authToken = apiKey;
-      _url = url;
-      if (await _fetchUser()) {
-        _isAuthenticated = true;
-        notifyListeners();
-        return Success(0);
-      } else {
-        return Failure(Exception('Failed to authenticate'));
-      }
-    } on Exception catch (e) {
-      return Failure(e);
-    }
-  }
-
-  @override
-  Future<Result<void>> loginEmailPassword({
-    required String url,
-    required String email,
-    required String password,
-  }) async {
-    try {
-      await _sharedPreferencesService.setUrl(url);
-      _url = url;
-
-      final tokenResult =
-          await _apiClient.signIn(email: email, password: password);
-      if (tokenResult.isError()) {
-        return Failure(
-          tokenResult.exceptionOrNull() ?? Exception('Sign in failed'),
-        );
-      }
-
-      final token = tokenResult.getOrNull()!;
-      await _sharedPreferencesService.setApiKey(token);
-      _authToken = token;
+      final normalizedUrl = AuthStorageService.normalizeServerUrl(serverUrl);
+      final tokens = await _oauthService.authorize(normalizedUrl);
+      _url = normalizedUrl;
+      _authToken = tokens.accessToken;
 
       if (await _fetchUser()) {
         _isAuthenticated = true;
         notifyListeners();
-        return Success(0);
+        return const Success(0);
       } else {
+        _clearInMemorySession();
         return Failure(Exception('Failed to fetch user profile'));
       }
     } on Exception catch (e) {
       return Failure(e);
+    } catch (e) {
+      return Failure(Exception(e.toString()));
     }
   }
 
   @override
   Future<Result<void>> logout() async {
     try {
-      await _sharedPreferencesService.setApiKey(null);
-      await _sharedPreferencesService.setUrl(null);
-      _isAuthenticated = false;
-      _authToken = null;
+      await _oauthService.logout(serverUrl: _url);
+      _clearInMemorySession();
       _url = null;
-      _currentUser = null;
+      _isAuthenticated = false;
       notifyListeners();
-      return Success(0);
+      return const Success(0);
     } on Exception catch (e) {
       return Failure(e);
+    } catch (e) {
+      return Failure(Exception(e.toString()));
     }
+  }
+
+  Future<bool> _handleUnauthorizedRefresh() async {
+    try {
+      final newTokens = await _oauthService.refreshAccessToken(serverUrl: _url);
+      _authToken = newTokens.accessToken;
+      return true;
+    } on OAuthInvalidGrantException {
+      _clearInMemorySession();
+      _isAuthenticated = false;
+      notifyListeners();
+      return false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _clearInMemorySession() {
+    _authToken = null;
+    _currentUser = null;
   }
 
   Future<bool> _fetchUser() async {
@@ -134,10 +146,8 @@ class AuthRepositoryRemote extends AuthRepository {
 
     if (result.isError()) {
       final e = result.exceptionOrNull();
-      if (e is HttpException) {
-        if (e.message == 'Unauthorized') {
-          return false;
-        }
+      if (e is HttpException && e.message == 'Unauthorized') {
+        return false;
       }
 
       throw e ?? Exception('Unknown error');

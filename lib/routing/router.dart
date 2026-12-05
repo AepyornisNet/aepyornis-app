@@ -30,11 +30,13 @@ import 'routes.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
-final router = GoRouter(
-  navigatorKey: _rootNavigatorKey,
-  initialLocation: Routes.home,
-  redirect: _redirect,
-  routes: [
+GoRouter createRouter(AuthRepository authRepository) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: Routes.home,
+    refreshListenable: authRepository,
+    redirect: _redirect,
+    routes: [
     GoRoute(
       path: Routes.login,
       builder: (context, state) {
@@ -211,7 +213,8 @@ final router = GoRouter(
       },
     ),
   ],
-);
+  );
+}
 
 class ShareIntentListener extends StatefulWidget {
   final Widget child;

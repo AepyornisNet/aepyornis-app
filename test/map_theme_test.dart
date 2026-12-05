@@ -19,15 +19,13 @@ class FakeAuthRepository extends ChangeNotifier implements AuthRepository {
   Future<bool> get isAuthenticated async => user != null;
 
   @override
-  Future<Result<void>> loginApi({required String url, required String apiKey}) async =>
-      const Success(0);
+  String? get currentServerUrl => 'https://example.com';
 
   @override
-  Future<Result<void>> loginEmailPassword({
-    required String url,
-    required String email,
-    required String password,
-  }) async =>
+  Future<List<String>> getKnownServerUrls() async => ['https://example.com'];
+
+  @override
+  Future<Result<void>> loginWithOAuth({required String serverUrl}) async =>
       const Success(0);
 
   @override
