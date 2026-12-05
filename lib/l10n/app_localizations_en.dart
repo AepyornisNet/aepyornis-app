@@ -30,6 +30,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get signInWithServerHint =>
+      'Sign in with your self-hosted Aepyornis server';
+
+  @override
+  String get recentServers => 'Recent servers';
+
+  @override
+  String get serverUrlRequired => 'Please enter server URL';
+
+  @override
+  String get serverUrlInvalid => 'Please enter a valid server URL';
+
+  @override
   String get logout => 'Logout';
 
   @override

@@ -140,6 +140,36 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get login;
 
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @signInWithServerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with your self-hosted Aepyornis server'**
+  String get signInWithServerHint;
+
+  /// No description provided for @recentServers.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent servers'**
+  String get recentServers;
+
+  /// No description provided for @serverUrlRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter server URL'**
+  String get serverUrlRequired;
+
+  /// No description provided for @serverUrlInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid server URL'**
+  String get serverUrlInvalid;
+
   /// No description provided for @logout.
   ///
   /// In en, this message translates to:

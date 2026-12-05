@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:aepyornis_app/ui/auth/login/view_models/login_viewmodel.dart';
@@ -30,188 +30,192 @@ import 'routes.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
 
-final router = GoRouter(
-  navigatorKey: _rootNavigatorKey,
-  initialLocation: Routes.home,
-  redirect: _redirect,
-  routes: [
-    GoRoute(
-      path: Routes.login,
-      builder: (context, state) {
-        return LoginScreen(
-            viewModel: LoginViewModel(authRepository: context.read()));
-      },
-    ),
-    GoRoute(
-      path: Routes.notifications,
-      parentNavigatorKey: _rootNavigatorKey,
-      pageBuilder: (context, state) => MaterialPage(
-        key: ValueKey(state.uri.toString()),
-        child: NotificationScreen(
-          viewModel: NotificationViewModel(
-            notificationRepository: context.read(),
+GoRouter createRouter(AuthRepository authRepository) {
+  return GoRouter(
+    navigatorKey: _rootNavigatorKey,
+    initialLocation: Routes.home,
+    refreshListenable: authRepository,
+    redirect: _redirect,
+    routes: [
+      GoRoute(
+        path: Routes.login,
+        builder: (context, state) {
+          return LoginScreen(
+              viewModel: LoginViewModel(authRepository: context.read()));
+        },
+      ),
+      GoRoute(
+        path: Routes.notifications,
+        parentNavigatorKey: _rootNavigatorKey,
+        pageBuilder: (context, state) => MaterialPage(
+          key: ValueKey(state.uri.toString()),
+          child: NotificationScreen(
+            viewModel: NotificationViewModel(
+              notificationRepository: context.read(),
+            ),
           ),
         ),
       ),
-    ),
-    StatefulShellRoute.indexedStack(
-      branches: [
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: Routes.home,
-            builder: (context, state) {
-              return HomeScreen(
-                viewModel: context.read<HomeViewModel>(),
-              );
-            },
-          )
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: Routes.workouts,
-            builder: (context, state) {
-              return WorkoutListScreen(
-                viewModel: context.read<WorkoutListViewModel>(),
-              );
-            },
-            routes: [
-              GoRoute(
-                path: Routes.workoutCreateRelative,
-                parentNavigatorKey: _rootNavigatorKey,
-                pageBuilder: (context, state) => MaterialPage(
-                  key: ValueKey(state.uri.toString()),
-                  child: WorkoutCreateScreen(
-                    viewModel: WorkoutCreateViewModel(
-                      workoutRepository: context.read(),
-                      authRepository: context.read(),
-                      shareIntentService: context.read(),
-                    ),
-                  ),
-                ),
-              ),
-              GoRoute(
-                path: ':id',
-                parentNavigatorKey: _rootNavigatorKey,
-                pageBuilder: (context, state) {
-                  final id = int.parse(state.pathParameters['id']!);
-                  final workoutDetailViewModel = WorkoutDetailViewModel(
-                    workoutRepository: context.read(),
-                    authRepository: context.read(),
-                  );
-
-                  workoutDetailViewModel.loadWorkout.execute(id);
-
-                  return MaterialPage(
+      StatefulShellRoute.indexedStack(
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.home,
+              builder: (context, state) {
+                return HomeScreen(
+                  viewModel: context.read<HomeViewModel>(),
+                );
+              },
+            )
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.workouts,
+              builder: (context, state) {
+                return WorkoutListScreen(
+                  viewModel: context.read<WorkoutListViewModel>(),
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: Routes.workoutCreateRelative,
+                  parentNavigatorKey: _rootNavigatorKey,
+                  pageBuilder: (context, state) => MaterialPage(
                     key: ValueKey(state.uri.toString()),
-                    child: WorkoutDetailScreen(
-                      viewModel: workoutDetailViewModel,
-                    ),
-                  );
-                },
-                routes: [
-                  GoRoute(
-                    path: 'edit',
-                    parentNavigatorKey: _rootNavigatorKey,
-                    pageBuilder: (context, state) {
-                      final id = int.parse(state.pathParameters['id']!);
-                      final vm = WorkoutCreateViewModel(
+                    child: WorkoutCreateScreen(
+                      viewModel: WorkoutCreateViewModel(
                         workoutRepository: context.read(),
                         authRepository: context.read(),
                         shareIntentService: context.read(),
-                      );
-                      vm.loadWorkoutForEdit(id);
-                      return MaterialPage(
-                        key: ValueKey(state.uri.toString()),
-                        child: WorkoutCreateScreen(viewModel: vm),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: Routes.stats,
-            builder: (context, state) {
-              return StatisticOverviewScreen(
-                viewModel: context.read<StatisticOverviewViewModel>(),
-              );
-            },
-            routes: [
-              GoRoute(
-                path: Routes.statisticRecordRankingRelative,
-                builder: (context, state) {
-                  final workoutType = state.pathParameters['workoutType'] ?? '';
-                  final rawLabel = state.pathParameters['label'] ?? '';
-                  final label = Uri.decodeComponent(rawLabel);
-
-                  return RecordRankingScreen(
-                    viewModel: RecordRankingViewModel(
-                      statisticsRepository: context.read(),
-                      workoutType: workoutType,
-                      label: label,
+                      ),
                     ),
-                  );
-                },
-              ),
-            ],
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: Routes.settings,
-            builder: (context, state) {
-              return SettingsScreen(
-                viewModel: SettingsViewModel(
-                  authRepository: context.read(),
-                  sharedPreferencesService: context.read(),
-                  healthConnectService: context.read(),
-                  measurementRepository: context.read(),
+                  ),
                 ),
-              );
-            },
-            routes: [
-              GoRoute(
-                path: Routes.settingsHealthRelative,
-                builder: (context, state) {
-                  return HealthConnectSettingsScreen(
-                    viewModel: SettingsViewModel(
+                GoRoute(
+                  path: ':id',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  pageBuilder: (context, state) {
+                    final id = int.parse(state.pathParameters['id']!);
+                    final workoutDetailViewModel = WorkoutDetailViewModel(
+                      workoutRepository: context.read(),
                       authRepository: context.read(),
-                      sharedPreferencesService: context.read(),
-                      healthConnectService: context.read(),
-                      measurementRepository: context.read(),
-                    ),
-                  );
-                },
-                routes: [
-                  GoRoute(
-                    path: Routes.settingsHealthWorkoutsRelative,
-                    builder: (context, state) {
-                      return HealthWorkoutsScreen(
-                        viewModel: HealthWorkoutsViewModel(
-                          healthConnectService: context.read(),
+                    );
+
+                    workoutDetailViewModel.loadWorkout.execute(id);
+
+                    return MaterialPage(
+                      key: ValueKey(state.uri.toString()),
+                      child: WorkoutDetailScreen(
+                        viewModel: workoutDetailViewModel,
+                      ),
+                    );
+                  },
+                  routes: [
+                    GoRoute(
+                      path: 'edit',
+                      parentNavigatorKey: _rootNavigatorKey,
+                      pageBuilder: (context, state) {
+                        final id = int.parse(state.pathParameters['id']!);
+                        final vm = WorkoutCreateViewModel(
                           workoutRepository: context.read(),
-                          apiClient: context.read(),
-                        ),
-                      );
-                    },
+                          authRepository: context.read(),
+                          shareIntentService: context.read(),
+                        );
+                        vm.loadWorkoutForEdit(id);
+                        return MaterialPage(
+                          key: ValueKey(state.uri.toString()),
+                          child: WorkoutCreateScreen(viewModel: vm),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.stats,
+              builder: (context, state) {
+                return StatisticOverviewScreen(
+                  viewModel: context.read<StatisticOverviewViewModel>(),
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: Routes.statisticRecordRankingRelative,
+                  builder: (context, state) {
+                    final workoutType =
+                        state.pathParameters['workoutType'] ?? '';
+                    final rawLabel = state.pathParameters['label'] ?? '';
+                    final label = Uri.decodeComponent(rawLabel);
+
+                    return RecordRankingScreen(
+                      viewModel: RecordRankingViewModel(
+                        statisticsRepository: context.read(),
+                        workoutType: workoutType,
+                        label: label,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.settings,
+              builder: (context, state) {
+                return SettingsScreen(
+                  viewModel: SettingsViewModel(
+                    authRepository: context.read(),
+                    sharedPreferencesService: context.read(),
+                    healthConnectService: context.read(),
+                    measurementRepository: context.read(),
                   ),
-                ],
-              ),
-            ],
-          ),
-        ]),
-      ],
-      builder: (context, state, navigationShell) {
-        return ShareIntentListener(
-          child: MainScaffold(navigationShell),
-        );
-      },
-    ),
-  ],
-);
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: Routes.settingsHealthRelative,
+                  builder: (context, state) {
+                    return HealthConnectSettingsScreen(
+                      viewModel: SettingsViewModel(
+                        authRepository: context.read(),
+                        sharedPreferencesService: context.read(),
+                        healthConnectService: context.read(),
+                        measurementRepository: context.read(),
+                      ),
+                    );
+                  },
+                  routes: [
+                    GoRoute(
+                      path: Routes.settingsHealthWorkoutsRelative,
+                      builder: (context, state) {
+                        return HealthWorkoutsScreen(
+                          viewModel: HealthWorkoutsViewModel(
+                            healthConnectService: context.read(),
+                            workoutRepository: context.read(),
+                            apiClient: context.read(),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ]),
+        ],
+        builder: (context, state, navigationShell) {
+          return ShareIntentListener(
+            child: MainScaffold(navigationShell),
+          );
+        },
+      ),
+    ],
+  );
+}
 
 class ShareIntentListener extends StatefulWidget {
   final Widget child;
