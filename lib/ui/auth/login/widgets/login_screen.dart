@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
+import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/ui/auth/login/view_models/login_viewmodel.dart';
-import 'package:aepyornis_app/l10n/app_localizations.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.viewModel});
@@ -16,39 +16,45 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _urlController = TextEditingController(text: '');
-  final TextEditingController _emailController =
-      TextEditingController(text: '');
-  final TextEditingController _passwordController =
-      TextEditingController(text: '');
-  final TextEditingController _apiKeyController =
-      TextEditingController(text: '');
+  final TextEditingController _urlController = TextEditingController();
 
-  AuthMode _authMode = AuthMode.emailPassword;
-  bool _obscurePassword = true;
+  List<String> _knownServers = const [];
   bool _isSubmitting = false;
 
   @override
   void initState() {
     super.initState();
-    widget.viewModel.loginApi.addListener(_onResult);
+    widget.viewModel.login.addListener(_onResult);
+    widget.viewModel.login.errors.addListener(_onCommandError);
+    _loadKnownServers();
   }
 
   @override
   void didUpdateWidget(covariant LoginScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    oldWidget.viewModel.loginApi.removeListener(_onResult);
-    widget.viewModel.loginApi.addListener(_onResult);
+    oldWidget.viewModel.login.removeListener(_onResult);
+    oldWidget.viewModel.login.errors.removeListener(_onCommandError);
+    widget.viewModel.login.addListener(_onResult);
+    widget.viewModel.login.errors.addListener(_onCommandError);
   }
 
   @override
   void dispose() {
-    widget.viewModel.loginApi.removeListener(_onResult);
+    widget.viewModel.login.removeListener(_onResult);
+    widget.viewModel.login.errors.removeListener(_onCommandError);
     _urlController.dispose();
-    _emailController.dispose();
-    _passwordController.dispose();
-    _apiKeyController.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadKnownServers() async {
+    final servers = await widget.viewModel.loadKnownServers();
+    if (!mounted) return;
+    setState(() {
+      _knownServers = servers;
+      if (_urlController.text.isEmpty && servers.isNotEmpty) {
+        _urlController.text = servers.first;
+      }
+    });
   }
 
   void _submit() {
@@ -56,19 +62,14 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
+    final normalized = widget.viewModel.normalizeServerUrl(_urlController.text);
+    _urlController.text = normalized;
+
     setState(() {
       _isSubmitting = true;
     });
 
-    final data = LoginData(
-      url: _urlController.text.trim(),
-      email: _emailController.text.trim(),
-      password: _passwordController.text,
-      apiKey: _apiKeyController.text.trim(),
-      authMode: _authMode,
-    );
-
-    widget.viewModel.loginApi.execute(data);
+    widget.viewModel.login.execute(normalized);
   }
 
   @override
@@ -90,7 +91,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Brand / Logo
                     Center(
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(20),
@@ -110,37 +110,24 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: theme.colorScheme.onSurface,
                       ),
                     ),
-                    const SizedBox(height: 32),
-
-                    // Auth Mode Selector
-                    SegmentedButton<AuthMode>(
-                      segments: [
-                        ButtonSegment<AuthMode>(
-                          value: AuthMode.emailPassword,
-                          label: Text(l10n.loginWithEmail),
-                          icon: const Icon(Icons.email_outlined),
-                        ),
-                        ButtonSegment<AuthMode>(
-                          value: AuthMode.apiKey,
-                          label: Text(l10n.loginWithApiKey),
-                          icon: const Icon(Icons.key_outlined),
-                        ),
-                      ],
-                      selected: {_authMode},
-                      onSelectionChanged: (Set<AuthMode> selection) {
-                        setState(() {
-                          _authMode = selection.first;
-                        });
-                      },
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.signInWithServerHint,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                    const SizedBox(height: 24),
-
-                    // Server URL Field
+                    const SizedBox(height: 32),
                     TextFormField(
                       controller: _urlController,
                       enableSuggestions: false,
                       autocorrect: false,
                       keyboardType: TextInputType.url,
+                      textInputAction: TextInputAction.done,
+                      onFieldSubmitted: (_) {
+                        if (!_isSubmitting) _submit();
+                      },
                       decoration: InputDecoration(
                         border: const OutlineInputBorder(),
                         prefixIcon: const Icon(Icons.dns_outlined),
@@ -149,94 +136,56 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Please enter server URL';
+                          return l10n.serverUrlRequired;
                         }
-                        final uri = Uri.tryParse(value.trim());
-                        if (uri == null || !uri.hasScheme) {
-                          return 'Please enter a valid URL (e.g. https://example.com)';
+                        final normalized =
+                            widget.viewModel.normalizeServerUrl(value);
+                        final uri = Uri.tryParse(normalized);
+                        if (uri == null ||
+                            (uri.scheme != 'https' && uri.scheme != 'http') ||
+                            uri.host.isEmpty) {
+                          return l10n.serverUrlInvalid;
                         }
                         return null;
                       },
                     ),
-                    const SizedBox(height: 16),
-
-                    // Dynamic Auth Fields
-                    if (_authMode == AuthMode.emailPassword) ...[
-                      TextFormField(
-                        controller: _emailController,
-                        enableSuggestions: true,
-                        autocorrect: false,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.person_outline),
-                          labelText: l10n.email,
+                    if (_knownServers.isNotEmpty) ...[
+                      const SizedBox(height: 12),
+                      Text(
+                        l10n.recentServers,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your email';
-                          }
-                          return null;
-                        },
                       ),
-                      const SizedBox(height: 16),
-                      TextFormField(
-                        controller: _passwordController,
-                        obscureText: _obscurePassword,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                        decoration: InputDecoration(
-                          border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.lock_outline),
-                          suffixIcon: IconButton(
-                            icon: Icon(
-                              _obscurePassword
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
-                            ),
-                            onPressed: () {
-                              setState(() {
-                                _obscurePassword = !_obscurePassword;
-                              });
-                            },
-                          ),
-                          labelText: l10n.password,
-                        ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
-                          }
-                          return null;
-                        },
-                      ),
-                    ] else ...[
-                      TextFormField(
-                        controller: _apiKeyController,
-                        obscureText: true,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                        decoration: InputDecoration(
-                          border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.vpn_key_outlined),
-                          labelText: l10n.apiKey,
-                        ),
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return 'Please enter your API Key';
-                          }
-                          return null;
-                        },
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        children: _knownServers
+                            .map(
+                              (server) => ActionChip(
+                                avatar:
+                                    const Icon(Icons.dns_outlined, size: 16),
+                                label: Text(server),
+                                onPressed: _isSubmitting
+                                    ? null
+                                    : () {
+                                        setState(() {
+                                          _urlController.text = server;
+                                        });
+                                      },
+                              ),
+                            )
+                            .toList(),
                       ),
                     ],
                     const SizedBox(height: 24),
-
-                    // Submit Button
-                    FilledButton(
+                    FilledButton.icon(
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
                       onPressed: _isSubmitting ? null : _submit,
-                      child: _isSubmitting
+                      icon: _isSubmitting
                           ? const SizedBox(
                               height: 20,
                               width: 20,
@@ -245,10 +194,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                 color: Colors.white,
                               ),
                             )
-                          : Text(
-                              l10n.login,
-                              style: const TextStyle(fontSize: 16),
-                            ),
+                          : const Icon(Icons.login),
+                      label: Text(
+                        l10n.signIn,
+                        style: const TextStyle(fontSize: 16),
+                      ),
                     ),
                   ],
                 ),
@@ -261,13 +211,13 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _onResult() {
-    final commandValue = widget.viewModel.loginApi.value;
+    final commandValue = widget.viewModel.login.value;
     if (commandValue != null) {
       if (commandValue.isSuccess()) {
         setState(() {
           _isSubmitting = false;
         });
-        widget.viewModel.loginApi.clearErrors();
+        widget.viewModel.login.clearErrors();
         context.go(Routes.home);
       } else if (commandValue.isError()) {
         setState(() {
@@ -286,5 +236,22 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       }
     }
+  }
+
+  void _onCommandError() {
+    final commandError = widget.viewModel.login.errors.value;
+    if (commandError == null || !mounted) return;
+    setState(() {
+      _isSubmitting = false;
+    });
+    final message = commandError.error.toString().replaceAll('Exception: ', '');
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message.isNotEmpty
+            ? message
+            : AppLocalizations.of(context)!.loginError),
+        backgroundColor: Theme.of(context).colorScheme.error,
+      ),
+    );
   }
 }
