@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:cross_file/cross_file.dart';
@@ -51,6 +52,20 @@ base class AppPlatformFile extends PlatformFile {
       } catch (_) {}
     }
     return 0;
+  }
+
+  @override
+  int? lengthSync() {
+    final s = _size;
+    if (s != null) return s;
+    final b = _bytes;
+    if (b != null) return b.length;
+    if (path != null) {
+      try {
+        return File(path!).lengthSync();
+      } catch (_) {}
+    }
+    return null;
   }
 
   @override
