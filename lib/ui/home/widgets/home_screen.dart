@@ -108,6 +108,92 @@ class _HomeScreenState extends State<HomeScreen>
                 },
               ),
             ),
+            ListenableBuilder(
+              listenable: widget.viewModel,
+              builder: (context, _) {
+                final pendingCount =
+                    widget.viewModel.unreadPendingWorkoutsCount;
+                if (pendingCount == 0) {
+                  return const SizedBox.shrink();
+                }
+
+                final hasHealth = widget.viewModel.hasPendingHealthWorkouts;
+                final hasGarmin = widget.viewModel.hasPendingGarminWorkouts;
+                final healthLabel =
+                    Theme.of(context).platform == TargetPlatform.iOS
+                        ? 'Apple Health'
+                        : (l10n?.healthConnect ?? 'Health Connect');
+                final garminLabel = l10n?.garminConnect ?? 'Garmin Connect';
+                final sourceText = switch ((hasHealth, hasGarmin)) {
+                  (true, true) => '$healthLabel & $garminLabel',
+                  (true, false) => healthLabel,
+                  (false, true) => garminLabel,
+                  _ => '',
+                };
+
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 8.0),
+                  child: Card(
+                    margin: EdgeInsets.zero,
+                    color: colorScheme.primaryContainer,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12.0,
+                        vertical: 10.0,
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.fitness_center_rounded,
+                            color: colorScheme.onPrimaryContainer,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  l10n?.newWorkoutsAvailable(pendingCount) ??
+                                      '$pendingCount new workout(s) available',
+                                  style: theme.textTheme.titleSmall?.copyWith(
+                                    color: colorScheme.onPrimaryContainer,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                if (sourceText.isNotEmpty)
+                                  Text(
+                                    sourceText,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: colorScheme.onPrimaryContainer,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () async {
+                              await context.push(Routes.syncWorkouts);
+                              if (!mounted) return;
+                              widget.viewModel.loadUnreadPendingWorkouts();
+                              widget.viewModel.loadInitialFeed();
+                            },
+                            child: Text(l10n?.viewAndSync ?? 'Sync'),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close_rounded),
+                            tooltip: l10n?.markAsRead ?? 'Mark as read',
+                            color: colorScheme.onPrimaryContainer,
+                            onPressed: () {
+                              widget.viewModel.markAllPendingWorkoutsAsRead();
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
             Expanded(
               child: ListenableBuilder(
                 listenable: widget.viewModel,

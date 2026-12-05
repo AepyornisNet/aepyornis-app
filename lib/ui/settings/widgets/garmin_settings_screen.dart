@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_settings_viewmodel.dart';
@@ -105,6 +106,21 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
     }
   }
 
+  static final Uri _personalApiTokenUri =
+      Uri.parse('https://connect.garmin.com/app/settings/personalApiToken');
+
+  Future<void> _openPersonalApiTokenPage() async {
+    final launched = await launchUrl(
+      _personalApiTokenUri,
+      mode: LaunchMode.externalApplication,
+    );
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_personalApiTokenUri.toString())),
+      );
+    }
+  }
+
   void _onConnectPressed() {
     final key = _apiKeyController.text.trim();
     if (key.isEmpty) {
@@ -179,6 +195,12 @@ class _GarminSettingsScreenState extends State<GarminSettingsScreen> {
                               Theme.of(context).textTheme.bodyMedium?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                   ),
+                        ),
+                        const SizedBox(height: 12),
+                        OutlinedButton.icon(
+                          onPressed: _openPersonalApiTokenPage,
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                          label: Text(l10n.garminOpenApiTokenPage),
                         ),
                         const SizedBox(height: 16),
                         TextField(

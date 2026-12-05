@@ -4,6 +4,7 @@ import 'package:aepyornis_app/data/repositories/measurement/measurement_reposito
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
 import 'package:aepyornis_app/data/services/health_connect/health_connect_service.dart';
 import 'package:aepyornis_app/data/services/shared_preferences_service.dart';
+import 'package:aepyornis_app/data/services/workout_sync_inbox_service.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
 import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
@@ -17,11 +18,13 @@ class HomeViewModel extends ChangeNotifier {
     required HealthConnectService healthConnectService,
     required WorkoutRepository workoutRepository,
     required ApiClient apiClient,
+    WorkoutSyncInboxService? workoutSyncInboxService,
   })  : _authRepository = authRepository,
         _sharedPreferencesService = sharedPreferencesService,
         _healthConnectService = healthConnectService,
         _workoutRepository = workoutRepository,
-        _apiClient = apiClient {
+        _apiClient = apiClient,
+        _workoutSyncInboxService = workoutSyncInboxService {
     loadInitialFeed();
   }
 
@@ -30,6 +33,7 @@ class HomeViewModel extends ChangeNotifier {
   final HealthConnectService _healthConnectService;
   final WorkoutRepository _workoutRepository;
   final ApiClient _apiClient;
+  final WorkoutSyncInboxService? _workoutSyncInboxService;
 
   String? resolveUrl(String? path) => _apiClient.resolveUrl(path);
 
@@ -94,6 +98,34 @@ class HomeViewModel extends ChangeNotifier {
   int _unreadNotificationsCount = 0;
   int get unreadNotificationsCount => _unreadNotificationsCount;
 
+  List<PendingWorkoutItem> _unreadPendingWorkouts = [];
+  int get unreadPendingWorkoutsCount => _unreadPendingWorkouts.length;
+
+  bool get hasPendingHealthWorkouts =>
+      _unreadPendingWorkouts.any((w) => w.source == WorkoutSyncSource.health);
+
+  bool get hasPendingGarminWorkouts =>
+      _unreadPendingWorkouts.any((w) => w.source == WorkoutSyncSource.garmin);
+
+  Future<void> loadUnreadPendingWorkouts() async {
+    final inbox = _workoutSyncInboxService;
+    if (inbox == null) return;
+    try {
+      final items = await inbox.fetchPendingWorkouts(includeRead: false);
+      _unreadPendingWorkouts = items;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<void> markAllPendingWorkoutsAsRead() async {
+    if (_unreadPendingWorkouts.isEmpty) return;
+    await _sharedPreferencesService.markWorkoutsAsRead(
+      _unreadPendingWorkouts.map((w) => w.readKey),
+    );
+    _unreadPendingWorkouts = [];
+    notifyListeners();
+  }
+
   Future<void> loadUnreadNotificationsCount() async {
     final result = await _apiClient.getNotifications();
     result.fold(
@@ -114,6 +146,7 @@ class HomeViewModel extends ChangeNotifier {
     notifyListeners();
 
     loadUnreadNotificationsCount();
+    loadUnreadPendingWorkouts();
 
     final result = await _workoutRepository.getRecentWorkouts(
       limit: 10,

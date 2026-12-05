@@ -1708,6 +1708,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Background health read permission was denied'**
   String get healthBackgroundPermissionDenied;
+
+  /// No description provided for @newWorkoutsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 new workout available} other{{count} new workouts available}}'**
+  String newWorkoutsAvailable(int count);
+
+  /// No description provided for @viewAndSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync'**
+  String get viewAndSync;
+
+  /// No description provided for @markAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get markAsRead;
+
+  /// No description provided for @availableWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Workouts'**
+  String get availableWorkouts;
+
+  /// No description provided for @garminOpenApiTokenPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Garmin API Token Settings'**
+  String get garminOpenApiTokenPage;
 }
 
 class _AppLocalizationsDelegate

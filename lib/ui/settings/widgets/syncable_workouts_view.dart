@@ -13,6 +13,8 @@ class SyncableWorkoutDisplayItem {
     required this.isSynced,
     required this.isSyncing,
     required this.onSync,
+    this.sourceLabel,
+    this.onMarkAsRead,
     this.hasRoute = false,
     this.errorMessage,
   });
@@ -21,11 +23,13 @@ class SyncableWorkoutDisplayItem {
   final DateTime startTime;
   final String durationText;
   final IconData icon;
+  final String? sourceLabel;
   final bool hasRoute;
   final bool isSynced;
   final bool isSyncing;
   final String? errorMessage;
   final VoidCallback onSync;
+  final VoidCallback? onMarkAsRead;
 }
 
 /// Shared workout sync list scaffold used by Health Connect and Garmin Connect.
@@ -40,6 +44,7 @@ class SyncableWorkoutsView extends StatelessWidget {
     required this.onRefresh,
     required this.onSyncAll,
     required this.emptyText,
+    this.appBarActions,
     this.onLoadMore,
     this.loadMoreLabel,
     this.emptyLoadMoreLabel,
@@ -53,6 +58,7 @@ class SyncableWorkoutsView extends StatelessWidget {
   final VoidCallback onRefresh;
   final VoidCallback onSyncAll;
   final String emptyText;
+  final List<Widget>? appBarActions;
   final VoidCallback? onLoadMore;
   final String? loadMoreLabel;
   final String? emptyLoadMoreLabel;
@@ -67,6 +73,7 @@ class SyncableWorkoutsView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
+        actions: appBarActions,
       ),
       floatingActionButton: ListenableBuilder(
         listenable: Listenable.merge([
@@ -250,7 +257,9 @@ class SyncableWorkoutsView extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    _dateFormat.format(item.startTime),
+                    item.sourceLabel != null
+                        ? '${item.sourceLabel} • ${_dateFormat.format(item.startTime)}'
+                        : _dateFormat.format(item.startTime),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: colorScheme.onSurfaceVariant,
                         ),
@@ -330,10 +339,21 @@ class SyncableWorkoutsView extends StatelessWidget {
       );
     }
 
-    return IconButton.filledTonal(
-      onPressed: item.onSync,
-      icon: const Icon(Icons.cloud_upload_rounded),
-      tooltip: l10n.syncWorkout,
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (item.onMarkAsRead != null)
+          IconButton(
+            onPressed: item.onMarkAsRead,
+            icon: const Icon(Icons.done_rounded),
+            tooltip: l10n.markAsRead,
+          ),
+        IconButton.filledTonal(
+          onPressed: item.onSync,
+          icon: const Icon(Icons.cloud_upload_rounded),
+          tooltip: l10n.syncWorkout,
+        ),
+      ],
     );
   }
 }
