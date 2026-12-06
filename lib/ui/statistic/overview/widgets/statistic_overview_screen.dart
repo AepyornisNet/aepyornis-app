@@ -269,6 +269,8 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
 
     final aggregated =
         _aggregateBuckets(stats.buckets!, vm.workoutType, vm.per);
+    final speedUnit = preferredSpeedUnit(context);
+    final isPace = isPaceWorkoutType(vm.workoutType);
 
     if (aggregated.bucketKeys.isEmpty) {
       return Center(
@@ -339,35 +341,53 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
           ),
           const SizedBox(height: 16),
 
-          // Chart 4: Average Speed
+          // Chart 4: Average Speed / Pace
           _buildChartCard(
             context,
-            title: l10n.average_speed,
+            title: isPace ? l10n.average_pace : l10n.average_speed,
             icon: Icons.speed,
             chartWidget: _StatisticChart(
               bucketKeys: aggregated.bucketKeys,
               seriesData: aggregated.speedSeries,
               per: vm.per,
-              tooltipFormatter: (val) =>
-                  '${(val * 3.6).toStringAsFixed(1)} km/h',
-              yAxisFormatter: (val) => '${(val * 3.6).toStringAsFixed(0)} km/h',
+              tooltipFormatter: (val) => formatSpeedOrPace(
+                val,
+                workoutType: vm.workoutType,
+                speedUnit: speedUnit,
+                decimals: 1,
+              ),
+              yAxisFormatter: (val) => formatSpeedOrPace(
+                val,
+                workoutType: vm.workoutType,
+                speedUnit: speedUnit,
+                decimals: isPace ? 2 : 0,
+              ),
               chartColor: Colors.blue,
             ),
           ),
           const SizedBox(height: 16),
 
-          // Chart 5: Max Speed
+          // Chart 5: Max Speed / Pace
           _buildChartCard(
             context,
-            title: l10n.max_speed,
+            title: isPace ? l10n.max_pace : l10n.max_speed,
             icon: Icons.flash_on,
             chartWidget: _StatisticChart(
               bucketKeys: aggregated.bucketKeys,
               seriesData: aggregated.maxSpeedSeries,
               per: vm.per,
-              tooltipFormatter: (val) =>
-                  '${(val * 3.6).toStringAsFixed(1)} km/h',
-              yAxisFormatter: (val) => '${(val * 3.6).toStringAsFixed(0)} km/h',
+              tooltipFormatter: (val) => formatSpeedOrPace(
+                val,
+                workoutType: vm.workoutType,
+                speedUnit: speedUnit,
+                decimals: 1,
+              ),
+              yAxisFormatter: (val) => formatSpeedOrPace(
+                val,
+                workoutType: vm.workoutType,
+                speedUnit: speedUnit,
+                decimals: isPace ? 2 : 0,
+              ),
               chartColor: Colors.purple,
             ),
           ),
@@ -519,6 +539,8 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
     ColorScheme colorScheme,
   ) {
     final theme = Theme.of(context);
+    final speedUnit = preferredSpeedUnit(context);
+    final isPace = isPaceWorkoutType(record.workoutType);
     final workoutTypeStr =
         getLocalizedWorkoutTypeName(context, record.workoutType);
 
@@ -569,9 +591,13 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
             if (record.maxSpeed != null && record.maxSpeed!.value != null)
               _RecordRow(
                 icon: Icons.flash_on,
-                label: l10n.max_speed,
-                value:
-                    '${(record.maxSpeed!.value! * 3.6).toStringAsFixed(1)} km/h',
+                label: isPace ? l10n.max_pace : l10n.max_speed,
+                value: formatSpeedOrPace(
+                  record.maxSpeed!.value!,
+                  workoutType: record.workoutType,
+                  speedUnit: speedUnit,
+                  decimals: 1,
+                ),
                 date: record.maxSpeed!.date,
                 workoutId: record.maxSpeed!.workoutId,
               ),
@@ -580,9 +606,13 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 record.averageSpeed!.value != null)
               _RecordRow(
                 icon: Icons.speed,
-                label: l10n.average_speed,
-                value:
-                    '${(record.averageSpeed!.value! * 3.6).toStringAsFixed(1)} km/h',
+                label: isPace ? l10n.average_pace : l10n.average_speed,
+                value: formatSpeedOrPace(
+                  record.averageSpeed!.value!,
+                  workoutType: record.workoutType,
+                  speedUnit: speedUnit,
+                  decimals: 1,
+                ),
                 date: record.averageSpeed!.date,
                 workoutId: record.averageSpeed!.workoutId,
               ),

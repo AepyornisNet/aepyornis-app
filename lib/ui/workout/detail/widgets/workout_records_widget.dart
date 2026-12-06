@@ -1,20 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/map_data_details/map_data_details.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 
 class BestRecordItem {
   BestRecordItem({
     required this.label,
     required this.targetDistanceMeters,
     required this.durationSeconds,
-    required this.averageSpeedKmh,
+    required this.averageSpeedMps,
     required this.rank,
   });
 
   final String label;
   final double targetDistanceMeters;
   final double durationSeconds;
-  final double averageSpeedKmh;
+  final double averageSpeedMps;
   final int rank;
 }
 
@@ -38,10 +39,7 @@ class WorkoutRecordsWidget extends StatelessWidget {
                 0.0;
         final durationSecs =
             (item['duration_seconds'] as num?)?.toDouble() ?? 0.0;
-        var avgSpeed = (item['average_speed'] as num?)?.toDouble() ?? 0.0;
-        if (avgSpeed > 0 && avgSpeed < 30) {
-          avgSpeed = avgSpeed * 3.6;
-        }
+        final avgSpeedMps = (item['average_speed'] as num?)?.toDouble() ?? 0.0;
         final rank = (item['rank'] as num?)?.toInt() ?? 1;
 
         result.add(
@@ -49,7 +47,7 @@ class WorkoutRecordsWidget extends StatelessWidget {
             label: label,
             targetDistanceMeters: targetDist,
             durationSeconds: durationSecs,
-            averageSpeedKmh: avgSpeed,
+            averageSpeedMps: avgSpeedMps,
             rank: rank,
           ),
         );
@@ -104,14 +102,14 @@ class WorkoutRecordsWidget extends StatelessWidget {
       if (minDuration != double.infinity && minDuration > 0) {
         final actualDist =
             points[endIdx].totalDistance - points[startIdx].totalDistance;
-        final speedKmh = (actualDist / 1000.0) / (minDuration / 3600.0);
+        final speedMps = actualDist / minDuration;
 
         result.add(
           BestRecordItem(
             label: label,
             targetDistanceMeters: targetMeters,
             durationSeconds: minDuration,
-            averageSpeedKmh: speedKmh,
+            averageSpeedMps: speedMps,
             rank: 1,
           ),
         );
@@ -142,6 +140,7 @@ class WorkoutRecordsWidget extends StatelessWidget {
     }
 
     final theme = Theme.of(context);
+    final speedUnit = preferredSpeedUnit(context);
 
     return Card(
       elevation: 2,
@@ -221,7 +220,11 @@ class WorkoutRecordsWidget extends StatelessWidget {
                       ),
                       DataCell(
                         Text(
-                          '${r.averageSpeedKmh.toStringAsFixed(1)} km/h',
+                          formatSpeedOrPace(
+                            r.averageSpeedMps,
+                            workoutType: workout.type.value,
+                            speedUnit: speedUnit,
+                          ),
                           style: const TextStyle(fontFamily: 'monospace'),
                         ),
                       ),

@@ -437,5 +437,9 @@
   "leaderboard": "Leaderboard",
   "sortBest": "Best",
   "sortNewest": "Newest",
-  "noSegmentMatches": "No matching workouts found"
+  "noSegmentMatches": "No matching workouts found",
+  "pace": "Pace",
+  "average_pace": "Average pace",
+  "average_pace_no_pause": "Average pace (no pause)",
+  "max_pace": "Max pace"
 }

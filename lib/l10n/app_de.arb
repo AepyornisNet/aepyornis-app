@@ -430,5 +430,9 @@
   "leaderboard": "Bestenliste",
   "sortBest": "Beste",
   "sortNewest": "Neueste",
-  "noSegmentMatches": "Keine passenden Workouts gefunden"
+  "noSegmentMatches": "Keine passenden Workouts gefunden",
+  "pace": "Tempo",
+  "average_pace": "Ø Tempo",
+  "average_pace_no_pause": "Ø Tempo (ohne Pause)",
+  "max_pace": "Max. Tempo"
 }

@@ -740,7 +740,11 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
             final idx = entry.key;
             final m = entry.value;
             final actor = m.profileName ?? m.userName ?? m.workoutName;
-            final speedKmh = (m.averageSpeed * 3.6).toStringAsFixed(1);
+            final speedText = formatSpeedOrPace(
+              m.averageSpeed,
+              workoutType: widget.viewModel.segment?.category,
+              speedUnit: preferredSpeedUnit(context),
+            );
             return Card(
               margin: const EdgeInsets.only(bottom: 8),
               clipBehavior: Clip.antiAlias,
@@ -749,7 +753,7 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                   child: Text('${idx + 1}'),
                 ),
                 title: Text(actor),
-                subtitle: Text('${m.workoutName} • $speedKmh km/h'),
+                subtitle: Text('${m.workoutName} • $speedText'),
                 trailing: Text(
                   formatWorkoutDuration(m.duration.round()),
                   style: const TextStyle(fontWeight: FontWeight.bold),

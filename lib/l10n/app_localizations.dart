@@ -2410,6 +2410,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No matching workouts found'**
   String get noSegmentMatches;
+
+  /// No description provided for @pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get pace;
+
+  /// No description provided for @average_pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Average pace'**
+  String get average_pace;
+
+  /// No description provided for @average_pace_no_pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Average pace (no pause)'**
+  String get average_pace_no_pause;
+
+  /// No description provided for @max_pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Max pace'**
+  String get max_pace;
 }
 
 class _AppLocalizationsDelegate

@@ -216,7 +216,10 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
 
                   // Time Series Chart (if available)
                   if (hasPoints) ...[
-                    WorkoutDetailChart(workoutDetails: details),
+                    WorkoutDetailChart(
+                      workoutDetails: details,
+                      workoutType: workout.type.value,
+                    ),
                     WorkoutZoneDistributionWidget(
                       workoutDetails: details,
                       maxHeartRate: workout.maxHeartRate,
@@ -260,7 +263,10 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
 
             // Time series charts & analytical components if available
             if (hasPoints) ...[
-              WorkoutDetailChart(workoutDetails: details),
+              WorkoutDetailChart(
+                workoutDetails: details,
+                workoutType: workout.type.value,
+              ),
               WorkoutZoneDistributionWidget(
                 workoutDetails: details,
                 maxHeartRate: workout.maxHeartRate,

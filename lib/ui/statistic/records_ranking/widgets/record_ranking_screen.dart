@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:aepyornis_app/routing/routes.dart';
+import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 import 'package:aepyornis_app/ui/core/utils/workout_type_l10n.dart';
 import 'package:aepyornis_app/ui/statistic/records_ranking/view_models/record_ranking_viewmodel.dart';
 
@@ -54,6 +55,7 @@ class _RecordRankingScreenState extends State<RecordRankingScreen> {
 
     final sportName = getLocalizedWorkoutTypeName(context, vm.workoutType);
     final titleText = '$sportName - ${vm.label} Records';
+    final speedUnit = preferredSpeedUnit(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -115,10 +117,13 @@ class _RecordRankingScreenState extends State<RecordRankingScreen> {
                     dateStr = DateFormat.yMMMd().format(parsed.toLocal());
                   }
                 }
-                var speedKmh = entry.averageSpeed ?? 0.0;
-                if (speedKmh > 0 && speedKmh < 30) {
-                  speedKmh = speedKmh * 3.6;
-                }
+                final speedText = entry.averageSpeed != null
+                    ? formatSpeedOrPace(
+                        entry.averageSpeed,
+                        workoutType: vm.workoutType,
+                        speedUnit: speedUnit,
+                      )
+                    : '-';
                 final distMeters =
                     entry.distance ?? entry.targetDistance ?? 0.0;
 
@@ -184,7 +189,7 @@ class _RecordRankingScreenState extends State<RecordRankingScreen> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  '${(distMeters / 1000.0).toStringAsFixed(2)} km  ·  ${speedKmh.toStringAsFixed(1)} km/h',
+                                  '${(distMeters / 1000.0).toStringAsFixed(2)} km  ·  $speedText',
                                   style: theme.textTheme.bodySmall?.copyWith(
                                     color: colorScheme.onSurfaceVariant,
                                   ),

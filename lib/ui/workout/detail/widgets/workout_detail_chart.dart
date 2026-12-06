@@ -4,13 +4,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/map_data_details/map_data_details.dart';
 import 'package:aepyornis_app/domain/models/map_point/map_point.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
+import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 
 enum ChartMetricType { speed, elevation, heartRate, cadence, power }
 
 class WorkoutDetailChart extends StatefulWidget {
-  const WorkoutDetailChart({super.key, required this.workoutDetails});
+  const WorkoutDetailChart({
+    super.key,
+    required this.workoutDetails,
+    this.workoutType,
+  });
 
   final MapDataDetails workoutDetails;
+  final String? workoutType;
 
   @override
   State<WorkoutDetailChart> createState() => _WorkoutDetailChartState();
@@ -69,14 +75,22 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     return available;
   }
 
-  double _getMetricValue(MapPoint point, ChartMetricType type) {
+  double _getMetricValue(
+    MapPoint point,
+    ChartMetricType type, {
+    String? speedUnit,
+  }) {
     switch (type) {
       case ChartMetricType.speed:
         final speedVal = point.extraMetrics['speed'];
-        if (speedVal is num && speedVal > 0) {
-          return speedVal.toDouble() * 3.6;
-        }
-        return point.speedInKmH;
+        final mps = (speedVal is num && speedVal > 0)
+            ? speedVal.toDouble()
+            : point.speedInKmH / 3.6;
+        return convertSpeedOrPace(
+          mps,
+          workoutType: widget.workoutType,
+          speedUnit: speedUnit,
+        );
       case ChartMetricType.elevation:
         return point.elevation;
       case ChartMetricType.heartRate:
@@ -97,6 +111,9 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     final l10n = AppLocalizations.of(context);
     switch (type) {
       case ChartMetricType.speed:
+        if (isPaceWorkoutType(widget.workoutType)) {
+          return l10n?.pace ?? 'Pace';
+        }
         return l10n?.speed ?? 'Speed';
       case ChartMetricType.elevation:
         return l10n?.elevation ?? 'Elevation';
@@ -109,10 +126,13 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     }
   }
 
-  String _metricUnit(ChartMetricType type) {
+  String _metricUnit(ChartMetricType type, String speedUnit) {
     switch (type) {
       case ChartMetricType.speed:
-        return 'km/h';
+        return speedOrPaceUnitLabel(
+          workoutType: widget.workoutType,
+          speedUnit: speedUnit,
+        );
       case ChartMetricType.elevation:
         return 'm';
       case ChartMetricType.heartRate:
@@ -157,6 +177,8 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final speedUnit = preferredSpeedUnit(context);
+    final isPace = isPaceWorkoutType(widget.workoutType);
     final available = _availableMetrics();
     if (available.isEmpty) {
       return const SizedBox.shrink();
@@ -174,7 +196,7 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     int countVal = 0;
 
     for (var p in points) {
-      final val = _getMetricValue(p, _selectedMetric);
+      final val = _getMetricValue(p, _selectedMetric, speedUnit: speedUnit);
       if (_selectedMetric != ChartMetricType.elevation && val <= 0) {
         continue;
       }
@@ -208,7 +230,15 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     final displaySpots = _downsampleSpots(cleanSpots, targetCount: 250);
 
     final color = _metricColor(_selectedMetric);
-    final unit = _metricUnit(_selectedMetric);
+    final unit = _metricUnit(_selectedMetric, speedUnit);
+    String formatChartVal(double value, {bool includeUnit = true}) {
+      if (_selectedMetric == ChartMetricType.speed && isPace) {
+        final formatted = formatPace(value, speedUnit: speedUnit);
+        return includeUnit ? formatted : formatted.split(' ').first;
+      }
+      final numStr = value.toStringAsFixed(includeUnit ? 1 : 0);
+      return includeUnit ? '$numStr $unit' : numStr;
+    }
 
     return Card(
       elevation: 2,
@@ -269,17 +299,17 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                   children: [
                     _StatMiniColumn(
                       label: 'MIN',
-                      value: '${minVal.toStringAsFixed(1)} $unit',
+                      value: formatChartVal(minVal),
                     ),
                     _StatMiniColumn(
                       label: 'AVG',
-                      value: '${avgVal.toStringAsFixed(1)} $unit',
+                      value: formatChartVal(avgVal),
                       highlight: true,
                       color: color,
                     ),
                     _StatMiniColumn(
                       label: 'MAX',
-                      value: '${maxVal.toStringAsFixed(1)} $unit',
+                      value: formatChartVal(maxVal),
                     ),
                   ],
                 ),
@@ -318,7 +348,7 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                               reservedSize: 42,
                               getTitlesWidget: (value, meta) {
                                 return Text(
-                                  value.toStringAsFixed(0),
+                                  formatChartVal(value, includeUnit: false),
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: Colors.grey.shade600,
@@ -358,7 +388,7 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                                     ? '${spot.x.toStringAsFixed(2)} km'
                                     : '${spot.x.toStringAsFixed(1)} min';
                                 return LineTooltipItem(
-                                  '${spot.y.toStringAsFixed(1)} $unit\n$xLabel',
+                                  '${formatChartVal(spot.y)}\n$xLabel',
                                   const TextStyle(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,
