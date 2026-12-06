@@ -23,6 +23,9 @@ mixin _$Measurement {
   double? get weight;
   @JsonKey(name: 'resting_heart_rate')
   double? get restingHeartRate;
+  @JsonKey(name: 'max_heart_rate')
+  double? get maxHeartRate;
+  double? get ftp;
   String get date;
   double? get height;
 
@@ -55,6 +58,9 @@ mixin _$Measurement {
                 other.weight == _this.weight) &&
             (identical(other.restingHeartRate, _this.restingHeartRate) ||
                 other.restingHeartRate == _this.restingHeartRate) &&
+            (identical(other.maxHeartRate, _this.maxHeartRate) ||
+                other.maxHeartRate == _this.maxHeartRate) &&
+            (identical(other.ftp, _this.ftp) || other.ftp == _this.ftp) &&
             (identical(other.date, _this.date) || other.date == _this.date) &&
             (identical(other.height, _this.height) ||
                 other.height == _this.height));
@@ -73,6 +79,8 @@ mixin _$Measurement {
         _this.userID,
         _this.weight,
         _this.restingHeartRate,
+        _this.maxHeartRate,
+        _this.ftp,
         _this.date,
         _this.height);
   }
@@ -80,7 +88,7 @@ mixin _$Measurement {
   @override
   String toString() {
     final _this = this as Measurement;
-    return 'Measurement(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, steps: ${_this.steps}, userID: ${_this.userID}, weight: ${_this.weight}, restingHeartRate: ${_this.restingHeartRate}, date: ${_this.date}, height: ${_this.height})';
+    return 'Measurement(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, steps: ${_this.steps}, userID: ${_this.userID}, weight: ${_this.weight}, restingHeartRate: ${_this.restingHeartRate}, maxHeartRate: ${_this.maxHeartRate}, ftp: ${_this.ftp}, date: ${_this.date}, height: ${_this.height})';
   }
 }
 
@@ -98,6 +106,8 @@ abstract mixin class $MeasurementCopyWith<$Res> {
       int? userID,
       double? weight,
       @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
+      @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+      double? ftp,
       String date,
       double? height});
 }
@@ -121,6 +131,8 @@ class _$MeasurementCopyWithImpl<$Res> implements $MeasurementCopyWith<$Res> {
     Object? userID = freezed,
     Object? weight = freezed,
     Object? restingHeartRate = freezed,
+    Object? maxHeartRate = freezed,
+    Object? ftp = freezed,
     Object? date = null,
     Object? height = freezed,
   }) {
@@ -152,6 +164,14 @@ class _$MeasurementCopyWithImpl<$Res> implements $MeasurementCopyWith<$Res> {
       restingHeartRate: freezed == restingHeartRate
           ? _self.restingHeartRate
           : restingHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      maxHeartRate: freezed == maxHeartRate
+          ? _self.maxHeartRate
+          : maxHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      ftp: freezed == ftp
+          ? _self.ftp
+          : ftp // ignore: cast_nullable_to_non_nullable
               as double?,
       date: null == date
           ? _self.date
@@ -266,6 +286,8 @@ extension MeasurementPatterns on Measurement {
             int? userID,
             double? weight,
             @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
+            @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+            double? ftp,
             String date,
             double? height)?
         $default, {
@@ -282,6 +304,8 @@ extension MeasurementPatterns on Measurement {
             _that.userID,
             _that.weight,
             _that.restingHeartRate,
+            _that.maxHeartRate,
+            _that.ftp,
             _that.date,
             _that.height);
       case _:
@@ -312,6 +336,8 @@ extension MeasurementPatterns on Measurement {
             int? userID,
             double? weight,
             @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
+            @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+            double? ftp,
             String date,
             double? height)
         $default,
@@ -327,6 +353,8 @@ extension MeasurementPatterns on Measurement {
             _that.userID,
             _that.weight,
             _that.restingHeartRate,
+            _that.maxHeartRate,
+            _that.ftp,
             _that.date,
             _that.height);
       case _:
@@ -356,6 +384,8 @@ extension MeasurementPatterns on Measurement {
             int? userID,
             double? weight,
             @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
+            @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+            double? ftp,
             String date,
             double? height)?
         $default,
@@ -371,6 +401,8 @@ extension MeasurementPatterns on Measurement {
             _that.userID,
             _that.weight,
             _that.restingHeartRate,
+            _that.maxHeartRate,
+            _that.ftp,
             _that.date,
             _that.height);
       case _:
@@ -390,6 +422,8 @@ class _Measurement implements Measurement {
       this.userID,
       required this.weight,
       @JsonKey(name: 'resting_heart_rate') this.restingHeartRate,
+      @JsonKey(name: 'max_heart_rate') this.maxHeartRate,
+      this.ftp,
       required this.date,
       required this.height});
   factory _Measurement.fromJson(Map<String, dynamic> json) =>
@@ -411,6 +445,11 @@ class _Measurement implements Measurement {
   @override
   @JsonKey(name: 'resting_heart_rate')
   final double? restingHeartRate;
+  @override
+  @JsonKey(name: 'max_heart_rate')
+  final double? maxHeartRate;
+  @override
+  final double? ftp;
   @override
   final String date;
   @override
@@ -446,6 +485,9 @@ class _Measurement implements Measurement {
             (identical(other.weight, weight) || other.weight == weight) &&
             (identical(other.restingHeartRate, restingHeartRate) ||
                 other.restingHeartRate == restingHeartRate) &&
+            (identical(other.maxHeartRate, maxHeartRate) ||
+                other.maxHeartRate == maxHeartRate) &&
+            (identical(other.ftp, ftp) || other.ftp == ftp) &&
             (identical(other.date, date) || other.date == date) &&
             (identical(other.height, height) || other.height == height));
   }
@@ -454,12 +496,12 @@ class _Measurement implements Measurement {
   @override
   int get hashCode {
     return Object.hash(runtimeType, id, createdAt, updatedAt, steps, userID,
-        weight, restingHeartRate, date, height);
+        weight, restingHeartRate, maxHeartRate, ftp, date, height);
   }
 
   @override
   String toString() {
-    return 'Measurement(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, steps: $steps, userID: $userID, weight: $weight, restingHeartRate: $restingHeartRate, date: $date, height: $height)';
+    return 'Measurement(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, steps: $steps, userID: $userID, weight: $weight, restingHeartRate: $restingHeartRate, maxHeartRate: $maxHeartRate, ftp: $ftp, date: $date, height: $height)';
   }
 }
 
@@ -479,6 +521,8 @@ abstract mixin class _$MeasurementCopyWith<$Res>
       int? userID,
       double? weight,
       @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
+      @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+      double? ftp,
       String date,
       double? height});
 }
@@ -502,6 +546,8 @@ class __$MeasurementCopyWithImpl<$Res> implements _$MeasurementCopyWith<$Res> {
     Object? userID = freezed,
     Object? weight = freezed,
     Object? restingHeartRate = freezed,
+    Object? maxHeartRate = freezed,
+    Object? ftp = freezed,
     Object? date = null,
     Object? height = freezed,
   }) {
@@ -533,6 +579,14 @@ class __$MeasurementCopyWithImpl<$Res> implements _$MeasurementCopyWith<$Res> {
       restingHeartRate: freezed == restingHeartRate
           ? _self.restingHeartRate
           : restingHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      maxHeartRate: freezed == maxHeartRate
+          ? _self.maxHeartRate
+          : maxHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      ftp: freezed == ftp
+          ? _self.ftp
+          : ftp // ignore: cast_nullable_to_non_nullable
               as double?,
       date: null == date
           ? _self.date

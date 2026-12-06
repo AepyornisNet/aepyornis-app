@@ -5,6 +5,8 @@ import 'package:aepyornis_app/ui/auth/login/view_models/login_viewmodel.dart';
 import 'package:aepyornis_app/ui/core/ui/main_scaffold.dart';
 import 'package:aepyornis_app/ui/home/view_models/home_viewmodel.dart';
 import 'package:aepyornis_app/ui/home/widgets/home_screen.dart';
+import 'package:aepyornis_app/ui/measurement/view_models/measurement_list_viewmodel.dart';
+import 'package:aepyornis_app/ui/measurement/widgets/measurement_list_screen.dart';
 import 'package:aepyornis_app/ui/notification/view_models/notification_viewmodel.dart';
 import 'package:aepyornis_app/ui/notification/widgets/notification_screen.dart';
 import 'package:aepyornis_app/ui/settings/view_models/combined_workouts_viewmodel.dart';
@@ -90,6 +92,17 @@ GoRouter createRouter(AuthRepository authRepository) {
             viewModel: FollowersViewModel(
               authRepository: context.read(),
               apiClient: context.read(),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.measurements,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          return MeasurementListScreen(
+            viewModel: MeasurementListViewModel(
+              measurementRepository: context.read(),
             ),
           );
         },

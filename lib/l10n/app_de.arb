@@ -382,5 +382,20 @@
   "refreshAllWorkouts": "Alle Workouts aktualisieren",
   "refreshAllWorkoutsSubtitle": "Dadurch werden die Statistiken für alle deine Workouts neu berechnet",
   "refreshAllWorkoutsConfirm": "Möchtest du wirklich alle Workouts aktualisieren? Dies kann einige Minuten dauern.",
-  "workoutsRefreshed": "Workouts aktualisiert"
+  "workoutsRefreshed": "Workouts aktualisiert",
+  "measurements": "Messwerte",
+  "measurementsSubtitle": "Gewicht, Größe, Schritte, FTP & Herzfrequenz",
+  "addMeasurement": "Messwert hinzufügen",
+  "editMeasurement": "Messwert bearbeiten",
+  "deleteMeasurement": "Messwert löschen",
+  "deleteMeasurementConfirm": "Möchtest du diesen Messwert wirklich löschen?",
+  "delete": "Löschen",
+  "dateLabel": "Datum",
+  "stepsLabel": "Schritte",
+  "ftpLabel": "FTP",
+  "restingHrLabel": "Ruhepuls",
+  "maxHrLabel": "Maximalpuls",
+  "noMeasurementsFound": "Keine Messwerte gefunden",
+  "measurementSaved": "Messwert gespeichert",
+  "measurementDeleted": "Messwert gelöscht"
 }

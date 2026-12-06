@@ -2122,6 +2122,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workouts refreshed'**
   String get workoutsRefreshed;
+
+  /// No description provided for @measurements.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements'**
+  String get measurements;
+
+  /// No description provided for @measurementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight, height, steps, FTP & heart rate'**
+  String get measurementsSubtitle;
+
+  /// No description provided for @addMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Add measurement'**
+  String get addMeasurement;
+
+  /// No description provided for @editMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit measurement'**
+  String get editMeasurement;
+
+  /// No description provided for @deleteMeasurement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete measurement'**
+  String get deleteMeasurement;
+
+  /// No description provided for @deleteMeasurementConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this measurement?'**
+  String get deleteMeasurementConfirm;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @stepsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get stepsLabel;
+
+  /// No description provided for @ftpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FTP'**
+  String get ftpLabel;
+
+  /// No description provided for @restingHrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Resting HR'**
+  String get restingHrLabel;
+
+  /// No description provided for @maxHrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HR'**
+  String get maxHrLabel;
+
+  /// No description provided for @noMeasurementsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No measurements found'**
+  String get noMeasurementsFound;
+
+  /// No description provided for @measurementSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement saved'**
+  String get measurementSaved;
+
+  /// No description provided for @measurementDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurement deleted'**
+  String get measurementDeleted;
 }
 
 class _AppLocalizationsDelegate

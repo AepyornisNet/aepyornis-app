@@ -35,6 +35,7 @@ abstract final class Routes {
   static const settingsActionsRelative = 'actions';
   static const settingsActions = '$settings/$settingsActionsRelative';
   static const followers = '/followers';
+  static const measurements = '/measurements';
   static const notifications = '/notifications';
   static const syncWorkouts = '/sync-workouts';
 }
