@@ -182,7 +182,9 @@ class ApiClient {
     int? steps,
     double? weightKg,
     double? heightCm,
+    double? ftp,
     int? restingHeartRate,
+    int? maxHeartRate,
   }) async {
     final payload = <String, dynamic>{
       'date': date.toIso8601String().substring(0, 10),
@@ -197,8 +199,14 @@ class ApiClient {
     if (heightCm != null) {
       payload['height'] = heightCm;
     }
+    if (ftp != null) {
+      payload['ftp'] = ftp;
+    }
     if (restingHeartRate != null) {
       payload['resting_heart_rate'] = restingHeartRate;
+    }
+    if (maxHeartRate != null) {
+      payload['max_heart_rate'] = maxHeartRate;
     }
 
     if (payload.length == 1) {
@@ -215,6 +223,22 @@ class ApiClient {
         return Success(0);
       } else {
         return Failure(HttpException("Invalid response"));
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteMeasurement(String date) async {
+    try {
+      final dateStr = date.length >= 10 ? date.substring(0, 10) : date;
+      final response = await _delete(_url('/api/v2/measurements/$dateStr'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
       }
     } on Exception catch (e) {
       return Failure(e);

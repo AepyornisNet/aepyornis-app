@@ -22,6 +22,12 @@ abstract class Measurement with _$Measurement {
     /* Resting heart rate (beats per minute) */
     @JsonKey(name: 'resting_heart_rate') double? restingHeartRate,
 
+    /* Maximum heart rate (beats per minute) */
+    @JsonKey(name: 'max_heart_rate') double? maxHeartRate,
+
+    /* Functional Threshold Power (watts) */
+    double? ftp,
+
     /* The date of the measurement (yyyy-mm-dd) */
     required String date,
 

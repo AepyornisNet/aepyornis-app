@@ -382,5 +382,20 @@
   "refreshAllWorkouts": "Refresh all your workouts",
   "refreshAllWorkoutsSubtitle": "This will recalculate statistics for all your workouts",
   "refreshAllWorkoutsConfirm": "Are you sure you want to refresh all your workouts? This may take several minutes.",
-  "workoutsRefreshed": "Workouts refreshed"
+  "workoutsRefreshed": "Workouts refreshed",
+  "measurements": "Measurements",
+  "measurementsSubtitle": "Weight, height, steps, FTP & heart rate",
+  "addMeasurement": "Add measurement",
+  "editMeasurement": "Edit measurement",
+  "deleteMeasurement": "Delete measurement",
+  "deleteMeasurementConfirm": "Are you sure you want to delete this measurement?",
+  "delete": "Delete",
+  "dateLabel": "Date",
+  "stepsLabel": "Steps",
+  "ftpLabel": "FTP",
+  "restingHrLabel": "Resting HR",
+  "maxHrLabel": "Max HR",
+  "noMeasurementsFound": "No measurements found",
+  "measurementSaved": "Measurement saved",
+  "measurementDeleted": "Measurement deleted"
 }

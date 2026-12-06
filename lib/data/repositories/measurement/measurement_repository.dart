@@ -16,8 +16,12 @@ abstract class MeasurementRepository {
     int? steps,
     double? weightKg,
     double? heightCm,
+    double? ftp,
     int? restingHeartRate,
+    int? maxHeartRate,
   });
+
+  Future<Result<void>> deleteMeasurement(String date);
 
   // Fetches the full [Measurement] list from the server and updates the local cache
   Future<Result<void>> updateMeasurements();

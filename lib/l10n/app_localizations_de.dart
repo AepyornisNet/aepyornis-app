@@ -1072,4 +1072,51 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workoutsRefreshed => 'Workouts aktualisiert';
+
+  @override
+  String get measurements => 'Messwerte';
+
+  @override
+  String get measurementsSubtitle =>
+      'Gewicht, Größe, Schritte, FTP & Herzfrequenz';
+
+  @override
+  String get addMeasurement => 'Messwert hinzufügen';
+
+  @override
+  String get editMeasurement => 'Messwert bearbeiten';
+
+  @override
+  String get deleteMeasurement => 'Messwert löschen';
+
+  @override
+  String get deleteMeasurementConfirm =>
+      'Möchtest du diesen Messwert wirklich löschen?';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get dateLabel => 'Datum';
+
+  @override
+  String get stepsLabel => 'Schritte';
+
+  @override
+  String get ftpLabel => 'FTP';
+
+  @override
+  String get restingHrLabel => 'Ruhepuls';
+
+  @override
+  String get maxHrLabel => 'Maximalpuls';
+
+  @override
+  String get noMeasurementsFound => 'Keine Messwerte gefunden';
+
+  @override
+  String get measurementSaved => 'Messwert gespeichert';
+
+  @override
+  String get measurementDeleted => 'Messwert gelöscht';
 }

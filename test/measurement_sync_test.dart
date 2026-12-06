@@ -45,17 +45,24 @@ class _FakeMeasurementRepository implements MeasurementRepository {
     int? steps,
     double? weightKg,
     double? heightCm,
+    double? ftp,
     int? restingHeartRate,
+    int? maxHeartRate,
   }) async {
     upserts.add({
       'date': DateFormat('yyyy-MM-dd').format(date),
       'steps': steps,
       'weightKg': weightKg,
       'heightCm': heightCm,
+      'ftp': ftp,
       'restingHeartRate': restingHeartRate,
+      'maxHeartRate': maxHeartRate,
     });
     return const Success(0);
   }
+
+  @override
+  Future<Result<void>> deleteMeasurement(String date) async => const Success(0);
 }
 
 class _FakeHealthConnectService extends HealthConnectService {

@@ -1062,4 +1062,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workoutsRefreshed => 'Workouts refreshed';
+
+  @override
+  String get measurements => 'Measurements';
+
+  @override
+  String get measurementsSubtitle => 'Weight, height, steps, FTP & heart rate';
+
+  @override
+  String get addMeasurement => 'Add measurement';
+
+  @override
+  String get editMeasurement => 'Edit measurement';
+
+  @override
+  String get deleteMeasurement => 'Delete measurement';
+
+  @override
+  String get deleteMeasurementConfirm =>
+      'Are you sure you want to delete this measurement?';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get stepsLabel => 'Steps';
+
+  @override
+  String get ftpLabel => 'FTP';
+
+  @override
+  String get restingHrLabel => 'Resting HR';
+
+  @override
+  String get maxHrLabel => 'Max HR';
+
+  @override
+  String get noMeasurementsFound => 'No measurements found';
+
+  @override
+  String get measurementSaved => 'Measurement saved';
+
+  @override
+  String get measurementDeleted => 'Measurement deleted';
 }

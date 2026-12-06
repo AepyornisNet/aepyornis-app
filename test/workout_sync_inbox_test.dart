@@ -163,8 +163,14 @@ class _FakeMeasurementRepository implements MeasurementRepository {
     int? steps,
     double? weightKg,
     double? heightCm,
+    double? ftp,
     int? restingHeartRate,
+    int? maxHeartRate,
   }) =>
+      Future.value(const Success(0));
+
+  @override
+  Future<Result<void>> deleteMeasurement(String date) =>
       Future.value(const Success(0));
 }
 

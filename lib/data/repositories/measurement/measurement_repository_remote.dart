@@ -85,21 +85,40 @@ class MeasurementRepositoryRemote implements MeasurementRepository {
     int? steps,
     double? weightKg,
     double? heightCm,
+    double? ftp,
     int? restingHeartRate,
+    int? maxHeartRate,
   }) async {
     final response = await _apiClient.upsertMeasurement(
       date: date,
       steps: steps,
       weightKg: weightKg,
       heightCm: heightCm,
+      ftp: ftp,
       restingHeartRate: restingHeartRate,
+      maxHeartRate: maxHeartRate,
     );
 
     try {
       response.getOrThrow();
+      _cachedMeasurements = null;
       return Success(0);
     } on Exception catch (e) {
       return Failure(e);
     }
+  }
+
+  @override
+  Future<Result<void>> deleteMeasurement(String date) async {
+    final response = await _apiClient.deleteMeasurement(date);
+    if (response.isSuccess()) {
+      final datePrefix = date.length >= 10 ? date.substring(0, 10) : date;
+      _cachedMeasurements?.removeWhere(
+        (m) =>
+            (m.date.length >= 10 ? m.date.substring(0, 10) : m.date) ==
+            datePrefix,
+      );
+    }
+    return response;
   }
 }
