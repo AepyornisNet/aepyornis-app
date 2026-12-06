@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'map_data.dart';
@@ -9,6 +9,7 @@ part of 'map_data.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -32,24 +33,32 @@ mixin _$MapData {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MapData;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MapData &&
-            (identical(other.center, center) || other.center == center) &&
-            (identical(other.creator, creator) || other.creator == creator) &&
+            (identical(other.center, _this.center) ||
+                other.center == _this.center) &&
+            (identical(other.creator, _this.creator) ||
+                other.creator == _this.creator) &&
             const DeepCollectionEquality()
-                .equals(other.extraMetrics, extraMetrics) &&
-            (identical(other.details, details) || other.details == details));
+                .equals(other.extraMetrics, _this.extraMetrics) &&
+            (identical(other.details, _this.details) ||
+                other.details == _this.details));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, center, creator,
-      const DeepCollectionEquality().hash(extraMetrics), details);
+  int get hashCode {
+    final _this = this as MapData;
+    return Object.hash(runtimeType, _this.center, _this.creator,
+        const DeepCollectionEquality().hash(_this.extraMetrics), _this.details);
+  }
 
   @override
   String toString() {
-    return 'MapData(center: $center, creator: $creator, extraMetrics: $extraMetrics, details: $details)';
+    final _this = this as MapData;
+    return 'MapData(center: ${_this.center}, creator: ${_this.creator}, extraMetrics: ${_this.extraMetrics}, details: ${_this.details})';
   }
 }
 
@@ -85,7 +94,7 @@ class _$MapDataCopyWithImpl<$Res> implements $MapDataCopyWith<$Res> {
     Object? extraMetrics = null,
     Object? details = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MapData(
       center: freezed == center
           ? _self.center
           : center // ignore: cast_nullable_to_non_nullable
@@ -315,8 +324,7 @@ class _MapData implements MapData {
   const _MapData(
       {this.center,
       this.creator,
-      @JsonKey(name: 'extra_metrics')
-      final List<String> extraMetrics = const [],
+      @JsonKey(name: 'extra_metrics') List<String> extraMetrics = const [],
       this.details})
       : _extraMetrics = extraMetrics;
   factory _MapData.fromJson(Map<String, dynamic> json) =>
@@ -361,14 +369,16 @@ class _MapData implements MapData {
             (identical(other.center, center) || other.center == center) &&
             (identical(other.creator, creator) || other.creator == creator) &&
             const DeepCollectionEquality()
-                .equals(other._extraMetrics, _extraMetrics) &&
+                .equals(other.extraMetrics, _extraMetrics) &&
             (identical(other.details, details) || other.details == details));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, center, creator,
-      const DeepCollectionEquality().hash(_extraMetrics), details);
+  int get hashCode {
+    return Object.hash(runtimeType, center, creator,
+        const DeepCollectionEquality().hash(_extraMetrics), details);
+  }
 
   @override
   String toString() {

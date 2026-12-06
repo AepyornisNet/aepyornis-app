@@ -142,6 +142,52 @@ class AuthRepositoryRemote extends AuthRepository {
     _currentUser = null;
   }
 
+  @override
+  Future<Result<User>> getProfile() async {
+    final result = await _apiClient.getProfile();
+    if (result.isSuccess()) {
+      final nextUser = result.getOrNull();
+      if (_currentUser != nextUser) {
+        _currentUser = nextUser;
+        notifyListeners();
+      }
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<User>> updateProfile(Map<String, dynamic> payload) async {
+    final result = await _apiClient.updateProfile(payload);
+    if (result.isSuccess()) {
+      _currentUser = result.getOrNull();
+      notifyListeners();
+    }
+    return result;
+  }
+
+  @override
+  Future<Result<int>> applyMetricPreferences({
+    required bool purgeDisabledData,
+  }) {
+    return _apiClient.applyMetricPreferences(
+      purgeDisabledData: purgeDisabledData,
+    );
+  }
+
+  @override
+  Future<Result<bool>> enableActivityPub() async {
+    final res = await _apiClient.enableActivityPub();
+    if (res.isSuccess()) {
+      await getProfile();
+    }
+    return res;
+  }
+
+  @override
+  Future<Result<String>> refreshWorkouts() {
+    return _apiClient.refreshWorkouts();
+  }
+
   Future<bool> _fetchUser() async {
     final result = await _apiClient.whoAmI();
 

@@ -16,4 +16,16 @@ abstract class AuthRepository extends ChangeNotifier {
   Future<Result<void>> loginWithOAuth({required String serverUrl});
 
   Future<Result<void>> logout();
+
+  Future<Result<User>> getProfile();
+
+  Future<Result<User>> updateProfile(Map<String, dynamic> payload);
+
+  Future<Result<int>> applyMetricPreferences({
+    required bool purgeDisabledData,
+  });
+
+  Future<Result<bool>> enableActivityPub();
+
+  Future<Result<String>> refreshWorkouts();
 }

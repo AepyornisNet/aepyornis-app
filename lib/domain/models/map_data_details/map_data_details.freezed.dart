@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'map_data_details.dart';
@@ -9,6 +9,7 @@ part of 'map_data_details.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -16,9 +17,9 @@ T _$identity<T>(T value) => value;
 mixin _$MapDataDetails {
   int? get id;
   String? get createdAt;
-  String? get updatedAt; /* The ID of the map data these details belong to */
-  int get mapDataID; /* The GPS points of the workout */
-  List<MapPoint> get points; /* Zone ranges from API for heart-rate and power */
+  String? get updatedAt;
+  int get mapDataID;
+  List<MapPoint> get points;
   @JsonKey(name: 'zone_ranges')
   Map<String, dynamic>? get zoneRanges;
 
@@ -35,35 +36,40 @@ mixin _$MapDataDetails {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MapDataDetails;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MapDataDetails &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
-            (identical(other.mapDataID, mapDataID) ||
-                other.mapDataID == mapDataID) &&
-            const DeepCollectionEquality().equals(other.points, points) &&
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.mapDataID, _this.mapDataID) ||
+                other.mapDataID == _this.mapDataID) &&
+            const DeepCollectionEquality().equals(other.points, _this.points) &&
             const DeepCollectionEquality()
-                .equals(other.zoneRanges, zoneRanges));
+                .equals(other.zoneRanges, _this.zoneRanges));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      createdAt,
-      updatedAt,
-      mapDataID,
-      const DeepCollectionEquality().hash(points),
-      const DeepCollectionEquality().hash(zoneRanges));
+  int get hashCode {
+    final _this = this as MapDataDetails;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.createdAt,
+        _this.updatedAt,
+        _this.mapDataID,
+        const DeepCollectionEquality().hash(_this.points),
+        const DeepCollectionEquality().hash(_this.zoneRanges));
+  }
 
   @override
   String toString() {
-    return 'MapDataDetails(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, mapDataID: $mapDataID, points: $points, zoneRanges: $zoneRanges)';
+    final _this = this as MapDataDetails;
+    return 'MapDataDetails(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, mapDataID: ${_this.mapDataID}, points: ${_this.points}, zoneRanges: ${_this.zoneRanges})';
   }
 }
 
@@ -102,7 +108,7 @@ class _$MapDataDetailsCopyWithImpl<$Res>
     Object? points = null,
     Object? zoneRanges = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(MapDataDetails(
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -320,8 +326,8 @@ class _MapDataDetails implements MapDataDetails {
       this.createdAt,
       this.updatedAt,
       required this.mapDataID,
-      final List<MapPoint> points = const [],
-      @JsonKey(name: 'zone_ranges') final Map<String, dynamic>? zoneRanges})
+      List<MapPoint> points = const [],
+      @JsonKey(name: 'zone_ranges') Map<String, dynamic>? zoneRanges})
       : _points = points,
         _zoneRanges = zoneRanges;
   factory _MapDataDetails.fromJson(Map<String, dynamic> json) =>
@@ -333,12 +339,9 @@ class _MapDataDetails implements MapDataDetails {
   final String? createdAt;
   @override
   final String? updatedAt;
-/* The ID of the map data these details belong to */
   @override
   final int mapDataID;
-/* The GPS points of the workout */
   final List<MapPoint> _points;
-/* The GPS points of the workout */
   @override
   @JsonKey()
   List<MapPoint> get points {
@@ -347,9 +350,7 @@ class _MapDataDetails implements MapDataDetails {
     return EqualUnmodifiableListView(_points);
   }
 
-/* Zone ranges from API for heart-rate and power */
   final Map<String, dynamic>? _zoneRanges;
-/* Zone ranges from API for heart-rate and power */
   @override
   @JsonKey(name: 'zone_ranges')
   Map<String, dynamic>? get zoneRanges {
@@ -387,21 +388,23 @@ class _MapDataDetails implements MapDataDetails {
                 other.updatedAt == updatedAt) &&
             (identical(other.mapDataID, mapDataID) ||
                 other.mapDataID == mapDataID) &&
-            const DeepCollectionEquality().equals(other._points, _points) &&
+            const DeepCollectionEquality().equals(other.points, _points) &&
             const DeepCollectionEquality()
-                .equals(other._zoneRanges, _zoneRanges));
+                .equals(other.zoneRanges, _zoneRanges));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      createdAt,
-      updatedAt,
-      mapDataID,
-      const DeepCollectionEquality().hash(_points),
-      const DeepCollectionEquality().hash(_zoneRanges));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        id,
+        createdAt,
+        updatedAt,
+        mapDataID,
+        const DeepCollectionEquality().hash(_points),
+        const DeepCollectionEquality().hash(_zoneRanges));
+  }
 
   @override
   String toString() {

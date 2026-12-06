@@ -26,6 +26,15 @@ abstract final class Routes {
       '$settingsGarmin/$settingsGarminWorkoutsRelative';
   static const settingsHammerheadRelative = 'hammerhead';
   static const settingsHammerhead = '$settings/$settingsHammerheadRelative';
+  static const settingsProfileRelative = 'profile';
+  static const settingsProfile = '$settings/$settingsProfileRelative';
+  static const settingsPrivacyRelative = 'privacy';
+  static const settingsPrivacy = '$settings/$settingsPrivacyRelative';
+  static const settingsFollowersRelative = 'followers';
+  static const settingsFollowers = '$settings/$settingsFollowersRelative';
+  static const settingsActionsRelative = 'actions';
+  static const settingsActions = '$settings/$settingsActionsRelative';
+  static const followers = '/followers';
   static const notifications = '/notifications';
   static const syncWorkouts = '/sync-workouts';
 }

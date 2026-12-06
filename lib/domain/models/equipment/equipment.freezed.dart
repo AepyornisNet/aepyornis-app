@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'equipment.dart';
@@ -9,6 +9,7 @@ part of 'equipment.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -16,12 +17,10 @@ T _$identity<T>(T value) => value;
 mixin _$Equipment {
   int? get id;
   String? get createdAt;
-  String? get updatedAt; /* Whether this equipment is active */
-  bool get active; /* Which workout types to add this equipment by default */
-// required List<DatabaseWorkoutType> defaultFor,
-/* More information about the equipment */
-  String get description; /* The name of the gear */
-  String get name; // required DatabaseUser user,
+  String? get updatedAt;
+  bool get active;
+  String get description;
+  String get name;
   int get userID;
 
   /// Create a copy of Equipment
@@ -36,29 +35,36 @@ mixin _$Equipment {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as Equipment;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is Equipment &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
-            (identical(other.active, active) || other.active == active) &&
-            (identical(other.description, description) ||
-                other.description == description) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.userID, userID) || other.userID == userID));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.description, _this.description) ||
+                other.description == _this.description) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.userID, _this.userID) ||
+                other.userID == _this.userID));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, createdAt, updatedAt, active, description, name, userID);
+  int get hashCode {
+    final _this = this as Equipment;
+    return Object.hash(runtimeType, _this.id, _this.createdAt, _this.updatedAt,
+        _this.active, _this.description, _this.name, _this.userID);
+  }
 
   @override
   String toString() {
-    return 'Equipment(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, description: $description, name: $name, userID: $userID)';
+    final _this = this as Equipment;
+    return 'Equipment(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, active: ${_this.active}, description: ${_this.description}, name: ${_this.name}, userID: ${_this.userID})';
   }
 }
 
@@ -97,7 +103,7 @@ class _$EquipmentCopyWithImpl<$Res> implements $EquipmentCopyWith<$Res> {
     Object? name = null,
     Object? userID = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(Equipment(
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -316,19 +322,13 @@ class _Equipment implements Equipment {
   final String? createdAt;
   @override
   final String? updatedAt;
-/* Whether this equipment is active */
   @override
   final bool active;
-/* Which workout types to add this equipment by default */
-// required List<DatabaseWorkoutType> defaultFor,
-/* More information about the equipment */
   @override
   @JsonKey()
   final String description;
-/* The name of the gear */
   @override
   final String name;
-// required DatabaseUser user,
   @override
   final int userID;
 
@@ -366,8 +366,10 @@ class _Equipment implements Equipment {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, createdAt, updatedAt, active, description, name, userID);
+  int get hashCode {
+    return Object.hash(runtimeType, id, createdAt, updatedAt, active,
+        description, name, userID);
+  }
 
   @override
   String toString() {

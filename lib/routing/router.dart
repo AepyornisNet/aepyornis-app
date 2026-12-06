@@ -8,17 +8,23 @@ import 'package:aepyornis_app/ui/home/widgets/home_screen.dart';
 import 'package:aepyornis_app/ui/notification/view_models/notification_viewmodel.dart';
 import 'package:aepyornis_app/ui/notification/widgets/notification_screen.dart';
 import 'package:aepyornis_app/ui/settings/view_models/combined_workouts_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/view_models/followers_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/hammerhead_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/health_workouts_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/widgets/actions_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/combined_workouts_screen.dart';
+import 'package:aepyornis_app/ui/settings/widgets/followers_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/garmin_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/garmin_workouts_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/hammerhead_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/health_connect_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/health_workouts_screen.dart';
+import 'package:aepyornis_app/ui/settings/widgets/privacy_settings_screen.dart';
+import 'package:aepyornis_app/ui/settings/widgets/profile_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/settings_screen.dart';
 import 'package:aepyornis_app/ui/statistic/overview/view_models/statistic_overview_viewmodel.dart';
 import 'package:aepyornis_app/ui/statistic/overview/widgets/statistic_overview_screen.dart';
@@ -72,6 +78,18 @@ GoRouter createRouter(AuthRepository authRepository) {
             viewModel: CombinedWorkoutsViewModel(
               inboxService: context.read(),
               sharedPreferencesService: context.read(),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.followers,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          return FollowersScreen(
+            viewModel: FollowersViewModel(
+              authRepository: context.read(),
+              apiClient: context.read(),
             ),
           );
         },
@@ -189,6 +207,47 @@ GoRouter createRouter(AuthRepository authRepository) {
                     );
                   },
                 ),
+                GoRoute(
+                  path: Routes.settingsProfileRelative,
+                  builder: (context, state) {
+                    return ProfileSettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsPrivacyRelative,
+                  builder: (context, state) {
+                    return PrivacySettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsFollowersRelative,
+                  builder: (context, state) {
+                    return FollowersScreen(
+                      viewModel: FollowersViewModel(
+                        authRepository: context.read(),
+                        apiClient: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsActionsRelative,
+                  builder: (context, state) {
+                    return ActionsSettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
+                      ),
+                    );
+                  },
+                ),
               ],
             ),
           ]),
@@ -300,6 +359,47 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return HammerheadSettingsScreen(
                       viewModel: HammerheadSettingsViewModel(
                         apiClient: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsProfileRelative,
+                  builder: (context, state) {
+                    return ProfileSettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsPrivacyRelative,
+                  builder: (context, state) {
+                    return PrivacySettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsFollowersRelative,
+                  builder: (context, state) {
+                    return FollowersScreen(
+                      viewModel: FollowersViewModel(
+                        authRepository: context.read(),
+                        apiClient: context.read(),
+                      ),
+                    );
+                  },
+                ),
+                GoRoute(
+                  path: Routes.settingsActionsRelative,
+                  builder: (context, state) {
+                    return ActionsSettingsScreen(
+                      viewModel: ProfileSettingsViewModel(
+                        authRepository: context.read(),
                       ),
                     );
                   },

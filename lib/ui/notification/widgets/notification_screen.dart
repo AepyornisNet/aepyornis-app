@@ -122,6 +122,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   void _handleNotificationNavigation(
       BuildContext context, AppNotification item) {
+    if (item.type == 'follow_request') {
+      context.push(Routes.followers);
+      return;
+    }
+
     if (item.meta != null) {
       final workoutId = item.meta!['workout_id'] ?? item.meta!['workoutId'];
       if (workoutId != null) {

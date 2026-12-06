@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'oauth_models.dart';
@@ -9,6 +9,7 @@ part of 'oauth_models.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -47,50 +48,60 @@ mixin _$OAuthServerMetadata {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as OAuthServerMetadata;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is OAuthServerMetadata &&
-            (identical(other.issuer, issuer) || other.issuer == issuer) &&
-            (identical(other.authorizationEndpoint, authorizationEndpoint) ||
-                other.authorizationEndpoint == authorizationEndpoint) &&
-            (identical(other.tokenEndpoint, tokenEndpoint) ||
-                other.tokenEndpoint == tokenEndpoint) &&
-            (identical(other.registrationEndpoint, registrationEndpoint) ||
-                other.registrationEndpoint == registrationEndpoint) &&
-            (identical(other.revocationEndpoint, revocationEndpoint) ||
-                other.revocationEndpoint == revocationEndpoint) &&
+            (identical(other.issuer, _this.issuer) ||
+                other.issuer == _this.issuer) &&
+            (identical(
+                    other.authorizationEndpoint, _this.authorizationEndpoint) ||
+                other.authorizationEndpoint == _this.authorizationEndpoint) &&
+            (identical(other.tokenEndpoint, _this.tokenEndpoint) ||
+                other.tokenEndpoint == _this.tokenEndpoint) &&
+            (identical(
+                    other.registrationEndpoint, _this.registrationEndpoint) ||
+                other.registrationEndpoint == _this.registrationEndpoint) &&
+            (identical(other.revocationEndpoint, _this.revocationEndpoint) ||
+                other.revocationEndpoint == _this.revocationEndpoint) &&
+            const DeepCollectionEquality().equals(
+                other.responseTypesSupported, _this.responseTypesSupported) &&
             const DeepCollectionEquality()
-                .equals(other.responseTypesSupported, responseTypesSupported) &&
-            const DeepCollectionEquality()
-                .equals(other.grantTypesSupported, grantTypesSupported) &&
+                .equals(other.grantTypesSupported, _this.grantTypesSupported) &&
             const DeepCollectionEquality().equals(
                 other.codeChallengeMethodsSupported,
-                codeChallengeMethodsSupported) &&
+                _this.codeChallengeMethodsSupported) &&
             const DeepCollectionEquality().equals(
                 other.tokenEndpointAuthMethodsSupported,
-                tokenEndpointAuthMethodsSupported) &&
+                _this.tokenEndpointAuthMethodsSupported) &&
             const DeepCollectionEquality()
-                .equals(other.scopesSupported, scopesSupported));
+                .equals(other.scopesSupported, _this.scopesSupported));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      issuer,
-      authorizationEndpoint,
-      tokenEndpoint,
-      registrationEndpoint,
-      revocationEndpoint,
-      const DeepCollectionEquality().hash(responseTypesSupported),
-      const DeepCollectionEquality().hash(grantTypesSupported),
-      const DeepCollectionEquality().hash(codeChallengeMethodsSupported),
-      const DeepCollectionEquality().hash(tokenEndpointAuthMethodsSupported),
-      const DeepCollectionEquality().hash(scopesSupported));
+  int get hashCode {
+    final _this = this as OAuthServerMetadata;
+    return Object.hash(
+        runtimeType,
+        _this.issuer,
+        _this.authorizationEndpoint,
+        _this.tokenEndpoint,
+        _this.registrationEndpoint,
+        _this.revocationEndpoint,
+        const DeepCollectionEquality().hash(_this.responseTypesSupported),
+        const DeepCollectionEquality().hash(_this.grantTypesSupported),
+        const DeepCollectionEquality()
+            .hash(_this.codeChallengeMethodsSupported),
+        const DeepCollectionEquality()
+            .hash(_this.tokenEndpointAuthMethodsSupported),
+        const DeepCollectionEquality().hash(_this.scopesSupported));
+  }
 
   @override
   String toString() {
-    return 'OAuthServerMetadata(issuer: $issuer, authorizationEndpoint: $authorizationEndpoint, tokenEndpoint: $tokenEndpoint, registrationEndpoint: $registrationEndpoint, revocationEndpoint: $revocationEndpoint, responseTypesSupported: $responseTypesSupported, grantTypesSupported: $grantTypesSupported, codeChallengeMethodsSupported: $codeChallengeMethodsSupported, tokenEndpointAuthMethodsSupported: $tokenEndpointAuthMethodsSupported, scopesSupported: $scopesSupported)';
+    final _this = this as OAuthServerMetadata;
+    return 'OAuthServerMetadata(issuer: ${_this.issuer}, authorizationEndpoint: ${_this.authorizationEndpoint}, tokenEndpoint: ${_this.tokenEndpoint}, registrationEndpoint: ${_this.registrationEndpoint}, revocationEndpoint: ${_this.revocationEndpoint}, responseTypesSupported: ${_this.responseTypesSupported}, grantTypesSupported: ${_this.grantTypesSupported}, codeChallengeMethodsSupported: ${_this.codeChallengeMethodsSupported}, tokenEndpointAuthMethodsSupported: ${_this.tokenEndpointAuthMethodsSupported}, scopesSupported: ${_this.scopesSupported})';
   }
 }
 
@@ -140,7 +151,7 @@ class _$OAuthServerMetadataCopyWithImpl<$Res>
     Object? tokenEndpointAuthMethodsSupported = null,
     Object? scopesSupported = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(OAuthServerMetadata(
       issuer: null == issuer
           ? _self.issuer
           : issuer // ignore: cast_nullable_to_non_nullable
@@ -435,15 +446,15 @@ class _OAuthServerMetadata implements OAuthServerMetadata {
       @JsonKey(name: 'registration_endpoint') this.registrationEndpoint,
       @JsonKey(name: 'revocation_endpoint') this.revocationEndpoint,
       @JsonKey(name: 'response_types_supported')
-      final List<String> responseTypesSupported = const [],
+      List<String> responseTypesSupported = const [],
       @JsonKey(name: 'grant_types_supported')
-      final List<String> grantTypesSupported = const [],
+      List<String> grantTypesSupported = const [],
       @JsonKey(name: 'code_challenge_methods_supported')
-      final List<String> codeChallengeMethodsSupported = const [],
+      List<String> codeChallengeMethodsSupported = const [],
       @JsonKey(name: 'token_endpoint_auth_methods_supported')
-      final List<String> tokenEndpointAuthMethodsSupported = const [],
+      List<String> tokenEndpointAuthMethodsSupported = const [],
       @JsonKey(name: 'scopes_supported')
-      final List<String> scopesSupported = const []})
+      List<String> scopesSupported = const []})
       : _responseTypesSupported = responseTypesSupported,
         _grantTypesSupported = grantTypesSupported,
         _codeChallengeMethodsSupported = codeChallengeMethodsSupported,
@@ -546,33 +557,35 @@ class _OAuthServerMetadata implements OAuthServerMetadata {
             (identical(other.revocationEndpoint, revocationEndpoint) ||
                 other.revocationEndpoint == revocationEndpoint) &&
             const DeepCollectionEquality().equals(
-                other._responseTypesSupported, _responseTypesSupported) &&
+                other.responseTypesSupported, _responseTypesSupported) &&
             const DeepCollectionEquality()
-                .equals(other._grantTypesSupported, _grantTypesSupported) &&
+                .equals(other.grantTypesSupported, _grantTypesSupported) &&
             const DeepCollectionEquality().equals(
-                other._codeChallengeMethodsSupported,
+                other.codeChallengeMethodsSupported,
                 _codeChallengeMethodsSupported) &&
             const DeepCollectionEquality().equals(
-                other._tokenEndpointAuthMethodsSupported,
+                other.tokenEndpointAuthMethodsSupported,
                 _tokenEndpointAuthMethodsSupported) &&
             const DeepCollectionEquality()
-                .equals(other._scopesSupported, _scopesSupported));
+                .equals(other.scopesSupported, _scopesSupported));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      issuer,
-      authorizationEndpoint,
-      tokenEndpoint,
-      registrationEndpoint,
-      revocationEndpoint,
-      const DeepCollectionEquality().hash(_responseTypesSupported),
-      const DeepCollectionEquality().hash(_grantTypesSupported),
-      const DeepCollectionEquality().hash(_codeChallengeMethodsSupported),
-      const DeepCollectionEquality().hash(_tokenEndpointAuthMethodsSupported),
-      const DeepCollectionEquality().hash(_scopesSupported));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        issuer,
+        authorizationEndpoint,
+        tokenEndpoint,
+        registrationEndpoint,
+        revocationEndpoint,
+        const DeepCollectionEquality().hash(_responseTypesSupported),
+        const DeepCollectionEquality().hash(_grantTypesSupported),
+        const DeepCollectionEquality().hash(_codeChallengeMethodsSupported),
+        const DeepCollectionEquality().hash(_tokenEndpointAuthMethodsSupported),
+        const DeepCollectionEquality().hash(_scopesSupported));
+  }
 
   @override
   String toString() {
@@ -694,27 +707,32 @@ mixin _$OAuthClientRegistration {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as OAuthClientRegistration;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is OAuthClientRegistration &&
-            (identical(other.serverUrl, serverUrl) ||
-                other.serverUrl == serverUrl) &&
-            (identical(other.clientId, clientId) ||
-                other.clientId == clientId) &&
-            (identical(other.redirectUri, redirectUri) ||
-                other.redirectUri == redirectUri) &&
-            (identical(other.metadata, metadata) ||
-                other.metadata == metadata));
+            (identical(other.serverUrl, _this.serverUrl) ||
+                other.serverUrl == _this.serverUrl) &&
+            (identical(other.clientId, _this.clientId) ||
+                other.clientId == _this.clientId) &&
+            (identical(other.redirectUri, _this.redirectUri) ||
+                other.redirectUri == _this.redirectUri) &&
+            (identical(other.metadata, _this.metadata) ||
+                other.metadata == _this.metadata));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, serverUrl, clientId, redirectUri, metadata);
+  int get hashCode {
+    final _this = this as OAuthClientRegistration;
+    return Object.hash(runtimeType, _this.serverUrl, _this.clientId,
+        _this.redirectUri, _this.metadata);
+  }
 
   @override
   String toString() {
-    return 'OAuthClientRegistration(serverUrl: $serverUrl, clientId: $clientId, redirectUri: $redirectUri, metadata: $metadata)';
+    final _this = this as OAuthClientRegistration;
+    return 'OAuthClientRegistration(serverUrl: ${_this.serverUrl}, clientId: ${_this.clientId}, redirectUri: ${_this.redirectUri}, metadata: ${_this.metadata})';
   }
 }
 
@@ -751,7 +769,7 @@ class _$OAuthClientRegistrationCopyWithImpl<$Res>
     Object? redirectUri = null,
     Object? metadata = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(OAuthClientRegistration(
       serverUrl: null == serverUrl
           ? _self.serverUrl
           : serverUrl // ignore: cast_nullable_to_non_nullable
@@ -1001,8 +1019,9 @@ class _OAuthClientRegistration implements OAuthClientRegistration {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, serverUrl, clientId, redirectUri, metadata);
+  int get hashCode {
+    return Object.hash(runtimeType, serverUrl, clientId, redirectUri, metadata);
+  }
 
   @override
   String toString() {
@@ -1097,28 +1116,34 @@ mixin _$AuthTokens {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as AuthTokens;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is AuthTokens &&
-            (identical(other.accessToken, accessToken) ||
-                other.accessToken == accessToken) &&
-            (identical(other.refreshToken, refreshToken) ||
-                other.refreshToken == refreshToken) &&
-            (identical(other.expiresAt, expiresAt) ||
-                other.expiresAt == expiresAt) &&
-            (identical(other.tokenType, tokenType) ||
-                other.tokenType == tokenType) &&
-            (identical(other.scope, scope) || other.scope == scope));
+            (identical(other.accessToken, _this.accessToken) ||
+                other.accessToken == _this.accessToken) &&
+            (identical(other.refreshToken, _this.refreshToken) ||
+                other.refreshToken == _this.refreshToken) &&
+            (identical(other.expiresAt, _this.expiresAt) ||
+                other.expiresAt == _this.expiresAt) &&
+            (identical(other.tokenType, _this.tokenType) ||
+                other.tokenType == _this.tokenType) &&
+            (identical(other.scope, _this.scope) ||
+                other.scope == _this.scope));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, accessToken, refreshToken, expiresAt, tokenType, scope);
+  int get hashCode {
+    final _this = this as AuthTokens;
+    return Object.hash(runtimeType, _this.accessToken, _this.refreshToken,
+        _this.expiresAt, _this.tokenType, _this.scope);
+  }
 
   @override
   String toString() {
-    return 'AuthTokens(accessToken: $accessToken, refreshToken: $refreshToken, expiresAt: $expiresAt, tokenType: $tokenType, scope: $scope)';
+    final _this = this as AuthTokens;
+    return 'AuthTokens(accessToken: ${_this.accessToken}, refreshToken: ${_this.refreshToken}, expiresAt: ${_this.expiresAt}, tokenType: ${_this.tokenType}, scope: ${_this.scope})';
   }
 }
 
@@ -1154,7 +1179,7 @@ class _$AuthTokensCopyWithImpl<$Res> implements $AuthTokensCopyWith<$Res> {
     Object? tokenType = null,
     Object? scope = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(AuthTokens(
       accessToken: null == accessToken
           ? _self.accessToken
           : accessToken // ignore: cast_nullable_to_non_nullable
@@ -1402,8 +1427,10 @@ class _AuthTokens implements AuthTokens {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, accessToken, refreshToken, expiresAt, tokenType, scope);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, accessToken, refreshToken, expiresAt, tokenType, scope);
+  }
 
   @override
   String toString() {

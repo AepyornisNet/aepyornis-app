@@ -30,6 +30,25 @@ class FakeAuthRepository extends ChangeNotifier implements AuthRepository {
 
   @override
   Future<Result<void>> logout() async => const Success(0);
+
+  @override
+  Future<Result<User>> getProfile() async => Failure(Exception('not_impl'));
+
+  @override
+  Future<Result<User>> updateProfile(Map<String, dynamic> payload) async =>
+      Failure(Exception('not_impl'));
+
+  @override
+  Future<Result<int>> applyMetricPreferences({
+    required bool purgeDisabledData,
+  }) async =>
+      const Success(0);
+
+  @override
+  Future<Result<bool>> enableActivityPub() async => const Success(true);
+
+  @override
+  Future<Result<String>> refreshWorkouts() async => const Success('ok');
 }
 
 void main() {
