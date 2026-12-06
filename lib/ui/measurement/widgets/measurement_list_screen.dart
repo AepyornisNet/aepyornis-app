@@ -94,30 +94,21 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
         ? (DateTime.tryParse(existing.date) ?? DateTime.now())
         : DateTime.now();
 
-    final weightCtrl = TextEditingController(
-      text: existing?.weight != null ? existing!.weight!.toString() : '',
-    );
-    final heightCtrl = TextEditingController(
-      text: existing?.height != null ? existing!.height!.toString() : '',
-    );
-    final stepsCtrl = TextEditingController(
-      text: existing != null && existing.steps > 0
-          ? existing.steps.round().toString()
-          : '',
-    );
-    final ftpCtrl = TextEditingController(
-      text: existing?.ftp != null ? existing!.ftp!.round().toString() : '',
-    );
-    final rhrCtrl = TextEditingController(
-      text: existing?.restingHeartRate != null
-          ? existing!.restingHeartRate!.round().toString()
-          : '',
-    );
-    final mhrCtrl = TextEditingController(
-      text: existing?.maxHeartRate != null
-          ? existing!.maxHeartRate!.round().toString()
-          : '',
-    );
+    var weightText =
+        existing?.weight != null ? existing!.weight!.toString() : '';
+    var heightText =
+        existing?.height != null ? existing!.height!.toString() : '';
+    var stepsText = existing != null && existing.steps > 0
+        ? existing.steps.round().toString()
+        : '';
+    var ftpText =
+        existing?.ftp != null ? existing!.ftp!.round().toString() : '';
+    var rhrText = existing?.restingHeartRate != null
+        ? existing!.restingHeartRate!.round().toString()
+        : '';
+    var mhrText = existing?.maxHeartRate != null
+        ? existing!.maxHeartRate!.round().toString()
+        : '';
 
     final result = await showModalBottomSheet<MeasurementSaveParams>(
       context: context,
@@ -178,8 +169,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: TextField(
-                            controller: weightCtrl,
+                          child: TextFormField(
+                            initialValue: weightText,
+                            onChanged: (v) => weightText = v,
                             keyboardType: const TextInputType.numberWithOptions(
                                 decimal: true),
                             decoration: InputDecoration(
@@ -190,8 +182,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: TextField(
-                            controller: heightCtrl,
+                          child: TextFormField(
+                            initialValue: heightText,
+                            onChanged: (v) => heightText = v,
                             keyboardType: const TextInputType.numberWithOptions(
                                 decimal: true),
                             decoration: InputDecoration(
@@ -206,8 +199,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: TextField(
-                            controller: stepsCtrl,
+                          child: TextFormField(
+                            initialValue: stepsText,
+                            onChanged: (v) => stepsText = v,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
@@ -217,8 +211,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: TextField(
-                            controller: ftpCtrl,
+                          child: TextFormField(
+                            initialValue: ftpText,
+                            onChanged: (v) => ftpText = v,
                             keyboardType: const TextInputType.numberWithOptions(
                                 decimal: true),
                             decoration: InputDecoration(
@@ -233,8 +228,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                     Row(
                       children: [
                         Expanded(
-                          child: TextField(
-                            controller: rhrCtrl,
+                          child: TextFormField(
+                            initialValue: rhrText,
+                            onChanged: (v) => rhrText = v,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
@@ -244,8 +240,9 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                          child: TextField(
-                            controller: mhrCtrl,
+                          child: TextFormField(
+                            initialValue: mhrText,
+                            onChanged: (v) => mhrText = v,
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
@@ -266,14 +263,12 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
                         const SizedBox(width: 8),
                         FilledButton(
                           onPressed: () {
-                            final weight =
-                                double.tryParse(weightCtrl.text.trim());
-                            final height =
-                                double.tryParse(heightCtrl.text.trim());
-                            final steps = int.tryParse(stepsCtrl.text.trim());
-                            final ftp = double.tryParse(ftpCtrl.text.trim());
-                            final rhr = int.tryParse(rhrCtrl.text.trim());
-                            final mhr = int.tryParse(mhrCtrl.text.trim());
+                            final weight = double.tryParse(weightText.trim());
+                            final height = double.tryParse(heightText.trim());
+                            final steps = int.tryParse(stepsText.trim());
+                            final ftp = double.tryParse(ftpText.trim());
+                            final rhr = int.tryParse(rhrText.trim());
+                            final mhr = int.tryParse(mhrText.trim());
 
                             Navigator.of(context).pop(
                               MeasurementSaveParams(
@@ -306,13 +301,6 @@ class _MeasurementListScreenState extends State<MeasurementListScreen> {
         );
       },
     );
-
-    weightCtrl.dispose();
-    heightCtrl.dispose();
-    stepsCtrl.dispose();
-    ftpCtrl.dispose();
-    rhrCtrl.dispose();
-    mhrCtrl.dispose();
 
     if (result != null && mounted) {
       widget.viewModel.saveMeasurement.run(result);

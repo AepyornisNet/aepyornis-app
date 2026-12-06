@@ -10,6 +10,7 @@ import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_chart.dar
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_data.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_map.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_records_widget.dart';
+import 'package:aepyornis_app/ui/workout/detail/widgets/workout_route_segments_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_zone_distribution_widget.dart';
 
 extension WorkoutGeoInfo on Workout {
@@ -229,6 +230,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
                       workout: workout,
                       workoutDetails: details,
                     ),
+                    WorkoutRouteSegmentsWidget(workout: workout),
                   ],
                 ],
               ),

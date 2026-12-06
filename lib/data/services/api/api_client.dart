@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
@@ -11,6 +12,8 @@ import 'package:aepyornis_app/domain/models/follow_request/follow_request.dart';
 import 'package:aepyornis_app/domain/models/hammerhead/hammerhead_connection.dart';
 import 'package:aepyornis_app/domain/models/measurement/measurement.dart';
 import 'package:aepyornis_app/domain/models/notification/app_notification.dart';
+import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.dart';
+import 'package:aepyornis_app/domain/models/route_segment/route_segment_map.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
@@ -1103,6 +1106,258 @@ class ApiClient {
         return Failure(
           HttpException(
               "Failed to mark notifications as read (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<RouteSegmentMapFeature>>> getRouteSegmentsMap({
+    double? minLat,
+    double? minLng,
+    double? maxLat,
+    double? maxLng,
+    double? zoom,
+    RouteSegmentFilterParams? filters,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/route-segments/map');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      if (minLat != null) queryParams['min_lat'] = minLat.toString();
+      if (minLng != null) queryParams['min_lng'] = minLng.toString();
+      if (maxLat != null) queryParams['max_lat'] = maxLat.toString();
+      if (maxLng != null) queryParams['max_lng'] = maxLng.toString();
+      if (zoom != null) queryParams['zoom'] = zoom.toString();
+      if (filters != null) {
+        queryParams.addAll(filters.toQueryParameters());
+      }
+
+      final uri = baseUri.replace(queryParameters: queryParams);
+      final response = await _get(uri);
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final rawFeatures =
+            results is Map<String, dynamic> ? results['features'] : null;
+        final features = rawFeatures is List
+            ? rawFeatures
+                .whereType<Map<String, dynamic>>()
+                .map(RouteSegmentMapFeature.fromGeoJson)
+                .whereType<RouteSegmentMapFeature>()
+                .toList()
+            : <RouteSegmentMapFeature>[];
+        return Success(features);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<RouteSegmentDetail>> getRouteSegment(int id) async {
+    try {
+      final response = await _get(_url('/api/v2/route-segments/$id'));
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success(RouteSegmentDetail.fromJson(results));
+        }
+        return Failure(Exception('Invalid route segment payload'));
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<
+      Result<
+          ({
+            List<RouteSegmentMatch> items,
+            int totalPages,
+            int totalCount,
+          })>> getRouteSegmentMatches(
+    int id, {
+    int page = 1,
+    int perPage = 20,
+    String sort = 'best',
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/route-segments/$id/matches');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      queryParams['sort'] = sort;
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final list = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(RouteSegmentMatch.fromJson)
+                .toList()
+            : <RouteSegmentMatch>[];
+        final totalPages = json is Map<String, dynamic>
+            ? (json['total_pages'] as num?)?.toInt() ??
+                (list.length >= perPage ? page + 1 : page)
+            : page;
+        final totalCount = json is Map<String, dynamic>
+            ? (json['total_count'] as num?)?.toInt() ?? list.length
+            : list.length;
+        return Success((
+          items: list,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<({bool liked, int likeCount})>> setRouteSegmentLike(
+    int id, {
+    required bool like,
+  }) async {
+    try {
+      final uri = _url('/api/v2/route-segments/$id/like');
+      final response = like
+          ? await _post(
+              uri,
+              extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+              body: jsonEncode({}),
+            )
+          : await _delete(uri);
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success((
+            liked: results['liked'] == true,
+            likeCount: (results['like_count'] as num?)?.toInt() ?? 0,
+          ));
+        }
+        return Success((liked: like, likeCount: 0));
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Uint8List>> downloadRouteSegment(int id) async {
+    try {
+      final response = await _get(_url('/api/v2/route-segments/$id/download'));
+      if (response.statusCode == 200) {
+        return Success(response.bodyBytes);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<RouteSegmentDetail>> updateRouteSegment(
+    int id,
+    Map<String, dynamic> payload,
+  ) async {
+    try {
+      final response = await _put(
+        _url('/api/v2/route-segments/$id'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success(RouteSegmentDetail.fromJson(results));
+        }
+        return Failure(Exception('Invalid route segment payload'));
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<String>> refreshRouteSegment(int id) =>
+      _postRouteSegmentAction('/api/v2/route-segments/$id/refresh');
+
+  Future<Result<String>> findRouteSegmentMatches(int id) =>
+      _postRouteSegmentAction('/api/v2/route-segments/$id/matches');
+
+  Future<Result<String>> _postRouteSegmentAction(String path) async {
+    try {
+      final response = await _post(
+        _url(path),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final msg = results is Map<String, dynamic>
+            ? (results['message'] as String?) ?? ''
+            : '';
+        return Success(msg);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteRouteSegment(int id) async {
+    try {
+      final response = await _delete(_url('/api/v2/route-segments/$id'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
         );
       }
     } on Exception catch (e) {

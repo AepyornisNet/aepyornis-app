@@ -118,6 +118,8 @@ mixin _$Workout {
   List<Map<String, dynamic>> get intervalBests;
   @JsonKey(name: 'climbs')
   List<Map<String, dynamic>> get climbs;
+  @JsonKey(name: 'route_segment_matches')
+  List<Map<String, dynamic>> get routeSegmentMatches;
   List<WorkoutAttachment> get attachments;
 
   /// Create a copy of Workout
@@ -218,6 +220,8 @@ mixin _$Workout {
                 .equals(other.intervalBests, _this.intervalBests) &&
             const DeepCollectionEquality().equals(other.climbs, _this.climbs) &&
             const DeepCollectionEquality()
+                .equals(other.routeSegmentMatches, _this.routeSegmentMatches) &&
+            const DeepCollectionEquality()
                 .equals(other.attachments, _this.attachments));
   }
 
@@ -271,6 +275,7 @@ mixin _$Workout {
       const DeepCollectionEquality().hash(_this.recentLikes),
       const DeepCollectionEquality().hash(_this.intervalBests),
       const DeepCollectionEquality().hash(_this.climbs),
+      const DeepCollectionEquality().hash(_this.routeSegmentMatches),
       const DeepCollectionEquality().hash(_this.attachments)
     ]);
   }
@@ -278,7 +283,7 @@ mixin _$Workout {
   @override
   String toString() {
     final _this = this as Workout;
-    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, attachments: ${_this.attachments})';
+    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, routeSegmentMatches: ${_this.routeSegmentMatches}, attachments: ${_this.attachments})';
   }
 }
 
@@ -332,6 +337,8 @@ abstract mixin class $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'recent_likes') List<WorkoutLike> recentLikes,
       @JsonKey(name: 'interval_bests') List<Map<String, dynamic>> intervalBests,
       @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs,
+      @JsonKey(name: 'route_segment_matches')
+      List<Map<String, dynamic>> routeSegmentMatches,
       List<WorkoutAttachment> attachments});
 
   $UserSummaryCopyWith<$Res>? get user;
@@ -394,6 +401,7 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
     Object? recentLikes = null,
     Object? intervalBests = null,
     Object? climbs = null,
+    Object? routeSegmentMatches = null,
     Object? attachments = null,
   }) {
     return _then(Workout(
@@ -573,6 +581,10 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
           ? _self.climbs
           : climbs // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>,
+      routeSegmentMatches: null == routeSegmentMatches
+          ? _self.routeSegmentMatches
+          : routeSegmentMatches // ignore: cast_nullable_to_non_nullable
+              as List<Map<String, dynamic>>,
       attachments: null == attachments
           ? _self.attachments
           : attachments // ignore: cast_nullable_to_non_nullable
@@ -748,6 +760,8 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'interval_bests')
             List<Map<String, dynamic>> intervalBests,
             @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs,
+            @JsonKey(name: 'route_segment_matches')
+            List<Map<String, dynamic>> routeSegmentMatches,
             List<WorkoutAttachment> attachments)?
         $default, {
     required TResult orElse(),
@@ -800,6 +814,7 @@ extension WorkoutPatterns on Workout {
             _that.recentLikes,
             _that.intervalBests,
             _that.climbs,
+            _that.routeSegmentMatches,
             _that.attachments);
       case _:
         return orElse();
@@ -867,6 +882,8 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'interval_bests')
             List<Map<String, dynamic>> intervalBests,
             @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs,
+            @JsonKey(name: 'route_segment_matches')
+            List<Map<String, dynamic>> routeSegmentMatches,
             List<WorkoutAttachment> attachments)
         $default,
   ) {
@@ -918,6 +935,7 @@ extension WorkoutPatterns on Workout {
             _that.recentLikes,
             _that.intervalBests,
             _that.climbs,
+            _that.routeSegmentMatches,
             _that.attachments);
       case _:
         throw StateError('Unexpected subclass');
@@ -984,6 +1002,8 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'interval_bests')
             List<Map<String, dynamic>> intervalBests,
             @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs,
+            @JsonKey(name: 'route_segment_matches')
+            List<Map<String, dynamic>> routeSegmentMatches,
             List<WorkoutAttachment> attachments)?
         $default,
   ) {
@@ -1035,6 +1055,7 @@ extension WorkoutPatterns on Workout {
             _that.recentLikes,
             _that.intervalBests,
             _that.climbs,
+            _that.routeSegmentMatches,
             _that.attachments);
       case _:
         return null;
@@ -1091,11 +1112,14 @@ class _Workout implements Workout {
       @JsonKey(name: 'interval_bests')
       List<Map<String, dynamic>> intervalBests = const [],
       @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs = const [],
+      @JsonKey(name: 'route_segment_matches')
+      List<Map<String, dynamic>> routeSegmentMatches = const [],
       List<WorkoutAttachment> attachments = const []})
       : _equipment = equipment,
         _recentLikes = recentLikes,
         _intervalBests = intervalBests,
         _climbs = climbs,
+        _routeSegmentMatches = routeSegmentMatches,
         _attachments = attachments;
   factory _Workout.fromJson(Map<String, dynamic> json) =>
       _$WorkoutFromJson(json);
@@ -1273,6 +1297,16 @@ class _Workout implements Workout {
     return EqualUnmodifiableListView(_climbs);
   }
 
+  final List<Map<String, dynamic>> _routeSegmentMatches;
+  @override
+  @JsonKey(name: 'route_segment_matches')
+  List<Map<String, dynamic>> get routeSegmentMatches {
+    if (_routeSegmentMatches is EqualUnmodifiableListView)
+      return _routeSegmentMatches;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_routeSegmentMatches);
+  }
+
   final List<WorkoutAttachment> _attachments;
   @override
   @JsonKey()
@@ -1377,6 +1411,8 @@ class _Workout implements Workout {
                 .equals(other.intervalBests, _intervalBests) &&
             const DeepCollectionEquality().equals(other.climbs, _climbs) &&
             const DeepCollectionEquality()
+                .equals(other.routeSegmentMatches, _routeSegmentMatches) &&
+            const DeepCollectionEquality()
                 .equals(other.attachments, _attachments));
   }
 
@@ -1429,13 +1465,14 @@ class _Workout implements Workout {
       const DeepCollectionEquality().hash(_recentLikes),
       const DeepCollectionEquality().hash(_intervalBests),
       const DeepCollectionEquality().hash(_climbs),
+      const DeepCollectionEquality().hash(_routeSegmentMatches),
       const DeepCollectionEquality().hash(_attachments)
     ]);
   }
 
   @override
   String toString() {
-    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, attachments: $attachments)';
+    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, routeSegmentMatches: $routeSegmentMatches, attachments: $attachments)';
   }
 }
 
@@ -1490,6 +1527,8 @@ abstract mixin class _$WorkoutCopyWith<$Res> implements $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'recent_likes') List<WorkoutLike> recentLikes,
       @JsonKey(name: 'interval_bests') List<Map<String, dynamic>> intervalBests,
       @JsonKey(name: 'climbs') List<Map<String, dynamic>> climbs,
+      @JsonKey(name: 'route_segment_matches')
+      List<Map<String, dynamic>> routeSegmentMatches,
       List<WorkoutAttachment> attachments});
 
   @override
@@ -1554,6 +1593,7 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
     Object? recentLikes = null,
     Object? intervalBests = null,
     Object? climbs = null,
+    Object? routeSegmentMatches = null,
     Object? attachments = null,
   }) {
     return _then(_Workout(
@@ -1732,6 +1772,10 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
       climbs: null == climbs
           ? _self._climbs
           : climbs // ignore: cast_nullable_to_non_nullable
+              as List<Map<String, dynamic>>,
+      routeSegmentMatches: null == routeSegmentMatches
+          ? _self._routeSegmentMatches
+          : routeSegmentMatches // ignore: cast_nullable_to_non_nullable
               as List<Map<String, dynamic>>,
       attachments: null == attachments
           ? _self._attachments

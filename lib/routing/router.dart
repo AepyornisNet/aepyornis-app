@@ -9,6 +9,10 @@ import 'package:aepyornis_app/ui/measurement/view_models/measurement_list_viewmo
 import 'package:aepyornis_app/ui/measurement/widgets/measurement_list_screen.dart';
 import 'package:aepyornis_app/ui/notification/view_models/notification_viewmodel.dart';
 import 'package:aepyornis_app/ui/notification/widgets/notification_screen.dart';
+import 'package:aepyornis_app/ui/route_segments/view_models/route_segment_detail_viewmodel.dart';
+import 'package:aepyornis_app/ui/route_segments/view_models/route_segments_map_viewmodel.dart';
+import 'package:aepyornis_app/ui/route_segments/widgets/route_segment_detail_screen.dart';
+import 'package:aepyornis_app/ui/route_segments/widgets/route_segments_map_screen.dart';
 import 'package:aepyornis_app/ui/settings/view_models/combined_workouts_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/followers_viewmodel.dart';
 import 'package:aepyornis_app/ui/settings/view_models/garmin_settings_viewmodel.dart';
@@ -286,6 +290,32 @@ GoRouter createRouter(AuthRepository authRepository) {
                         statisticsRepository: context.read(),
                         workoutType: workoutType,
                         label: label,
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.routeSegments,
+              builder: (context, state) {
+                return RouteSegmentsMapScreen(
+                  viewModel: context.read<RouteSegmentsMapViewModel>(),
+                );
+              },
+              routes: [
+                GoRoute(
+                  path: ':id',
+                  parentNavigatorKey: _rootNavigatorKey,
+                  builder: (context, state) {
+                    final id =
+                        int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+                    return RouteSegmentDetailScreen(
+                      viewModel: RouteSegmentDetailViewModel(
+                        apiClient: context.read(),
+                        segmentId: id,
                       ),
                     );
                   },

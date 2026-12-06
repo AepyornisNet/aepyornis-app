@@ -68,6 +68,10 @@ _Workout _$WorkoutFromJson(Map<String, dynamic> json) => _Workout(
               ?.map((e) => e as Map<String, dynamic>)
               .toList() ??
           const [],
+      routeSegmentMatches: (json['route_segment_matches'] as List<dynamic>?)
+              ?.map((e) => e as Map<String, dynamic>)
+              .toList() ??
+          const [],
       attachments: (json['attachments'] as List<dynamic>?)
               ?.map(
                   (e) => WorkoutAttachment.fromJson(e as Map<String, dynamic>))
@@ -120,5 +124,6 @@ Map<String, dynamic> _$WorkoutToJson(_Workout instance) => <String, dynamic>{
       'recent_likes': instance.recentLikes,
       'interval_bests': instance.intervalBests,
       'climbs': instance.climbs,
+      'route_segment_matches': instance.routeSegmentMatches,
       'attachments': instance.attachments,
     };

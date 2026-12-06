@@ -39,6 +39,10 @@ class MainScaffold extends StatelessWidget {
             label: AppLocalizations.of(context)!.statistics,
           ),
           NavigationDestination(
+            icon: Icon(Icons.route_rounded),
+            label: AppLocalizations.of(context)!.routeSegments,
+          ),
+          NavigationDestination(
             icon: Icon(Icons.settings),
             label: AppLocalizations.of(context)!.settings,
           ),
