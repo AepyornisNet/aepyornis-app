@@ -1210,4 +1210,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noSegmentMatches => 'No matching workouts found';
+
+  @override
+  String get pace => 'Pace';
+
+  @override
+  String get average_pace => 'Average pace';
+
+  @override
+  String get average_pace_no_pause => 'Average pace (no pause)';
+
+  @override
+  String get max_pace => 'Max pace';
 }

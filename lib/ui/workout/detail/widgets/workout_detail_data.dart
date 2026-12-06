@@ -13,6 +13,8 @@ class WorkoutDetailData extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final speedUnit = preferredSpeedUnit(context);
+    final isPace = isPaceWorkoutType(workout.type.value);
 
     final highlightCards = <Widget>[];
 
@@ -38,9 +40,12 @@ class WorkoutDetailData extends StatelessWidget {
     if (workout.averageSpeed > 0) {
       highlightCards.add(_StatTile(
         icon: Icons.speed,
-        label: l10n.average_speed,
-        value:
-            '${NumberFormat("#.##").format(workout.averageSpeed * 3.6)} km/h',
+        label: isPace ? l10n.average_pace : l10n.average_speed,
+        value: formatSpeedOrPace(
+          workout.averageSpeed,
+          workoutType: workout.type.value,
+          speedUnit: speedUnit,
+        ),
         color: Colors.teal,
       ));
     }
@@ -122,17 +127,25 @@ class WorkoutDetailData extends StatelessWidget {
     if (workout.averageSpeedNoPause > 0) {
       detailItems.add(_DetailRowItem(
         icon: Icons.speed_outlined,
-        label: l10n.average_speed_no_pause,
-        value:
-            '${NumberFormat("#.##").format(workout.averageSpeedNoPause * 3.6)} km/h',
+        label:
+            isPace ? l10n.average_pace_no_pause : l10n.average_speed_no_pause,
+        value: formatSpeedOrPace(
+          workout.averageSpeedNoPause,
+          workoutType: workout.type.value,
+          speedUnit: speedUnit,
+        ),
       ));
     }
 
     if (workout.maxSpeed > 0) {
       detailItems.add(_DetailRowItem(
         icon: Icons.speed,
-        label: l10n.max_speed,
-        value: '${NumberFormat("#.##").format(workout.maxSpeed * 3.6)} km/h',
+        label: isPace ? l10n.max_pace : l10n.max_speed,
+        value: formatSpeedOrPace(
+          workout.maxSpeed,
+          workoutType: workout.type.value,
+          speedUnit: speedUnit,
+        ),
       ));
     }
 
