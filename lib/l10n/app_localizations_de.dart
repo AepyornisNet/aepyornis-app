@@ -1119,4 +1119,106 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get measurementDeleted => 'Messwert gelöscht';
+
+  @override
+  String get routeSegments => 'Segmente';
+
+  @override
+  String segmentsCount(int count) {
+    return '$count Segmente';
+  }
+
+  @override
+  String get zoomInForRouteLines => 'Heranzoomen, um Routenlinien zu sehen';
+
+  @override
+  String get loading => 'Laden...';
+
+  @override
+  String get filterSegments => 'Segmente filtern';
+
+  @override
+  String get searchSegments => 'Nach Name oder Ort suchen';
+
+  @override
+  String get difficultyLabel => 'Schwierigkeit';
+
+  @override
+  String get difficultyEasy => 'Leicht';
+
+  @override
+  String get difficultyModerate => 'Mittel';
+
+  @override
+  String get difficultyDifficult => 'Schwer';
+
+  @override
+  String get mySegments => 'Meine';
+
+  @override
+  String get bidirectional => 'Bidirektional';
+
+  @override
+  String get circular => 'Rundkurs';
+
+  @override
+  String get clearFilters => 'Zurücksetzen';
+
+  @override
+  String get applyFilters => 'Anwenden';
+
+  @override
+  String get downloadGpx => 'GPX herunterladen';
+
+  @override
+  String get editSegment => 'Segment bearbeiten';
+
+  @override
+  String get findMatches => 'Treffer suchen';
+
+  @override
+  String get deleteSegment => 'Segment löschen';
+
+  @override
+  String get deleteSegmentConfirm =>
+      'Möchtest du dieses Routensegment wirklich löschen?';
+
+  @override
+  String get segmentUpdated => 'Segment aktualisiert';
+
+  @override
+  String get segmentRefreshed => 'Segment aktualisiert';
+
+  @override
+  String get matchesRefreshed => 'Treffer aktualisiert';
+
+  @override
+  String get segmentDeleted => 'Segment gelöscht';
+
+  @override
+  String get descriptionLabel => 'Beschreibung';
+
+  @override
+  String get notesLabel => 'Notizen';
+
+  @override
+  String get minMaxElevation => 'Min. / Max. Höhe';
+
+  @override
+  String get effortsLabel => 'Versuche (Athleten)';
+
+  @override
+  String get courseRecord => 'Streckenrekord';
+
+  @override
+  String get leaderboard => 'Bestenliste';
+
+  @override
+  String get sortBest => 'Beste';
+
+  @override
+  String get sortNewest => 'Neueste';
+
+  @override
+  String get noSegmentMatches => 'Keine passenden Workouts gefunden';
 }

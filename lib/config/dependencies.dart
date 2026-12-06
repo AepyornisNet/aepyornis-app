@@ -19,6 +19,7 @@ import '../data/services/share_intent_service.dart';
 import '../data/services/shared_preferences_service.dart';
 import '../data/services/workout_sync_inbox_service.dart';
 import '../ui/home/view_models/home_viewmodel.dart';
+import '../ui/route_segments/view_models/route_segments_map_viewmodel.dart';
 import '../ui/workout/list/view_models/workout_list_viewmodel.dart';
 
 import '../data/repositories/notification/notification_repository.dart';
@@ -102,6 +103,10 @@ List<SingleChildWidget> get providersRemote {
     ChangeNotifierProvider(
         create: (context) => StatisticOverviewViewModel(
               statisticsRepository: context.read(),
+            )),
+    ChangeNotifierProvider(
+        create: (context) => RouteSegmentsMapViewModel(
+              apiClient: context.read(),
             )),
   ];
 }

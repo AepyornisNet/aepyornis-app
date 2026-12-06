@@ -2212,6 +2212,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Measurement deleted'**
   String get measurementDeleted;
+
+  /// No description provided for @routeSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Segments'**
+  String get routeSegments;
+
+  /// No description provided for @segmentsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} segments'**
+  String segmentsCount(int count);
+
+  /// No description provided for @zoomInForRouteLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in to see route lines'**
+  String get zoomInForRouteLines;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loading;
+
+  /// No description provided for @filterSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter segments'**
+  String get filterSegments;
+
+  /// No description provided for @searchSegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or location'**
+  String get searchSegments;
+
+  /// No description provided for @difficultyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get difficultyLabel;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get difficultyModerate;
+
+  /// No description provided for @difficultyDifficult.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficult'**
+  String get difficultyDifficult;
+
+  /// No description provided for @mySegments.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get mySegments;
+
+  /// No description provided for @bidirectional.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidirectional'**
+  String get bidirectional;
+
+  /// No description provided for @circular.
+  ///
+  /// In en, this message translates to:
+  /// **'Circular'**
+  String get circular;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearFilters;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyFilters;
+
+  /// No description provided for @downloadGpx.
+  ///
+  /// In en, this message translates to:
+  /// **'Download GPX'**
+  String get downloadGpx;
+
+  /// No description provided for @editSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit segment'**
+  String get editSegment;
+
+  /// No description provided for @findMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Find matches'**
+  String get findMatches;
+
+  /// No description provided for @deleteSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete segment'**
+  String get deleteSegment;
+
+  /// No description provided for @deleteSegmentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this route segment?'**
+  String get deleteSegmentConfirm;
+
+  /// No description provided for @segmentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment updated'**
+  String get segmentUpdated;
+
+  /// No description provided for @segmentRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment refreshed'**
+  String get segmentRefreshed;
+
+  /// No description provided for @matchesRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches updated'**
+  String get matchesRefreshed;
+
+  /// No description provided for @segmentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment deleted'**
+  String get segmentDeleted;
+
+  /// No description provided for @descriptionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get descriptionLabel;
+
+  /// No description provided for @notesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesLabel;
+
+  /// No description provided for @minMaxElevation.
+  ///
+  /// In en, this message translates to:
+  /// **'Min / Max elevation'**
+  String get minMaxElevation;
+
+  /// No description provided for @effortsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Efforts (athletes)'**
+  String get effortsLabel;
+
+  /// No description provided for @courseRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Course record'**
+  String get courseRecord;
+
+  /// No description provided for @leaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get leaderboard;
+
+  /// No description provided for @sortBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get sortBest;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get sortNewest;
+
+  /// No description provided for @noSegmentMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching workouts found'**
+  String get noSegmentMatches;
 }
 
 class _AppLocalizationsDelegate

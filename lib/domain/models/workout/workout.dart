@@ -81,6 +81,9 @@ abstract class Workout with _$Workout {
     @Default([])
     List<Map<String, dynamic>> intervalBests,
     @JsonKey(name: 'climbs') @Default([]) List<Map<String, dynamic>> climbs,
+    @JsonKey(name: 'route_segment_matches')
+    @Default([])
+    List<Map<String, dynamic>> routeSegmentMatches,
     @Default([]) List<WorkoutAttachment> attachments,
   }) = _Workout;
 

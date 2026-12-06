@@ -397,5 +397,45 @@
   "maxHrLabel": "Max HR",
   "noMeasurementsFound": "No measurements found",
   "measurementSaved": "Measurement saved",
-  "measurementDeleted": "Measurement deleted"
+  "measurementDeleted": "Measurement deleted",
+  "routeSegments": "Segments",
+  "segmentsCount": "{count} segments",
+  "@segmentsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "zoomInForRouteLines": "Zoom in to see route lines",
+  "loading": "Loading...",
+  "filterSegments": "Filter segments",
+  "searchSegments": "Search by name or location",
+  "difficultyLabel": "Difficulty",
+  "difficultyEasy": "Easy",
+  "difficultyModerate": "Moderate",
+  "difficultyDifficult": "Difficult",
+  "mySegments": "Mine",
+  "bidirectional": "Bidirectional",
+  "circular": "Circular",
+  "clearFilters": "Clear",
+  "applyFilters": "Apply",
+  "downloadGpx": "Download GPX",
+  "editSegment": "Edit segment",
+  "findMatches": "Find matches",
+  "deleteSegment": "Delete segment",
+  "deleteSegmentConfirm": "Are you sure you want to delete this route segment?",
+  "segmentUpdated": "Segment updated",
+  "segmentRefreshed": "Segment refreshed",
+  "matchesRefreshed": "Matches updated",
+  "segmentDeleted": "Segment deleted",
+  "descriptionLabel": "Description",
+  "notesLabel": "Notes",
+  "minMaxElevation": "Min / Max elevation",
+  "effortsLabel": "Efforts (athletes)",
+  "courseRecord": "Course record",
+  "leaderboard": "Leaderboard",
+  "sortBest": "Best",
+  "sortNewest": "Newest",
+  "noSegmentMatches": "No matching workouts found"
 }

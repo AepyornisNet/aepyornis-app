@@ -1108,4 +1108,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get measurementDeleted => 'Measurement deleted';
+
+  @override
+  String get routeSegments => 'Segments';
+
+  @override
+  String segmentsCount(int count) {
+    return '$count segments';
+  }
+
+  @override
+  String get zoomInForRouteLines => 'Zoom in to see route lines';
+
+  @override
+  String get loading => 'Loading...';
+
+  @override
+  String get filterSegments => 'Filter segments';
+
+  @override
+  String get searchSegments => 'Search by name or location';
+
+  @override
+  String get difficultyLabel => 'Difficulty';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyModerate => 'Moderate';
+
+  @override
+  String get difficultyDifficult => 'Difficult';
+
+  @override
+  String get mySegments => 'Mine';
+
+  @override
+  String get bidirectional => 'Bidirectional';
+
+  @override
+  String get circular => 'Circular';
+
+  @override
+  String get clearFilters => 'Clear';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get downloadGpx => 'Download GPX';
+
+  @override
+  String get editSegment => 'Edit segment';
+
+  @override
+  String get findMatches => 'Find matches';
+
+  @override
+  String get deleteSegment => 'Delete segment';
+
+  @override
+  String get deleteSegmentConfirm =>
+      'Are you sure you want to delete this route segment?';
+
+  @override
+  String get segmentUpdated => 'Segment updated';
+
+  @override
+  String get segmentRefreshed => 'Segment refreshed';
+
+  @override
+  String get matchesRefreshed => 'Matches updated';
+
+  @override
+  String get segmentDeleted => 'Segment deleted';
+
+  @override
+  String get descriptionLabel => 'Description';
+
+  @override
+  String get notesLabel => 'Notes';
+
+  @override
+  String get minMaxElevation => 'Min / Max elevation';
+
+  @override
+  String get effortsLabel => 'Efforts (athletes)';
+
+  @override
+  String get courseRecord => 'Course record';
+
+  @override
+  String get leaderboard => 'Leaderboard';
+
+  @override
+  String get sortBest => 'Best';
+
+  @override
+  String get sortNewest => 'Newest';
+
+  @override
+  String get noSegmentMatches => 'No matching workouts found';
 }
