@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_summary.dart';
@@ -9,6 +9,7 @@ part of 'user_summary.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -41,32 +42,49 @@ mixin _$UserSummary {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UserSummary;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UserSummary &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.username, username) ||
-                other.username == username) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.handle, handle) || other.handle == handle) &&
-            (identical(other.actorUrl, actorUrl) ||
-                other.actorUrl == actorUrl) &&
-            (identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl) &&
-            (identical(other.isExternal, isExternal) ||
-                other.isExternal == isExternal) &&
-            (identical(other.isOwn, isOwn) || other.isOwn == isOwn) &&
-            (identical(other.isFollowing, isFollowing) ||
-                other.isFollowing == isFollowing));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.username, _this.username) ||
+                other.username == _this.username) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.handle, _this.handle) ||
+                other.handle == _this.handle) &&
+            (identical(other.actorUrl, _this.actorUrl) ||
+                other.actorUrl == _this.actorUrl) &&
+            (identical(other.iconUrl, _this.iconUrl) ||
+                other.iconUrl == _this.iconUrl) &&
+            (identical(other.isExternal, _this.isExternal) ||
+                other.isExternal == _this.isExternal) &&
+            (identical(other.isOwn, _this.isOwn) ||
+                other.isOwn == _this.isOwn) &&
+            (identical(other.isFollowing, _this.isFollowing) ||
+                other.isFollowing == _this.isFollowing));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, username, name, handle,
-      actorUrl, iconUrl, isExternal, isOwn, isFollowing);
+  int get hashCode {
+    final _this = this as UserSummary;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.username,
+        _this.name,
+        _this.handle,
+        _this.actorUrl,
+        _this.iconUrl,
+        _this.isExternal,
+        _this.isOwn,
+        _this.isFollowing);
+  }
 
   @override
   String toString() {
-    return 'UserSummary(id: $id, username: $username, name: $name, handle: $handle, actorUrl: $actorUrl, iconUrl: $iconUrl, isExternal: $isExternal, isOwn: $isOwn, isFollowing: $isFollowing)';
+    final _this = this as UserSummary;
+    return 'UserSummary(id: ${_this.id}, username: ${_this.username}, name: ${_this.name}, handle: ${_this.handle}, actorUrl: ${_this.actorUrl}, iconUrl: ${_this.iconUrl}, isExternal: ${_this.isExternal}, isOwn: ${_this.isOwn}, isFollowing: ${_this.isFollowing})';
   }
 }
 
@@ -110,7 +128,7 @@ class _$UserSummaryCopyWithImpl<$Res> implements $UserSummaryCopyWith<$Res> {
     Object? isOwn = null,
     Object? isFollowing = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(UserSummary(
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -445,8 +463,10 @@ class _UserSummary implements UserSummary {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, username, name, handle,
-      actorUrl, iconUrl, isExternal, isOwn, isFollowing);
+  int get hashCode {
+    return Object.hash(runtimeType, id, username, name, handle, actorUrl,
+        iconUrl, isExternal, isOwn, isFollowing);
+  }
 
   @override
   String toString() {

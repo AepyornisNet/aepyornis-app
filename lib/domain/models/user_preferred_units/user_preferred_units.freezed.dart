@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user_preferred_units.dart';
@@ -9,16 +9,16 @@ part of 'user_preferred_units.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$UserPreferredUnits {
-/* The user's preferred distance unit */
-  String get distance; /* The user's preferred elevation unit */
-  String get elevation; /* The user's preferred height unit */
-  String get height; /* The user's preferred speed unit */
-  String get speed; /* The user's preferred weight unit */
+  String get distance;
+  String get elevation;
+  String get height;
+  String get speed;
   String get weight;
 
   /// Create a copy of UserPreferredUnits
@@ -34,26 +34,34 @@ mixin _$UserPreferredUnits {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as UserPreferredUnits;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is UserPreferredUnits &&
-            (identical(other.distance, distance) ||
-                other.distance == distance) &&
-            (identical(other.elevation, elevation) ||
-                other.elevation == elevation) &&
-            (identical(other.height, height) || other.height == height) &&
-            (identical(other.speed, speed) || other.speed == speed) &&
-            (identical(other.weight, weight) || other.weight == weight));
+            (identical(other.distance, _this.distance) ||
+                other.distance == _this.distance) &&
+            (identical(other.elevation, _this.elevation) ||
+                other.elevation == _this.elevation) &&
+            (identical(other.height, _this.height) ||
+                other.height == _this.height) &&
+            (identical(other.speed, _this.speed) ||
+                other.speed == _this.speed) &&
+            (identical(other.weight, _this.weight) ||
+                other.weight == _this.weight));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, distance, elevation, height, speed, weight);
+  int get hashCode {
+    final _this = this as UserPreferredUnits;
+    return Object.hash(runtimeType, _this.distance, _this.elevation,
+        _this.height, _this.speed, _this.weight);
+  }
 
   @override
   String toString() {
-    return 'UserPreferredUnits(distance: $distance, elevation: $elevation, height: $height, speed: $speed, weight: $weight)';
+    final _this = this as UserPreferredUnits;
+    return 'UserPreferredUnits(distance: ${_this.distance}, elevation: ${_this.elevation}, height: ${_this.height}, speed: ${_this.speed}, weight: ${_this.weight})';
   }
 }
 
@@ -90,7 +98,7 @@ class _$UserPreferredUnitsCopyWithImpl<$Res>
     Object? speed = null,
     Object? weight = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(UserPreferredUnits(
       distance: null == distance
           ? _self.distance
           : distance // ignore: cast_nullable_to_non_nullable
@@ -293,23 +301,18 @@ class _UserPreferredUnits implements UserPreferredUnits {
   factory _UserPreferredUnits.fromJson(Map<String, dynamic> json) =>
       _$UserPreferredUnitsFromJson(json);
 
-/* The user's preferred distance unit */
   @override
   @JsonKey()
   final String distance;
-/* The user's preferred elevation unit */
   @override
   @JsonKey()
   final String elevation;
-/* The user's preferred height unit */
   @override
   @JsonKey()
   final String height;
-/* The user's preferred speed unit */
   @override
   @JsonKey()
   final String speed;
-/* The user's preferred weight unit */
   @override
   @JsonKey()
   final String weight;
@@ -345,8 +348,9 @@ class _UserPreferredUnits implements UserPreferredUnits {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, distance, elevation, height, speed, weight);
+  int get hashCode {
+    return Object.hash(runtimeType, distance, elevation, height, speed, weight);
+  }
 
   @override
   String toString() {

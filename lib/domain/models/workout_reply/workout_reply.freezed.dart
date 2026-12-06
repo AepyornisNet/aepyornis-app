@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'workout_reply.dart';
@@ -9,6 +9,7 @@ part of 'workout_reply.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -45,35 +46,52 @@ mixin _$WorkoutReply {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as WorkoutReply;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is WorkoutReply &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.objectIri, objectIri) ||
-                other.objectIri == objectIri) &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.user, user) || other.user == user) &&
-            (identical(other.actorIri, actorIri) ||
-                other.actorIri == actorIri) &&
-            (identical(other.actorName, actorName) ||
-                other.actorName == actorName) &&
-            (identical(other.avatarUrl, avatarUrl) ||
-                other.avatarUrl == avatarUrl) &&
-            (identical(other.content, content) || other.content == content) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.publishedAt, publishedAt) ||
-                other.publishedAt == publishedAt));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.objectIri, _this.objectIri) ||
+                other.objectIri == _this.objectIri) &&
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.user, _this.user) || other.user == _this.user) &&
+            (identical(other.actorIri, _this.actorIri) ||
+                other.actorIri == _this.actorIri) &&
+            (identical(other.actorName, _this.actorName) ||
+                other.actorName == _this.actorName) &&
+            (identical(other.avatarUrl, _this.avatarUrl) ||
+                other.avatarUrl == _this.avatarUrl) &&
+            (identical(other.content, _this.content) ||
+                other.content == _this.content) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.publishedAt, _this.publishedAt) ||
+                other.publishedAt == _this.publishedAt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, objectIri, userId, user,
-      actorIri, actorName, avatarUrl, content, createdAt, publishedAt);
+  int get hashCode {
+    final _this = this as WorkoutReply;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.objectIri,
+        _this.userId,
+        _this.user,
+        _this.actorIri,
+        _this.actorName,
+        _this.avatarUrl,
+        _this.content,
+        _this.createdAt,
+        _this.publishedAt);
+  }
 
   @override
   String toString() {
-    return 'WorkoutReply(id: $id, objectIri: $objectIri, userId: $userId, user: $user, actorIri: $actorIri, actorName: $actorName, avatarUrl: $avatarUrl, content: $content, createdAt: $createdAt, publishedAt: $publishedAt)';
+    final _this = this as WorkoutReply;
+    return 'WorkoutReply(id: ${_this.id}, objectIri: ${_this.objectIri}, userId: ${_this.userId}, user: ${_this.user}, actorIri: ${_this.actorIri}, actorName: ${_this.actorName}, avatarUrl: ${_this.avatarUrl}, content: ${_this.content}, createdAt: ${_this.createdAt}, publishedAt: ${_this.publishedAt})';
   }
 }
 
@@ -121,7 +139,7 @@ class _$WorkoutReplyCopyWithImpl<$Res> implements $WorkoutReplyCopyWith<$Res> {
     Object? createdAt = freezed,
     Object? publishedAt = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(WorkoutReply(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -485,8 +503,10 @@ class _WorkoutReply implements WorkoutReply {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, objectIri, userId, user,
-      actorIri, actorName, avatarUrl, content, createdAt, publishedAt);
+  int get hashCode {
+    return Object.hash(runtimeType, id, objectIri, userId, user, actorIri,
+        actorName, avatarUrl, content, createdAt, publishedAt);
+  }
 
   @override
   String toString() {

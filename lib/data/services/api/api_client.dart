@@ -7,6 +7,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/api/model/api_response/api_response.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
+import 'package:aepyornis_app/domain/models/follow_request/follow_request.dart';
 import 'package:aepyornis_app/domain/models/hammerhead/hammerhead_connection.dart';
 import 'package:aepyornis_app/domain/models/measurement/measurement.dart';
 import 'package:aepyornis_app/domain/models/notification/app_notification.dart';
@@ -285,23 +286,179 @@ class ApiClient {
     }
   }
 
+  Result<User> _parseUserResponse(http.Response response) {
+    if (response.statusCode == 200) {
+      final apiResponse = ApiResponse.fromJson<User, dynamic>(
+          jsonDecode(utf8.decode(response.bodyBytes)),
+          (json) => User.fromJson(json));
+      try {
+        return Success(apiResponse.getOrThrow());
+      } on Exception catch (e) {
+        return Failure(e);
+      }
+    } else if (response.statusCode == 401 || response.statusCode == 403) {
+      return Failure(HttpException("Unauthorized"));
+    } else {
+      return Failure(
+          HttpException("Invalid response (${response.statusCode})"));
+    }
+  }
+
   Future<Result<User>> whoAmI() async {
     try {
       final response = await _get(_url('/api/v2/whoami'));
+      return _parseUserResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<User>> getProfile() async {
+    try {
+      final response = await _get(_url('/api/v2/profile'));
+      return _parseUserResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<User>> updateProfile(Map<String, dynamic> payload) async {
+    try {
+      final response = await _put(
+        _url('/api/v2/profile'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      return _parseUserResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<int>> applyMetricPreferences({
+    required bool purgeDisabledData,
+  }) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/apply-metric-preferences'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'purge_disabled_data': purgeDisabledData}),
+      );
       if (response.statusCode == 200) {
-        final apiResponse = ApiResponse.fromJson<User, dynamic>(
-            jsonDecode(utf8.decode(response.bodyBytes)),
-            (json) => User.fromJson(json));
-        try {
-          final data = apiResponse.getOrThrow();
-          return Success(data);
-        } on Exception catch (e) {
-          return Failure(e);
-        }
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final updated = results is Map<String, dynamic>
+            ? (results['updated_workouts'] as num?)?.toInt() ?? 0
+            : 0;
+        return Success(updated);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return Failure(HttpException("Unauthorized"));
       } else {
-        return Failure(HttpException("Invalid response"));
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<bool>> enableActivityPub() async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/enable-activity-pub'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final enabled = results is Map<String, dynamic>
+            ? (results['activity_pub'] as bool?) ?? true
+            : true;
+        return Success(enabled);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<FollowRequest>>> getFollowRequests() async {
+    try {
+      final response = await _get(_url('/api/v2/profile/follow-requests'));
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final list = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(FollowRequest.fromJson)
+                .toList()
+            : <FollowRequest>[];
+        return Success(list);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<FollowRequest>> acceptFollowRequest(int id) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/follow-requests/$id/accept'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final apiResponse = ApiResponse.fromJson<FollowRequest, dynamic>(
+          jsonDecode(utf8.decode(response.bodyBytes)),
+          (json) => FollowRequest.fromJson(json),
+        );
+        return Success(apiResponse.getOrThrow());
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<String>> refreshWorkouts() async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/refresh-workouts'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final json = jsonDecode(utf8.decode(response.bodyBytes));
+        final results = json is Map<String, dynamic> ? json['results'] : null;
+        final msg = results is Map<String, dynamic>
+            ? (results['message'] as String?) ?? ''
+            : '';
+        return Success(msg);
+      } else if (response.statusCode == 401 || response.statusCode == 403) {
+        return Failure(HttpException("Unauthorized"));
+      } else {
+        return Failure(
+          HttpException("Invalid response (${response.statusCode})"),
+        );
       }
     } on Exception catch (e) {
       return Failure(e);

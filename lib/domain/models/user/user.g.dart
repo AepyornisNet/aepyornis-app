@@ -12,8 +12,11 @@ _User _$UserFromJson(Map<String, dynamic> json) => _User(
       updatedAt: json['updatedAt'] as String?,
       active: json['active'] as bool? ?? false,
       admin: json['admin'] as bool? ?? false,
+      activityPub: json['activity_pub'] as bool? ?? false,
       lastVersion: json['lastVersion'] as String? ?? "",
       name: json['name'] as String? ?? "",
+      email: json['email'] as String?,
+      birthdate: json['birthdate'] as String?,
       profile: json['profile'] == null
           ? null
           : Profile.fromJson(json['profile'] as Map<String, dynamic>),
@@ -28,8 +31,11 @@ Map<String, dynamic> _$UserToJson(_User instance) => <String, dynamic>{
       'updatedAt': instance.updatedAt,
       'active': instance.active,
       'admin': instance.admin,
+      'activity_pub': instance.activityPub,
       'lastVersion': instance.lastVersion,
       'name': instance.name,
+      'email': instance.email,
+      'birthdate': instance.birthdate,
       'profile': instance.profile,
       'username': instance.username,
       'icon_url': instance.iconUrl,

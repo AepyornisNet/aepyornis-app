@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'map_center.dart';
@@ -9,14 +9,14 @@ part of 'map_center.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$MapCenter {
-/* Latitude */
-  double get lat; /* Longitude */
-  double get lng; /* Timezone */
+  double get lat;
+  double get lng;
   String get tz;
 
   /// Create a copy of MapCenter
@@ -31,21 +31,26 @@ mixin _$MapCenter {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MapCenter;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MapCenter &&
-            (identical(other.lat, lat) || other.lat == lat) &&
-            (identical(other.lng, lng) || other.lng == lng) &&
-            (identical(other.tz, tz) || other.tz == tz));
+            (identical(other.lat, _this.lat) || other.lat == _this.lat) &&
+            (identical(other.lng, _this.lng) || other.lng == _this.lng) &&
+            (identical(other.tz, _this.tz) || other.tz == _this.tz));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, lat, lng, tz);
+  int get hashCode {
+    final _this = this as MapCenter;
+    return Object.hash(runtimeType, _this.lat, _this.lng, _this.tz);
+  }
 
   @override
   String toString() {
-    return 'MapCenter(lat: $lat, lng: $lng, tz: $tz)';
+    final _this = this as MapCenter;
+    return 'MapCenter(lat: ${_this.lat}, lng: ${_this.lng}, tz: ${_this.tz})';
   }
 }
 
@@ -73,7 +78,7 @@ class _$MapCenterCopyWithImpl<$Res> implements $MapCenterCopyWith<$Res> {
     Object? lng = null,
     Object? tz = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(MapCenter(
       lat: null == lat
           ? _self.lat
           : lat // ignore: cast_nullable_to_non_nullable
@@ -254,13 +259,10 @@ class _MapCenter implements MapCenter {
   factory _MapCenter.fromJson(Map<String, dynamic> json) =>
       _$MapCenterFromJson(json);
 
-/* Latitude */
   @override
   final double lat;
-/* Longitude */
   @override
   final double lng;
-/* Timezone */
   @override
   final String tz;
 
@@ -291,7 +293,9 @@ class _MapCenter implements MapCenter {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, lat, lng, tz);
+  int get hashCode {
+    return Object.hash(runtimeType, lat, lng, tz);
+  }
 
   @override
   String toString() {

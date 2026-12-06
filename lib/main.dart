@@ -62,16 +62,45 @@ class _MainAppState extends State<MainApp> {
     }
   }
 
+  ThemeMode _resolveThemeMode(String? theme) {
+    switch (theme?.toLowerCase()) {
+      case 'light':
+        return ThemeMode.light;
+      case 'dark':
+        return ThemeMode.dark;
+      default:
+        return ThemeMode.system;
+    }
+  }
+
+  Locale? _resolveLocale(String? language) {
+    final code = language?.toLowerCase();
+    if (code == null || code.isEmpty || code == 'browser' || code == 'system') {
+      return null;
+    }
+    final supported = AppLocalizations.supportedLocales
+        .any((l) => l.languageCode.toLowerCase() == code);
+    return supported ? Locale(code) : null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: 'Aepyornis',
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
-      themeMode: ThemeMode.system,
-      routerConfig: _router,
+    final authRepository = context.read<AuthRepository>();
+    return ListenableBuilder(
+      listenable: authRepository,
+      builder: (context, _) {
+        final profile = authRepository.currentUser?.profile;
+        return MaterialApp.router(
+          title: 'Aepyornis',
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
+          themeMode: _resolveThemeMode(profile?.theme),
+          locale: _resolveLocale(profile?.language),
+          routerConfig: _router,
+        );
+      },
     );
   }
 }

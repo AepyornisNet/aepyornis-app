@@ -14,10 +14,15 @@ _Profile _$ProfileFromJson(Map<String, dynamic> json) => _Profile(
       autoImportDirectory: json['auto_import_directory'] as String? ?? "",
       language: json['language'] as String? ?? "en",
       preferFullDate: json['prefer_full_date'] as bool? ?? false,
-      preferredUnits: json['preferredUnits'] == null
+      preferredUnits: json['preferred_units'] == null
           ? null
           : UserPreferredUnits.fromJson(
-              json['preferredUnits'] as Map<String, dynamic>),
+              json['preferred_units'] as Map<String, dynamic>),
+      defaultWorkoutVisibility:
+          json['default_workout_visibility'] as String? ?? "",
+      storeOriginalFile: json['store_original_file'] as bool? ?? true,
+      defaultMetricPreferences:
+          json['default_metric_preferences'] as Map<String, dynamic>?,
       socialsDisabled: json['socials_disabled'] as bool? ?? false,
       theme: json['theme'] as String? ?? "system",
       mapTheme: json['map_theme'] as String?,
@@ -36,7 +41,10 @@ Map<String, dynamic> _$ProfileToJson(_Profile instance) => <String, dynamic>{
       'auto_import_directory': instance.autoImportDirectory,
       'language': instance.language,
       'prefer_full_date': instance.preferFullDate,
-      'preferredUnits': instance.preferredUnits,
+      'preferred_units': instance.preferredUnits,
+      'default_workout_visibility': instance.defaultWorkoutVisibility,
+      'store_original_file': instance.storeOriginalFile,
+      'default_metric_preferences': instance.defaultMetricPreferences,
       'socials_disabled': instance.socialsDisabled,
       'theme': instance.theme,
       'map_theme': instance.mapTheme,

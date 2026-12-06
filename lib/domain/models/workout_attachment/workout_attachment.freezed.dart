@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'workout_attachment.dart';
@@ -9,6 +9,7 @@ part of 'workout_attachment.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -35,27 +36,33 @@ mixin _$WorkoutAttachment {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as WorkoutAttachment;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is WorkoutAttachment &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.kind, kind) || other.kind == kind) &&
-            (identical(other.filename, filename) ||
-                other.filename == filename) &&
-            (identical(other.contentType, contentType) ||
-                other.contentType == contentType) &&
-            (identical(other.order, order) || other.order == order) &&
-            (identical(other.url, url) || other.url == url));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.kind, _this.kind) || other.kind == _this.kind) &&
+            (identical(other.filename, _this.filename) ||
+                other.filename == _this.filename) &&
+            (identical(other.contentType, _this.contentType) ||
+                other.contentType == _this.contentType) &&
+            (identical(other.order, _this.order) ||
+                other.order == _this.order) &&
+            (identical(other.url, _this.url) || other.url == _this.url));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, kind, filename, contentType, order, url);
+  int get hashCode {
+    final _this = this as WorkoutAttachment;
+    return Object.hash(runtimeType, _this.id, _this.kind, _this.filename,
+        _this.contentType, _this.order, _this.url);
+  }
 
   @override
   String toString() {
-    return 'WorkoutAttachment(id: $id, kind: $kind, filename: $filename, contentType: $contentType, order: $order, url: $url)';
+    final _this = this as WorkoutAttachment;
+    return 'WorkoutAttachment(id: ${_this.id}, kind: ${_this.kind}, filename: ${_this.filename}, contentType: ${_this.contentType}, order: ${_this.order}, url: ${_this.url})';
   }
 }
 
@@ -94,7 +101,7 @@ class _$WorkoutAttachmentCopyWithImpl<$Res>
     Object? order = freezed,
     Object? url = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(WorkoutAttachment(
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -363,8 +370,10 @@ class _WorkoutAttachment implements WorkoutAttachment {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, kind, filename, contentType, order, url);
+  int get hashCode {
+    return Object.hash(
+        runtimeType, id, kind, filename, contentType, order, url);
+  }
 
   @override
   String toString() {

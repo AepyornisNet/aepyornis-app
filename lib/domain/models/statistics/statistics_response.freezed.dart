@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'statistics_response.dart';
@@ -9,6 +9,7 @@ part of 'statistics_response.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -33,23 +34,30 @@ mixin _$StatisticsResponse {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as StatisticsResponse;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is StatisticsResponse &&
-            (identical(other.userId, userId) || other.userId == userId) &&
-            (identical(other.bucketFormat, bucketFormat) ||
-                other.bucketFormat == bucketFormat) &&
-            const DeepCollectionEquality().equals(other.buckets, buckets));
+            (identical(other.userId, _this.userId) ||
+                other.userId == _this.userId) &&
+            (identical(other.bucketFormat, _this.bucketFormat) ||
+                other.bucketFormat == _this.bucketFormat) &&
+            const DeepCollectionEquality()
+                .equals(other.buckets, _this.buckets));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, bucketFormat,
-      const DeepCollectionEquality().hash(buckets));
+  int get hashCode {
+    final _this = this as StatisticsResponse;
+    return Object.hash(runtimeType, _this.userId, _this.bucketFormat,
+        const DeepCollectionEquality().hash(_this.buckets));
+  }
 
   @override
   String toString() {
-    return 'StatisticsResponse(userId: $userId, bucketFormat: $bucketFormat, buckets: $buckets)';
+    final _this = this as StatisticsResponse;
+    return 'StatisticsResponse(userId: ${_this.userId}, bucketFormat: ${_this.bucketFormat}, buckets: ${_this.buckets})';
   }
 }
 
@@ -82,7 +90,7 @@ class _$StatisticsResponseCopyWithImpl<$Res>
     Object? bucketFormat = freezed,
     Object? buckets = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(StatisticsResponse(
       userId: freezed == userId
           ? _self.userId
           : userId // ignore: cast_nullable_to_non_nullable
@@ -274,7 +282,7 @@ class _StatisticsResponse implements StatisticsResponse {
   const _StatisticsResponse(
       {@JsonKey(name: 'user_id') this.userId,
       @JsonKey(name: 'bucket_format') this.bucketFormat,
-      final Map<String, StatisticBuckets>? buckets})
+      Map<String, StatisticBuckets>? buckets})
       : _buckets = buckets;
   factory _StatisticsResponse.fromJson(Map<String, dynamic> json) =>
       _$StatisticsResponseFromJson(json);
@@ -318,13 +326,15 @@ class _StatisticsResponse implements StatisticsResponse {
             (identical(other.userId, userId) || other.userId == userId) &&
             (identical(other.bucketFormat, bucketFormat) ||
                 other.bucketFormat == bucketFormat) &&
-            const DeepCollectionEquality().equals(other._buckets, _buckets));
+            const DeepCollectionEquality().equals(other.buckets, _buckets));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, userId, bucketFormat,
-      const DeepCollectionEquality().hash(_buckets));
+  int get hashCode {
+    return Object.hash(runtimeType, userId, bucketFormat,
+        const DeepCollectionEquality().hash(_buckets));
+  }
 
   @override
   String toString() {
@@ -401,24 +411,30 @@ mixin _$StatisticBuckets {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as StatisticBuckets;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is StatisticBuckets &&
-            (identical(other.workoutType, workoutType) ||
-                other.workoutType == workoutType) &&
-            (identical(other.localWorkoutType, localWorkoutType) ||
-                other.localWorkoutType == localWorkoutType) &&
-            const DeepCollectionEquality().equals(other.buckets, buckets));
+            (identical(other.workoutType, _this.workoutType) ||
+                other.workoutType == _this.workoutType) &&
+            (identical(other.localWorkoutType, _this.localWorkoutType) ||
+                other.localWorkoutType == _this.localWorkoutType) &&
+            const DeepCollectionEquality()
+                .equals(other.buckets, _this.buckets));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, workoutType, localWorkoutType,
-      const DeepCollectionEquality().hash(buckets));
+  int get hashCode {
+    final _this = this as StatisticBuckets;
+    return Object.hash(runtimeType, _this.workoutType, _this.localWorkoutType,
+        const DeepCollectionEquality().hash(_this.buckets));
+  }
 
   @override
   String toString() {
-    return 'StatisticBuckets(workoutType: $workoutType, localWorkoutType: $localWorkoutType, buckets: $buckets)';
+    final _this = this as StatisticBuckets;
+    return 'StatisticBuckets(workoutType: ${_this.workoutType}, localWorkoutType: ${_this.localWorkoutType}, buckets: ${_this.buckets})';
   }
 }
 
@@ -451,7 +467,7 @@ class _$StatisticBucketsCopyWithImpl<$Res>
     Object? localWorkoutType = freezed,
     Object? buckets = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(StatisticBuckets(
       workoutType: freezed == workoutType
           ? _self.workoutType
           : workoutType // ignore: cast_nullable_to_non_nullable
@@ -646,7 +662,7 @@ class _StatisticBuckets implements StatisticBuckets {
   const _StatisticBuckets(
       {@JsonKey(name: 'workout_type') this.workoutType,
       @JsonKey(name: 'local_workout_type') this.localWorkoutType,
-      final Map<String, StatisticData>? buckets})
+      Map<String, StatisticData>? buckets})
       : _buckets = buckets;
   factory _StatisticBuckets.fromJson(Map<String, dynamic> json) =>
       _$StatisticBucketsFromJson(json);
@@ -691,13 +707,15 @@ class _StatisticBuckets implements StatisticBuckets {
                 other.workoutType == workoutType) &&
             (identical(other.localWorkoutType, localWorkoutType) ||
                 other.localWorkoutType == localWorkoutType) &&
-            const DeepCollectionEquality().equals(other._buckets, _buckets));
+            const DeepCollectionEquality().equals(other.buckets, _buckets));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, workoutType, localWorkoutType,
-      const DeepCollectionEquality().hash(_buckets));
+  int get hashCode {
+    return Object.hash(runtimeType, workoutType, localWorkoutType,
+        const DeepCollectionEquality().hash(_buckets));
+  }
 
   @override
   String toString() {
@@ -781,42 +799,48 @@ mixin _$StatisticData {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as StatisticData;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is StatisticData &&
-            (identical(other.bucket, bucket) || other.bucket == bucket) &&
-            (identical(other.workouts, workouts) ||
-                other.workouts == workouts) &&
-            (identical(other.durationSeconds, durationSeconds) ||
-                other.durationSeconds == durationSeconds) &&
-            (identical(other.distance, distance) ||
-                other.distance == distance) &&
-            (identical(other.averageSpeed, averageSpeed) ||
-                other.averageSpeed == averageSpeed) &&
-            (identical(other.averageSpeedNoPause, averageSpeedNoPause) ||
-                other.averageSpeedNoPause == averageSpeedNoPause) &&
-            (identical(other.maxSpeed, maxSpeed) ||
-                other.maxSpeed == maxSpeed) &&
-            (identical(other.duration, duration) ||
-                other.duration == duration));
+            (identical(other.bucket, _this.bucket) ||
+                other.bucket == _this.bucket) &&
+            (identical(other.workouts, _this.workouts) ||
+                other.workouts == _this.workouts) &&
+            (identical(other.durationSeconds, _this.durationSeconds) ||
+                other.durationSeconds == _this.durationSeconds) &&
+            (identical(other.distance, _this.distance) ||
+                other.distance == _this.distance) &&
+            (identical(other.averageSpeed, _this.averageSpeed) ||
+                other.averageSpeed == _this.averageSpeed) &&
+            (identical(other.averageSpeedNoPause, _this.averageSpeedNoPause) ||
+                other.averageSpeedNoPause == _this.averageSpeedNoPause) &&
+            (identical(other.maxSpeed, _this.maxSpeed) ||
+                other.maxSpeed == _this.maxSpeed) &&
+            (identical(other.duration, _this.duration) ||
+                other.duration == _this.duration));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      bucket,
-      workouts,
-      durationSeconds,
-      distance,
-      averageSpeed,
-      averageSpeedNoPause,
-      maxSpeed,
-      duration);
+  int get hashCode {
+    final _this = this as StatisticData;
+    return Object.hash(
+        runtimeType,
+        _this.bucket,
+        _this.workouts,
+        _this.durationSeconds,
+        _this.distance,
+        _this.averageSpeed,
+        _this.averageSpeedNoPause,
+        _this.maxSpeed,
+        _this.duration);
+  }
 
   @override
   String toString() {
-    return 'StatisticData(bucket: $bucket, workouts: $workouts, durationSeconds: $durationSeconds, distance: $distance, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, duration: $duration)';
+    final _this = this as StatisticData;
+    return 'StatisticData(bucket: ${_this.bucket}, workouts: ${_this.workouts}, durationSeconds: ${_this.durationSeconds}, distance: ${_this.distance}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, duration: ${_this.duration})';
   }
 }
 
@@ -859,7 +883,7 @@ class _$StatisticDataCopyWithImpl<$Res>
     Object? maxSpeed = freezed,
     Object? duration = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(StatisticData(
       bucket: freezed == bucket
           ? _self.bucket
           : bucket // ignore: cast_nullable_to_non_nullable
@@ -1182,16 +1206,10 @@ class _StatisticData implements StatisticData {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      bucket,
-      workouts,
-      durationSeconds,
-      distance,
-      averageSpeed,
-      averageSpeedNoPause,
-      maxSpeed,
-      duration);
+  int get hashCode {
+    return Object.hash(runtimeType, bucket, workouts, durationSeconds, distance,
+        averageSpeed, averageSpeedNoPause, maxSpeed, duration);
+  }
 
   @override
   String toString() {
@@ -1308,44 +1326,51 @@ mixin _$WorkoutRecord {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as WorkoutRecord;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is WorkoutRecord &&
-            (identical(other.workoutType, workoutType) ||
-                other.workoutType == workoutType) &&
-            (identical(other.active, active) || other.active == active) &&
-            (identical(other.distance, distance) ||
-                other.distance == distance) &&
-            (identical(other.averageSpeed, averageSpeed) ||
-                other.averageSpeed == averageSpeed) &&
-            (identical(other.averageSpeedNoPause, averageSpeedNoPause) ||
-                other.averageSpeedNoPause == averageSpeedNoPause) &&
-            (identical(other.maxSpeed, maxSpeed) ||
-                other.maxSpeed == maxSpeed) &&
-            (identical(other.duration, duration) ||
-                other.duration == duration) &&
-            (identical(other.totalUp, totalUp) || other.totalUp == totalUp) &&
+            (identical(other.workoutType, _this.workoutType) ||
+                other.workoutType == _this.workoutType) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.distance, _this.distance) ||
+                other.distance == _this.distance) &&
+            (identical(other.averageSpeed, _this.averageSpeed) ||
+                other.averageSpeed == _this.averageSpeed) &&
+            (identical(other.averageSpeedNoPause, _this.averageSpeedNoPause) ||
+                other.averageSpeedNoPause == _this.averageSpeedNoPause) &&
+            (identical(other.maxSpeed, _this.maxSpeed) ||
+                other.maxSpeed == _this.maxSpeed) &&
+            (identical(other.duration, _this.duration) ||
+                other.duration == _this.duration) &&
+            (identical(other.totalUp, _this.totalUp) ||
+                other.totalUp == _this.totalUp) &&
             const DeepCollectionEquality()
-                .equals(other.distanceRecords, distanceRecords));
+                .equals(other.distanceRecords, _this.distanceRecords));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      workoutType,
-      active,
-      distance,
-      averageSpeed,
-      averageSpeedNoPause,
-      maxSpeed,
-      duration,
-      totalUp,
-      const DeepCollectionEquality().hash(distanceRecords));
+  int get hashCode {
+    final _this = this as WorkoutRecord;
+    return Object.hash(
+        runtimeType,
+        _this.workoutType,
+        _this.active,
+        _this.distance,
+        _this.averageSpeed,
+        _this.averageSpeedNoPause,
+        _this.maxSpeed,
+        _this.duration,
+        _this.totalUp,
+        const DeepCollectionEquality().hash(_this.distanceRecords));
+  }
 
   @override
   String toString() {
-    return 'WorkoutRecord(workoutType: $workoutType, active: $active, distance: $distance, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, duration: $duration, totalUp: $totalUp, distanceRecords: $distanceRecords)';
+    final _this = this as WorkoutRecord;
+    return 'WorkoutRecord(workoutType: ${_this.workoutType}, active: ${_this.active}, distance: ${_this.distance}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, duration: ${_this.duration}, totalUp: ${_this.totalUp}, distanceRecords: ${_this.distanceRecords})';
   }
 }
 
@@ -1398,7 +1423,7 @@ class _$WorkoutRecordCopyWithImpl<$Res>
     Object? totalUp = freezed,
     Object? distanceRecords = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(WorkoutRecord(
       workoutType: freezed == workoutType
           ? _self.workoutType
           : workoutType // ignore: cast_nullable_to_non_nullable
@@ -1756,7 +1781,7 @@ class _WorkoutRecord implements WorkoutRecord {
       this.duration,
       @JsonKey(name: 'total_up') this.totalUp,
       @JsonKey(name: 'distance_records')
-      final List<DistanceRecordEntry>? distanceRecords})
+      List<DistanceRecordEntry>? distanceRecords})
       : _distanceRecords = distanceRecords;
   factory _WorkoutRecord.fromJson(Map<String, dynamic> json) =>
       _$WorkoutRecordFromJson(json);
@@ -1828,22 +1853,24 @@ class _WorkoutRecord implements WorkoutRecord {
                 other.duration == duration) &&
             (identical(other.totalUp, totalUp) || other.totalUp == totalUp) &&
             const DeepCollectionEquality()
-                .equals(other._distanceRecords, _distanceRecords));
+                .equals(other.distanceRecords, _distanceRecords));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      workoutType,
-      active,
-      distance,
-      averageSpeed,
-      averageSpeedNoPause,
-      maxSpeed,
-      duration,
-      totalUp,
-      const DeepCollectionEquality().hash(_distanceRecords));
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        workoutType,
+        active,
+        distance,
+        averageSpeed,
+        averageSpeedNoPause,
+        maxSpeed,
+        duration,
+        totalUp,
+        const DeepCollectionEquality().hash(_distanceRecords));
+  }
 
   @override
   String toString() {
@@ -2052,22 +2079,28 @@ mixin _$RecordEntry {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as RecordEntry;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is RecordEntry &&
-            (identical(other.value, value) || other.value == value) &&
-            (identical(other.workoutId, workoutId) ||
-                other.workoutId == workoutId) &&
-            (identical(other.date, date) || other.date == date));
+            (identical(other.value, _this.value) ||
+                other.value == _this.value) &&
+            (identical(other.workoutId, _this.workoutId) ||
+                other.workoutId == _this.workoutId) &&
+            (identical(other.date, _this.date) || other.date == _this.date));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, value, workoutId, date);
+  int get hashCode {
+    final _this = this as RecordEntry;
+    return Object.hash(runtimeType, _this.value, _this.workoutId, _this.date);
+  }
 
   @override
   String toString() {
-    return 'RecordEntry(value: $value, workoutId: $workoutId, date: $date)';
+    final _this = this as RecordEntry;
+    return 'RecordEntry(value: ${_this.value}, workoutId: ${_this.workoutId}, date: ${_this.date})';
   }
 }
 
@@ -2099,7 +2132,7 @@ class _$RecordEntryCopyWithImpl<$Res> implements $RecordEntryCopyWith<$Res> {
     Object? workoutId = freezed,
     Object? date = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(RecordEntry(
       value: freezed == value
           ? _self.value
           : value // ignore: cast_nullable_to_non_nullable
@@ -2323,7 +2356,9 @@ class _RecordEntry implements RecordEntry {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, value, workoutId, date);
+  int get hashCode {
+    return Object.hash(runtimeType, value, workoutId, date);
+  }
 
   @override
   String toString() {
@@ -2405,31 +2440,44 @@ mixin _$DistanceRecordEntry {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as DistanceRecordEntry;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is DistanceRecordEntry &&
-            (identical(other.label, label) || other.label == label) &&
-            (identical(other.targetDistance, targetDistance) ||
-                other.targetDistance == targetDistance) &&
-            (identical(other.distance, distance) ||
-                other.distance == distance) &&
-            (identical(other.durationSeconds, durationSeconds) ||
-                other.durationSeconds == durationSeconds) &&
-            (identical(other.averageSpeed, averageSpeed) ||
-                other.averageSpeed == averageSpeed) &&
-            (identical(other.workoutId, workoutId) ||
-                other.workoutId == workoutId) &&
-            (identical(other.date, date) || other.date == date));
+            (identical(other.label, _this.label) ||
+                other.label == _this.label) &&
+            (identical(other.targetDistance, _this.targetDistance) ||
+                other.targetDistance == _this.targetDistance) &&
+            (identical(other.distance, _this.distance) ||
+                other.distance == _this.distance) &&
+            (identical(other.durationSeconds, _this.durationSeconds) ||
+                other.durationSeconds == _this.durationSeconds) &&
+            (identical(other.averageSpeed, _this.averageSpeed) ||
+                other.averageSpeed == _this.averageSpeed) &&
+            (identical(other.workoutId, _this.workoutId) ||
+                other.workoutId == _this.workoutId) &&
+            (identical(other.date, _this.date) || other.date == _this.date));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, label, targetDistance, distance,
-      durationSeconds, averageSpeed, workoutId, date);
+  int get hashCode {
+    final _this = this as DistanceRecordEntry;
+    return Object.hash(
+        runtimeType,
+        _this.label,
+        _this.targetDistance,
+        _this.distance,
+        _this.durationSeconds,
+        _this.averageSpeed,
+        _this.workoutId,
+        _this.date);
+  }
 
   @override
   String toString() {
-    return 'DistanceRecordEntry(label: $label, targetDistance: $targetDistance, distance: $distance, durationSeconds: $durationSeconds, averageSpeed: $averageSpeed, workoutId: $workoutId, date: $date)';
+    final _this = this as DistanceRecordEntry;
+    return 'DistanceRecordEntry(label: ${_this.label}, targetDistance: ${_this.targetDistance}, distance: ${_this.distance}, durationSeconds: ${_this.durationSeconds}, averageSpeed: ${_this.averageSpeed}, workoutId: ${_this.workoutId}, date: ${_this.date})';
   }
 }
 
@@ -2470,7 +2518,7 @@ class _$DistanceRecordEntryCopyWithImpl<$Res>
     Object? workoutId = freezed,
     Object? date = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(DistanceRecordEntry(
       label: freezed == label
           ? _self.label
           : label // ignore: cast_nullable_to_non_nullable
@@ -2775,8 +2823,10 @@ class _DistanceRecordEntry implements DistanceRecordEntry {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, label, targetDistance, distance,
-      durationSeconds, averageSpeed, workoutId, date);
+  int get hashCode {
+    return Object.hash(runtimeType, label, targetDistance, distance,
+        durationSeconds, averageSpeed, workoutId, date);
+  }
 
   @override
   String toString() {

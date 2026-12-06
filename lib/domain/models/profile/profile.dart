@@ -27,7 +27,19 @@ abstract class Profile with _$Profile {
     @JsonKey(name: "prefer_full_date") @Default(false) bool preferFullDate,
 
     /* The user's preferred units */
-    UserPreferredUnits? preferredUnits,
+    @JsonKey(name: "preferred_units") UserPreferredUnits? preferredUnits,
+
+    /* Default visibility for new workouts ('', 'followers', 'public') */
+    @JsonKey(name: "default_workout_visibility")
+    @Default("")
+    String defaultWorkoutVisibility,
+
+    /* Whether original uploaded workout files are stored */
+    @JsonKey(name: "store_original_file") @Default(true) bool storeOriginalFile,
+
+    /* Per-metric storage and visibility defaults */
+    @JsonKey(name: "default_metric_preferences")
+    Map<String, dynamic>? defaultMetricPreferences,
 
     /* Whether social sharing buttons are disabled when viewing a workout */
     @JsonKey(name: "socials_disabled") @Default(false) bool socialsDisabled,
@@ -66,9 +78,17 @@ Map<String, dynamic> _normalizeProfileJson(Map<String, dynamic> json) {
   if (!normalized.containsKey('map_theme') && json.containsKey('mapStyle')) {
     normalized['map_theme'] = json['mapStyle'];
   }
-  if (normalized['preferredUnits'] == null ||
-      normalized['preferredUnits'] is! Map<String, dynamic>) {
-    normalized.remove('preferredUnits');
+  if (!normalized.containsKey('preferred_units') &&
+      json['preferredUnits'] is Map<String, dynamic>) {
+    normalized['preferred_units'] = json['preferredUnits'];
+  }
+  if (normalized['preferred_units'] != null &&
+      normalized['preferred_units'] is! Map<String, dynamic>) {
+    normalized.remove('preferred_units');
+  }
+  if (normalized['default_metric_preferences'] != null &&
+      normalized['default_metric_preferences'] is! Map<String, dynamic>) {
+    normalized.remove('default_metric_preferences');
   }
   return normalized;
 }

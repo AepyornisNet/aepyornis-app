@@ -17,11 +17,20 @@ abstract class User with _$User {
     /* Whether the user is an admin */
     @Default(false) bool admin,
 
+    /* Whether ActivityPub is enabled for this account */
+    @JsonKey(name: 'activity_pub') @Default(false) bool activityPub,
+
     /* Which version of the app the user has last seen and acknowledged */
     @Default("") String lastVersion,
 
     /* The user's name */
     @Default("") String name,
+
+    /* The user's email */
+    String? email,
+
+    /* The user's birthdate (ISO date string) */
+    String? birthdate,
 
     /* The user's profile settings */
     Profile? profile,

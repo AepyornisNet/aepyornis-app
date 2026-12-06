@@ -865,4 +865,211 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get garminOpenApiTokenPage => 'Garmin API-Token-Einstellungen öffnen';
+
+  @override
+  String get profileSettings => 'Profil & Einstellungen';
+
+  @override
+  String get profileSettingsSubtitle => 'Design, Einheiten & persönliche Daten';
+
+  @override
+  String get personalInfo => 'Persönliche Daten';
+
+  @override
+  String get personalInfoAndPrivacy => 'Persönliche Daten & Datenschutz';
+
+  @override
+  String get privacySettings => 'Datenschutz';
+
+  @override
+  String get privacySettingsSubtitle =>
+      'Standardsichtbarkeit, Metrik-Speicherung & ActivityPub';
+
+  @override
+  String get activityPub => 'ActivityPub';
+
+  @override
+  String get activityPubCannotDisable =>
+      'Kann danach nicht mehr deaktiviert werden.';
+
+  @override
+  String get activityPubEnabledMessage =>
+      'ActivityPub ist für dieses Konto aktiviert';
+
+  @override
+  String get enable => 'Aktivieren';
+
+  @override
+  String get followersSubtitle => 'Offene Follow-Anfragen verwalten';
+
+  @override
+  String get openFollowRequests => 'Offene Follow-Anfragen';
+
+  @override
+  String get noPendingFollowRequests => 'Keine offenen Follow-Anfragen';
+
+  @override
+  String get enableActivityPubHint =>
+      'Aktiviere ActivityPub in den Datenschutzeinstellungen, um Follow-Anfragen zu erhalten.';
+
+  @override
+  String get accept => 'Akzeptieren';
+
+  @override
+  String get followRequestAccepted => 'Follow-Anfrage akzeptiert';
+
+  @override
+  String get displayName => 'Anzeigename';
+
+  @override
+  String get fieldRequired => 'Dieses Feld ist erforderlich';
+
+  @override
+  String get birthdate => 'Geburtsdatum';
+
+  @override
+  String get birthdateHelper =>
+      'Wird zur Schätzung der maximalen Herzfrequenz verwendet';
+
+  @override
+  String get defaultWorkoutVisibility => 'Standard-Sichtbarkeit für Workouts';
+
+  @override
+  String get visibilityPrivate => 'Privat';
+
+  @override
+  String get visibilityFollowers => 'Follower';
+
+  @override
+  String get visibilityPublic => 'Öffentlich';
+
+  @override
+  String get generalSettings => 'Allgemeine Einstellungen';
+
+  @override
+  String get themeLabel => 'Design';
+
+  @override
+  String get systemDefault => 'Systemstandard';
+
+  @override
+  String get themeLight => 'Hell';
+
+  @override
+  String get themeDark => 'Dunkel';
+
+  @override
+  String get languageLabel => 'Sprache';
+
+  @override
+  String get defaultMapStyle => 'Standard-Kartenstil';
+
+  @override
+  String get mapStyleDefault => 'Standard';
+
+  @override
+  String get totalsToShow => 'Angezeigte Summen auf dem Dashboard';
+
+  @override
+  String get timezoneLabel => 'Zeitzone';
+
+  @override
+  String get preferFullDate => 'Vollständiges Datum bevorzugen';
+
+  @override
+  String get preferredUnits => 'Bevorzugte Einheiten';
+
+  @override
+  String get speedUnitLabel => 'Geschwindigkeit';
+
+  @override
+  String get distanceUnitLabel => 'Distanz';
+
+  @override
+  String get elevationUnitLabel => 'Höhe';
+
+  @override
+  String get weightUnitLabel => 'Gewicht';
+
+  @override
+  String get heightUnitLabel => 'Größe';
+
+  @override
+  String get saveProfile => 'Speichern';
+
+  @override
+  String get profileUpdated => 'Profil aktualisiert';
+
+  @override
+  String get profileUpdateFailed => 'Profil konnte nicht aktualisiert werden';
+
+  @override
+  String get metricStorageAndVisibility => 'Metrik-Speicherung & Sichtbarkeit';
+
+  @override
+  String get storeOriginalFiles =>
+      'Hochgeladene Original-Workout-Dateien speichern';
+
+  @override
+  String get originalFileStorageWarning =>
+      'Die Speicherung der Originaldateien ist aktiviert, während eine oder mehrere Metriken deaktiviert sind. Die hochgeladene Rohdatei enthält weiterhin alle ursprünglichen Sensordaten.';
+
+  @override
+  String get metricHeartRate => 'Herzfrequenz';
+
+  @override
+  String get metricCadence => 'Tritt-/Schrittfrequenz';
+
+  @override
+  String get metricPower => 'Leistung';
+
+  @override
+  String get metricTemperature => 'Temperatur';
+
+  @override
+  String get metricRespirationRate => 'Atemfrequenz';
+
+  @override
+  String get applyVisibilityToExisting =>
+      'Sichtbarkeit auf bestehende Workouts anwenden';
+
+  @override
+  String get applyAndPurgeExisting =>
+      'Anwenden & deaktivierte Daten aus bestehenden Workouts löschen';
+
+  @override
+  String get applyAndPurgeMetricsTitle => 'Deaktivierte Metrikdaten löschen?';
+
+  @override
+  String get applyAndPurgeMetricsConfirm =>
+      'Dadurch werden deaktivierte Metriken und Originaldateien (falls deaktiviert) dauerhaft aus deinen bestehenden Workouts entfernt. Fortfahren?';
+
+  @override
+  String get continueButton => 'Fortfahren';
+
+  @override
+  String updatedExistingWorkouts(int count) {
+    return '$count bestehende(s) Workout(s) aktualisiert';
+  }
+
+  @override
+  String get actionsSettings => 'Aktionen';
+
+  @override
+  String get actionsSettingsSubtitle =>
+      'Workouts aktualisieren & Metrik-Sichtbarkeit anwenden';
+
+  @override
+  String get refreshAllWorkouts => 'Alle Workouts aktualisieren';
+
+  @override
+  String get refreshAllWorkoutsSubtitle =>
+      'Dadurch werden die Statistiken für alle deine Workouts neu berechnet';
+
+  @override
+  String get refreshAllWorkoutsConfirm =>
+      'Möchtest du wirklich alle Workouts aktualisieren? Dies kann einige Minuten dauern.';
+
+  @override
+  String get workoutsRefreshed => 'Workouts aktualisiert';
 }

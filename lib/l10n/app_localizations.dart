@@ -1738,6 +1738,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open Garmin API Token Settings'**
   String get garminOpenApiTokenPage;
+
+  /// No description provided for @profileSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile & Preferences'**
+  String get profileSettings;
+
+  /// No description provided for @profileSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance, units & personal info'**
+  String get profileSettingsSubtitle;
+
+  /// No description provided for @personalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info'**
+  String get personalInfo;
+
+  /// No description provided for @personalInfoAndPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info & Privacy'**
+  String get personalInfoAndPrivacy;
+
+  /// No description provided for @privacySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacySettings;
+
+  /// No description provided for @privacySettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default visibility, metric storage & ActivityPub'**
+  String get privacySettingsSubtitle;
+
+  /// No description provided for @activityPub.
+  ///
+  /// In en, this message translates to:
+  /// **'ActivityPub'**
+  String get activityPub;
+
+  /// No description provided for @activityPubCannotDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'It cannot be disabled afterwards.'**
+  String get activityPubCannotDisable;
+
+  /// No description provided for @activityPubEnabledMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'ActivityPub is enabled for this account'**
+  String get activityPubEnabledMessage;
+
+  /// No description provided for @enable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enable;
+
+  /// No description provided for @followersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage pending follow requests'**
+  String get followersSubtitle;
+
+  /// No description provided for @openFollowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Open follow requests'**
+  String get openFollowRequests;
+
+  /// No description provided for @noPendingFollowRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending follow requests'**
+  String get noPendingFollowRequests;
+
+  /// No description provided for @enableActivityPubHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable ActivityPub in Privacy settings to receive follow requests.'**
+  String get enableActivityPubHint;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @followRequestAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow request accepted'**
+  String get followRequestAccepted;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get fieldRequired;
+
+  /// No description provided for @birthdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Birthdate'**
+  String get birthdate;
+
+  /// No description provided for @birthdateHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to estimate maximum heart rate'**
+  String get birthdateHelper;
+
+  /// No description provided for @defaultWorkoutVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Default workout visibility'**
+  String get defaultWorkoutVisibility;
+
+  /// No description provided for @visibilityPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Private'**
+  String get visibilityPrivate;
+
+  /// No description provided for @visibilityFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get visibilityFollowers;
+
+  /// No description provided for @visibilityPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public'**
+  String get visibilityPublic;
+
+  /// No description provided for @generalSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'General Settings'**
+  String get generalSettings;
+
+  /// No description provided for @themeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeLabel;
+
+  /// No description provided for @systemDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get systemDefault;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @defaultMapStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default map style'**
+  String get defaultMapStyle;
+
+  /// No description provided for @mapStyleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get mapStyleDefault;
+
+  /// No description provided for @totalsToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals to show on dashboard'**
+  String get totalsToShow;
+
+  /// No description provided for @timezoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get timezoneLabel;
+
+  /// No description provided for @preferFullDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer full date'**
+  String get preferFullDate;
+
+  /// No description provided for @preferredUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Units'**
+  String get preferredUnits;
+
+  /// No description provided for @speedUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get speedUnitLabel;
+
+  /// No description provided for @distanceUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get distanceUnitLabel;
+
+  /// No description provided for @elevationUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation'**
+  String get elevationUnitLabel;
+
+  /// No description provided for @weightUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get weightUnitLabel;
+
+  /// No description provided for @heightUnitLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get heightUnitLabel;
+
+  /// No description provided for @saveProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveProfile;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileUpdated;
+
+  /// No description provided for @profileUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update profile'**
+  String get profileUpdateFailed;
+
+  /// No description provided for @metricStorageAndVisibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Metric Storage & Visibility'**
+  String get metricStorageAndVisibility;
+
+  /// No description provided for @storeOriginalFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Store original uploaded workout files'**
+  String get storeOriginalFiles;
+
+  /// No description provided for @originalFileStorageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Original file storage is enabled while one or more metrics are disabled. The raw uploaded file still contains all original sensor streams.'**
+  String get originalFileStorageWarning;
+
+  /// No description provided for @metricHeartRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate'**
+  String get metricHeartRate;
+
+  /// No description provided for @metricCadence.
+  ///
+  /// In en, this message translates to:
+  /// **'Cadence'**
+  String get metricCadence;
+
+  /// No description provided for @metricPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Power'**
+  String get metricPower;
+
+  /// No description provided for @metricTemperature.
+  ///
+  /// In en, this message translates to:
+  /// **'Temperature'**
+  String get metricTemperature;
+
+  /// No description provided for @metricRespirationRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Respiration rate'**
+  String get metricRespirationRate;
+
+  /// No description provided for @applyVisibilityToExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply visibility to existing workouts'**
+  String get applyVisibilityToExisting;
+
+  /// No description provided for @applyAndPurgeExisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply & purge disabled data from existing workouts'**
+  String get applyAndPurgeExisting;
+
+  /// No description provided for @applyAndPurgeMetricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Purge disabled metric data?'**
+  String get applyAndPurgeMetricsTitle;
+
+  /// No description provided for @applyAndPurgeMetricsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently remove disabled metrics and original files (if disabled) from your existing workouts. Continue?'**
+  String get applyAndPurgeMetricsConfirm;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @updatedExistingWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {count} existing workout(s)'**
+  String updatedExistingWorkouts(int count);
+
+  /// No description provided for @actionsSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get actionsSettings;
+
+  /// No description provided for @actionsSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh workouts & apply metric visibility'**
+  String get actionsSettingsSubtitle;
+
+  /// No description provided for @refreshAllWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh all your workouts'**
+  String get refreshAllWorkouts;
+
+  /// No description provided for @refreshAllWorkoutsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This will recalculate statistics for all your workouts'**
+  String get refreshAllWorkoutsSubtitle;
+
+  /// No description provided for @refreshAllWorkoutsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to refresh all your workouts? This may take several minutes.'**
+  String get refreshAllWorkoutsConfirm;
+
+  /// No description provided for @workoutsRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts refreshed'**
+  String get workoutsRefreshed;
 }
 
 class _AppLocalizationsDelegate

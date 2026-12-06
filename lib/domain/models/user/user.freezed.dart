@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'user.dart';
@@ -9,6 +9,7 @@ part of 'user.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -16,16 +17,19 @@ T _$identity<T>(T value) => value;
 mixin _$User {
   int? get id;
   String? get createdAt;
-  String? get updatedAt; /* Whether the user is active */
-  bool get active; /* Whether the user is an admin */
-  bool
-      get admin; /* Which version of the app the user has last seen and acknowledged */
-  String get lastVersion; /* The user's name */
-  String get name; /* The user's profile settings */
-  Profile? get profile; /* The user's username */
-  String get username; /* Optional user avatar URL */
+  String? get updatedAt;
+  bool get active;
+  bool get admin;
+  @JsonKey(name: 'activity_pub')
+  bool get activityPub;
+  String get lastVersion;
+  String get name;
+  String? get email;
+  String? get birthdate;
+  Profile? get profile;
+  String get username;
   @JsonKey(name: 'icon_url')
-  String? get iconUrl; /* Optional ActivityPub domain */
+  String? get iconUrl;
   String? get domain;
 
   /// Create a copy of User
@@ -40,34 +44,64 @@ mixin _$User {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as User;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is User &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
-            (identical(other.active, active) || other.active == active) &&
-            (identical(other.admin, admin) || other.admin == admin) &&
-            (identical(other.lastVersion, lastVersion) ||
-                other.lastVersion == lastVersion) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.profile, profile) || other.profile == profile) &&
-            (identical(other.username, username) ||
-                other.username == username) &&
-            (identical(other.iconUrl, iconUrl) || other.iconUrl == iconUrl) &&
-            (identical(other.domain, domain) || other.domain == domain));
+            (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.createdAt, _this.createdAt) ||
+                other.createdAt == _this.createdAt) &&
+            (identical(other.updatedAt, _this.updatedAt) ||
+                other.updatedAt == _this.updatedAt) &&
+            (identical(other.active, _this.active) ||
+                other.active == _this.active) &&
+            (identical(other.admin, _this.admin) ||
+                other.admin == _this.admin) &&
+            (identical(other.activityPub, _this.activityPub) ||
+                other.activityPub == _this.activityPub) &&
+            (identical(other.lastVersion, _this.lastVersion) ||
+                other.lastVersion == _this.lastVersion) &&
+            (identical(other.name, _this.name) || other.name == _this.name) &&
+            (identical(other.email, _this.email) ||
+                other.email == _this.email) &&
+            (identical(other.birthdate, _this.birthdate) ||
+                other.birthdate == _this.birthdate) &&
+            (identical(other.profile, _this.profile) ||
+                other.profile == _this.profile) &&
+            (identical(other.username, _this.username) ||
+                other.username == _this.username) &&
+            (identical(other.iconUrl, _this.iconUrl) ||
+                other.iconUrl == _this.iconUrl) &&
+            (identical(other.domain, _this.domain) ||
+                other.domain == _this.domain));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, createdAt, updatedAt, active,
-      admin, lastVersion, name, profile, username, iconUrl, domain);
+  int get hashCode {
+    final _this = this as User;
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.createdAt,
+        _this.updatedAt,
+        _this.active,
+        _this.admin,
+        _this.activityPub,
+        _this.lastVersion,
+        _this.name,
+        _this.email,
+        _this.birthdate,
+        _this.profile,
+        _this.username,
+        _this.iconUrl,
+        _this.domain);
+  }
 
   @override
   String toString() {
-    return 'User(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, admin: $admin, lastVersion: $lastVersion, name: $name, profile: $profile, username: $username, iconUrl: $iconUrl, domain: $domain)';
+    final _this = this as User;
+    return 'User(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, active: ${_this.active}, admin: ${_this.admin}, activityPub: ${_this.activityPub}, lastVersion: ${_this.lastVersion}, name: ${_this.name}, email: ${_this.email}, birthdate: ${_this.birthdate}, profile: ${_this.profile}, username: ${_this.username}, iconUrl: ${_this.iconUrl}, domain: ${_this.domain})';
   }
 }
 
@@ -82,8 +116,11 @@ abstract mixin class $UserCopyWith<$Res> {
       String? updatedAt,
       bool active,
       bool admin,
+      @JsonKey(name: 'activity_pub') bool activityPub,
       String lastVersion,
       String name,
+      String? email,
+      String? birthdate,
       Profile? profile,
       String username,
       @JsonKey(name: 'icon_url') String? iconUrl,
@@ -109,14 +146,17 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
     Object? updatedAt = freezed,
     Object? active = null,
     Object? admin = null,
+    Object? activityPub = null,
     Object? lastVersion = null,
     Object? name = null,
+    Object? email = freezed,
+    Object? birthdate = freezed,
     Object? profile = freezed,
     Object? username = null,
     Object? iconUrl = freezed,
     Object? domain = freezed,
   }) {
-    return _then(_self.copyWith(
+    return _then(User(
       id: freezed == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
@@ -137,6 +177,10 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.admin
           : admin // ignore: cast_nullable_to_non_nullable
               as bool,
+      activityPub: null == activityPub
+          ? _self.activityPub
+          : activityPub // ignore: cast_nullable_to_non_nullable
+              as bool,
       lastVersion: null == lastVersion
           ? _self.lastVersion
           : lastVersion // ignore: cast_nullable_to_non_nullable
@@ -145,6 +189,14 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      birthdate: freezed == birthdate
+          ? _self.birthdate
+          : birthdate // ignore: cast_nullable_to_non_nullable
+              as String?,
       profile: freezed == profile
           ? _self.profile
           : profile // ignore: cast_nullable_to_non_nullable
@@ -278,8 +330,11 @@ extension UserPatterns on User {
             String? updatedAt,
             bool active,
             bool admin,
+            @JsonKey(name: 'activity_pub') bool activityPub,
             String lastVersion,
             String name,
+            String? email,
+            String? birthdate,
             Profile? profile,
             String username,
             @JsonKey(name: 'icon_url') String? iconUrl,
@@ -296,8 +351,11 @@ extension UserPatterns on User {
             _that.updatedAt,
             _that.active,
             _that.admin,
+            _that.activityPub,
             _that.lastVersion,
             _that.name,
+            _that.email,
+            _that.birthdate,
             _that.profile,
             _that.username,
             _that.iconUrl,
@@ -328,8 +386,11 @@ extension UserPatterns on User {
             String? updatedAt,
             bool active,
             bool admin,
+            @JsonKey(name: 'activity_pub') bool activityPub,
             String lastVersion,
             String name,
+            String? email,
+            String? birthdate,
             Profile? profile,
             String username,
             @JsonKey(name: 'icon_url') String? iconUrl,
@@ -345,8 +406,11 @@ extension UserPatterns on User {
             _that.updatedAt,
             _that.active,
             _that.admin,
+            _that.activityPub,
             _that.lastVersion,
             _that.name,
+            _that.email,
+            _that.birthdate,
             _that.profile,
             _that.username,
             _that.iconUrl,
@@ -376,8 +440,11 @@ extension UserPatterns on User {
             String? updatedAt,
             bool active,
             bool admin,
+            @JsonKey(name: 'activity_pub') bool activityPub,
             String lastVersion,
             String name,
+            String? email,
+            String? birthdate,
             Profile? profile,
             String username,
             @JsonKey(name: 'icon_url') String? iconUrl,
@@ -393,8 +460,11 @@ extension UserPatterns on User {
             _that.updatedAt,
             _that.active,
             _that.admin,
+            _that.activityPub,
             _that.lastVersion,
             _that.name,
+            _that.email,
+            _that.birthdate,
             _that.profile,
             _that.username,
             _that.iconUrl,
@@ -414,8 +484,11 @@ class _User implements User {
       this.updatedAt,
       this.active = false,
       this.admin = false,
+      @JsonKey(name: 'activity_pub') this.activityPub = false,
       this.lastVersion = "",
       this.name = "",
+      this.email,
+      this.birthdate,
       this.profile,
       this.username = "",
       @JsonKey(name: 'icon_url') this.iconUrl,
@@ -428,34 +501,33 @@ class _User implements User {
   final String? createdAt;
   @override
   final String? updatedAt;
-/* Whether the user is active */
   @override
   @JsonKey()
   final bool active;
-/* Whether the user is an admin */
   @override
   @JsonKey()
   final bool admin;
-/* Which version of the app the user has last seen and acknowledged */
+  @override
+  @JsonKey(name: 'activity_pub')
+  final bool activityPub;
   @override
   @JsonKey()
   final String lastVersion;
-/* The user's name */
   @override
   @JsonKey()
   final String name;
-/* The user's profile settings */
+  @override
+  final String? email;
+  @override
+  final String? birthdate;
   @override
   final Profile? profile;
-/* The user's username */
   @override
   @JsonKey()
   final String username;
-/* Optional user avatar URL */
   @override
   @JsonKey(name: 'icon_url')
   final String? iconUrl;
-/* Optional ActivityPub domain */
   @override
   final String? domain;
 
@@ -486,9 +558,14 @@ class _User implements User {
                 other.updatedAt == updatedAt) &&
             (identical(other.active, active) || other.active == active) &&
             (identical(other.admin, admin) || other.admin == admin) &&
+            (identical(other.activityPub, activityPub) ||
+                other.activityPub == activityPub) &&
             (identical(other.lastVersion, lastVersion) ||
                 other.lastVersion == lastVersion) &&
             (identical(other.name, name) || other.name == name) &&
+            (identical(other.email, email) || other.email == email) &&
+            (identical(other.birthdate, birthdate) ||
+                other.birthdate == birthdate) &&
             (identical(other.profile, profile) || other.profile == profile) &&
             (identical(other.username, username) ||
                 other.username == username) &&
@@ -498,12 +575,28 @@ class _User implements User {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, id, createdAt, updatedAt, active,
-      admin, lastVersion, name, profile, username, iconUrl, domain);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        id,
+        createdAt,
+        updatedAt,
+        active,
+        admin,
+        activityPub,
+        lastVersion,
+        name,
+        email,
+        birthdate,
+        profile,
+        username,
+        iconUrl,
+        domain);
+  }
 
   @override
   String toString() {
-    return 'User(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, admin: $admin, lastVersion: $lastVersion, name: $name, profile: $profile, username: $username, iconUrl: $iconUrl, domain: $domain)';
+    return 'User(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, admin: $admin, activityPub: $activityPub, lastVersion: $lastVersion, name: $name, email: $email, birthdate: $birthdate, profile: $profile, username: $username, iconUrl: $iconUrl, domain: $domain)';
   }
 }
 
@@ -519,8 +612,11 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
       String? updatedAt,
       bool active,
       bool admin,
+      @JsonKey(name: 'activity_pub') bool activityPub,
       String lastVersion,
       String name,
+      String? email,
+      String? birthdate,
       Profile? profile,
       String username,
       @JsonKey(name: 'icon_url') String? iconUrl,
@@ -547,8 +643,11 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
     Object? updatedAt = freezed,
     Object? active = null,
     Object? admin = null,
+    Object? activityPub = null,
     Object? lastVersion = null,
     Object? name = null,
+    Object? email = freezed,
+    Object? birthdate = freezed,
     Object? profile = freezed,
     Object? username = null,
     Object? iconUrl = freezed,
@@ -575,6 +674,10 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.admin
           : admin // ignore: cast_nullable_to_non_nullable
               as bool,
+      activityPub: null == activityPub
+          ? _self.activityPub
+          : activityPub // ignore: cast_nullable_to_non_nullable
+              as bool,
       lastVersion: null == lastVersion
           ? _self.lastVersion
           : lastVersion // ignore: cast_nullable_to_non_nullable
@@ -583,6 +686,14 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
+      email: freezed == email
+          ? _self.email
+          : email // ignore: cast_nullable_to_non_nullable
+              as String?,
+      birthdate: freezed == birthdate
+          ? _self.birthdate
+          : birthdate // ignore: cast_nullable_to_non_nullable
+              as String?,
       profile: freezed == profile
           ? _self.profile
           : profile // ignore: cast_nullable_to_non_nullable

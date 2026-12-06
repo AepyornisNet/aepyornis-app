@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'map_point.dart';
@@ -9,21 +9,20 @@ part of 'map_point.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$MapPoint {
-/* The distance from the previous point */
-  double get distance; /* The duration from the previous point */
-  int get duration; /* The elevation of the point */
-  double get elevation; /* Extra metrics at this point */
-  Map<String, dynamic> get extraMetrics; /* The latitude of the point */
-  double get lat; /* The longitude of the point */
-  double get lng; /* The time the point was recorded */
-  DateTime get time; /* The total distance of the workout up to this point */
-  double
-      get totalDistance; /* The total duration of the workout up to this point */
+  double get distance;
+  int get duration;
+  double get elevation;
+  Map<String, dynamic> get extraMetrics;
+  double get lat;
+  double get lng;
+  DateTime get time;
+  double get totalDistance;
   int get totalDuration;
 
   /// Create a copy of MapPoint
@@ -38,43 +37,48 @@ mixin _$MapPoint {
 
   @override
   bool operator ==(Object other) {
+    final _this = this as MapPoint;
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is MapPoint &&
-            (identical(other.distance, distance) ||
-                other.distance == distance) &&
-            (identical(other.duration, duration) ||
-                other.duration == duration) &&
-            (identical(other.elevation, elevation) ||
-                other.elevation == elevation) &&
+            (identical(other.distance, _this.distance) ||
+                other.distance == _this.distance) &&
+            (identical(other.duration, _this.duration) ||
+                other.duration == _this.duration) &&
+            (identical(other.elevation, _this.elevation) ||
+                other.elevation == _this.elevation) &&
             const DeepCollectionEquality()
-                .equals(other.extraMetrics, extraMetrics) &&
-            (identical(other.lat, lat) || other.lat == lat) &&
-            (identical(other.lng, lng) || other.lng == lng) &&
-            (identical(other.time, time) || other.time == time) &&
-            (identical(other.totalDistance, totalDistance) ||
-                other.totalDistance == totalDistance) &&
-            (identical(other.totalDuration, totalDuration) ||
-                other.totalDuration == totalDuration));
+                .equals(other.extraMetrics, _this.extraMetrics) &&
+            (identical(other.lat, _this.lat) || other.lat == _this.lat) &&
+            (identical(other.lng, _this.lng) || other.lng == _this.lng) &&
+            (identical(other.time, _this.time) || other.time == _this.time) &&
+            (identical(other.totalDistance, _this.totalDistance) ||
+                other.totalDistance == _this.totalDistance) &&
+            (identical(other.totalDuration, _this.totalDuration) ||
+                other.totalDuration == _this.totalDuration));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      distance,
-      duration,
-      elevation,
-      const DeepCollectionEquality().hash(extraMetrics),
-      lat,
-      lng,
-      time,
-      totalDistance,
-      totalDuration);
+  int get hashCode {
+    final _this = this as MapPoint;
+    return Object.hash(
+        runtimeType,
+        _this.distance,
+        _this.duration,
+        _this.elevation,
+        const DeepCollectionEquality().hash(_this.extraMetrics),
+        _this.lat,
+        _this.lng,
+        _this.time,
+        _this.totalDistance,
+        _this.totalDuration);
+  }
 
   @override
   String toString() {
-    return 'MapPoint(distance: $distance, duration: $duration, elevation: $elevation, extraMetrics: $extraMetrics, lat: $lat, lng: $lng, time: $time, totalDistance: $totalDistance, totalDuration: $totalDuration)';
+    final _this = this as MapPoint;
+    return 'MapPoint(distance: ${_this.distance}, duration: ${_this.duration}, elevation: ${_this.elevation}, extraMetrics: ${_this.extraMetrics}, lat: ${_this.lat}, lng: ${_this.lng}, time: ${_this.time}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration})';
   }
 }
 
@@ -117,7 +121,7 @@ class _$MapPointCopyWithImpl<$Res> implements $MapPointCopyWith<$Res> {
     Object? totalDistance = null,
     Object? totalDuration = null,
   }) {
-    return _then(_self.copyWith(
+    return _then(MapPoint(
       distance: null == distance
           ? _self.distance
           : distance // ignore: cast_nullable_to_non_nullable
@@ -379,7 +383,7 @@ class _MapPoint extends MapPoint {
       {required this.distance,
       required this.duration,
       required this.elevation,
-      final Map<String, dynamic> extraMetrics = const {},
+      Map<String, dynamic> extraMetrics = const {},
       required this.lat,
       required this.lng,
       required this.time,
@@ -390,18 +394,13 @@ class _MapPoint extends MapPoint {
   factory _MapPoint.fromJson(Map<String, dynamic> json) =>
       _$MapPointFromJson(json);
 
-/* The distance from the previous point */
   @override
   final double distance;
-/* The duration from the previous point */
   @override
   final int duration;
-/* The elevation of the point */
   @override
   final double elevation;
-/* Extra metrics at this point */
   final Map<String, dynamic> _extraMetrics;
-/* Extra metrics at this point */
   @override
   @JsonKey()
   Map<String, dynamic> get extraMetrics {
@@ -410,19 +409,14 @@ class _MapPoint extends MapPoint {
     return EqualUnmodifiableMapView(_extraMetrics);
   }
 
-/* The latitude of the point */
   @override
   final double lat;
-/* The longitude of the point */
   @override
   final double lng;
-/* The time the point was recorded */
   @override
   final DateTime time;
-/* The total distance of the workout up to this point */
   @override
   final double totalDistance;
-/* The total duration of the workout up to this point */
   @override
   final int totalDuration;
 
@@ -453,7 +447,7 @@ class _MapPoint extends MapPoint {
             (identical(other.elevation, elevation) ||
                 other.elevation == elevation) &&
             const DeepCollectionEquality()
-                .equals(other._extraMetrics, _extraMetrics) &&
+                .equals(other.extraMetrics, _extraMetrics) &&
             (identical(other.lat, lat) || other.lat == lat) &&
             (identical(other.lng, lng) || other.lng == lng) &&
             (identical(other.time, time) || other.time == time) &&
@@ -465,17 +459,19 @@ class _MapPoint extends MapPoint {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      distance,
-      duration,
-      elevation,
-      const DeepCollectionEquality().hash(_extraMetrics),
-      lat,
-      lng,
-      time,
-      totalDistance,
-      totalDuration);
+  int get hashCode {
+    return Object.hash(
+        runtimeType,
+        distance,
+        duration,
+        elevation,
+        const DeepCollectionEquality().hash(_extraMetrics),
+        lat,
+        lng,
+        time,
+        totalDistance,
+        totalDuration);
+  }
 
   @override
   String toString() {
