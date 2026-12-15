@@ -4,6 +4,7 @@ import 'package:health_connector/health_connector.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
+import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/garmin/garmin_connect_service.dart';
 import 'package:aepyornis_app/data/services/garmin/garmin_storage_service.dart';
 import 'package:aepyornis_app/data/services/health_connect/fit_exporter.dart';
@@ -298,8 +299,14 @@ class WorkoutSyncInboxService {
       return const Success(0);
     }
 
+    final err = uploadResult.exceptionOrNull();
+    if (err is ApiException && err.isWorkoutAlreadyExists) {
+      unawaited(_workoutRepository.updateWorkouts());
+      return const Success(0);
+    }
+
     return Failure(
-      uploadResult.exceptionOrNull() ?? Exception('Upload failed'),
+      err ?? Exception('Upload failed'),
     );
   }
 
@@ -326,8 +333,15 @@ class WorkoutSyncInboxService {
       return const Success(0);
     }
 
+    final err = uploadResult.exceptionOrNull();
+    if (err is ApiException && err.isWorkoutAlreadyExists) {
+      await _garminStorage.markActivitySynced(activity.activityId);
+      unawaited(_workoutRepository.updateWorkouts());
+      return const Success(0);
+    }
+
     return Failure(
-      uploadResult.exceptionOrNull() ?? Exception('Upload failed'),
+      err ?? Exception('Upload failed'),
     );
   }
 }

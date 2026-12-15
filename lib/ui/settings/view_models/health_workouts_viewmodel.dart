@@ -6,6 +6,7 @@ import 'package:health_connector/health_connector.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
+import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/health_connect/fit_exporter.dart';
 import 'package:aepyornis_app/data/services/health_connect/health_connect_service.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
@@ -230,13 +231,23 @@ class HealthWorkoutsViewModel extends ChangeNotifier {
         unawaited(_workoutRepository.updateWorkouts());
         return Success(0);
       } else {
+        final err = uploadResult.exceptionOrNull();
+        if (err is ApiException && err.isWorkoutAlreadyExists) {
+          item.isSynced = true;
+          item.isSyncing = false;
+          notifyListeners();
+
+          await Future<void>.delayed(const Duration(milliseconds: 1200));
+          workouts.remove(item);
+          notifyListeners();
+
+          unawaited(_workoutRepository.updateWorkouts());
+          return Success(0);
+        }
         item.isSyncing = false;
-        item.errorMessage =
-            uploadResult.exceptionOrNull()?.toString() ?? 'Upload failed';
+        item.errorMessage = err?.toString() ?? 'Upload failed';
         notifyListeners();
-        return Failure(
-          uploadResult.exceptionOrNull() ?? Exception('Upload failed'),
-        );
+        return Failure(err ?? Exception('Upload failed'));
       }
     } on Exception catch (e) {
       item.isSyncing = false;

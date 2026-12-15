@@ -551,6 +551,12 @@ abstract class AppLocalizations {
   /// **'Clear filters'**
   String get garminClearFilters;
 
+  /// No description provided for @workoutAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This workout already exists'**
+  String get workoutAlreadyExists;
+
   /// No description provided for @syncAll.
   ///
   /// In en, this message translates to:
