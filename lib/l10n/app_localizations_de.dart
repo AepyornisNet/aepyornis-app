@@ -223,6 +223,30 @@ class AppLocalizationsDe extends AppLocalizations {
       'Keine nicht synchronisierten Garmin-Workouts gefunden';
 
   @override
+  String get garminLoadMoreWorkouts => 'Ältere Workouts laden';
+
+  @override
+  String get garminLoadMoreShort => 'Ältere laden';
+
+  @override
+  String get garminSearchWorkouts => 'Workouts suchen';
+
+  @override
+  String get garminFilterAllTypes => 'Alle Typen';
+
+  @override
+  String get garminFilterActivityType => 'Typ';
+
+  @override
+  String get garminFilterDateRange => 'Zeitraum';
+
+  @override
+  String get garminFilterShowSynced => 'Synchronisierte anzeigen';
+
+  @override
+  String get garminClearFilters => 'Filter zurücksetzen';
+
+  @override
   String get syncAll => 'Alle synchronisieren';
 
   @override

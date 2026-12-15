@@ -45,9 +45,11 @@ class SyncableWorkoutsView extends StatelessWidget {
     required this.onSyncAll,
     required this.emptyText,
     this.appBarActions,
+    this.header,
     this.onLoadMore,
     this.loadMoreLabel,
     this.emptyLoadMoreLabel,
+    this.isLoadingMore = false,
   });
 
   final String title;
@@ -59,9 +61,11 @@ class SyncableWorkoutsView extends StatelessWidget {
   final VoidCallback onSyncAll;
   final String emptyText;
   final List<Widget>? appBarActions;
+  final Widget? header;
   final VoidCallback? onLoadMore;
   final String? loadMoreLabel;
   final String? emptyLoadMoreLabel;
+  final bool isLoadingMore;
 
   final DateFormat _dateFormat = DateFormat.yMMMd().add_jm();
 
@@ -106,57 +110,74 @@ class SyncableWorkoutsView extends StatelessWidget {
           );
         },
       ),
-      body: ListenableBuilder(
-        listenable: Listenable.merge([
-          viewModelListenable,
-          isLoadingListenable,
-        ]),
-        builder: (context, child) {
-          final items = itemsBuilder();
-          final isLoading = isLoadingListenable.value;
-          if (isLoading && items.isEmpty) {
-            return const Center(child: CircularProgressIndicator());
-          }
+      body: Column(
+        children: [
+          if (header != null) header!,
+          Expanded(
+            child: ListenableBuilder(
+              listenable: Listenable.merge([
+                viewModelListenable,
+                isLoadingListenable,
+              ]),
+              builder: (context, child) {
+                final items = itemsBuilder();
+                final isLoading = isLoadingListenable.value;
+                if (isLoading && items.isEmpty) {
+                  return const Center(child: CircularProgressIndicator());
+                }
 
-          final hasLoadMore = onLoadMore != null && loadMoreLabel != null;
+                final hasLoadMore = onLoadMore != null && loadMoreLabel != null;
 
-          return RefreshIndicator(
-            onRefresh: () async {
-              onRefresh();
-            },
-            child: items.isEmpty
-                ? _buildEmptyView(context, l10n)
-                : ListView.builder(
-                    padding: const EdgeInsets.only(
-                      left: 16.0,
-                      right: 16.0,
-                      top: 16.0,
-                      bottom: 88.0,
-                    ),
-                    itemCount: items.length + (hasLoadMore ? 1 : 0),
-                    itemBuilder: (context, index) {
-                      if (hasLoadMore && index == items.length) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 16.0),
-                          child: Center(
-                            child: OutlinedButton.icon(
-                              onPressed: onLoadMore,
-                              icon: const Icon(Icons.history_rounded),
-                              label: Text(loadMoreLabel!),
-                            ),
+                return RefreshIndicator(
+                  onRefresh: () async {
+                    onRefresh();
+                  },
+                  child: items.isEmpty
+                      ? _buildEmptyView(context, l10n)
+                      : ListView.builder(
+                          padding: const EdgeInsets.only(
+                            left: 16.0,
+                            right: 16.0,
+                            top: 16.0,
+                            bottom: 88.0,
                           ),
-                        );
-                      }
-                      return _buildWorkoutCard(
-                        context,
-                        items[index],
-                        l10n,
-                        colorScheme,
-                      );
-                    },
-                  ),
-          );
-        },
+                          itemCount: items.length + (hasLoadMore ? 1 : 0),
+                          itemBuilder: (context, index) {
+                            if (hasLoadMore && index == items.length) {
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 16.0),
+                                child: Center(
+                                  child: OutlinedButton.icon(
+                                    onPressed:
+                                        isLoadingMore ? null : onLoadMore,
+                                    icon: isLoadingMore
+                                        ? const SizedBox(
+                                            width: 16,
+                                            height: 16,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                            ),
+                                          )
+                                        : const Icon(Icons.history_rounded),
+                                    label: Text(loadMoreLabel!),
+                                  ),
+                                ),
+                              );
+                            }
+                            return _buildWorkoutCard(
+                              context,
+                              items[index],
+                              l10n,
+                              colorScheme,
+                            );
+                          },
+                        ),
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -191,8 +212,14 @@ class SyncableWorkoutsView extends StatelessWidget {
                   if (onLoadMore != null && emptyLoadMoreLabel != null) ...[
                     const SizedBox(width: 12),
                     OutlinedButton.icon(
-                      onPressed: onLoadMore,
-                      icon: const Icon(Icons.history_rounded),
+                      onPressed: isLoadingMore ? null : onLoadMore,
+                      icon: isLoadingMore
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.history_rounded),
                       label: Text(emptyLoadMoreLabel!),
                     ),
                   ],

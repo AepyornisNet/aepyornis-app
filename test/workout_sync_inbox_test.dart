@@ -51,6 +51,10 @@ class _FakeGarminService extends GarminConnectService {
   Future<List<GarminActivity>> listActivities({
     int limit = 20,
     int start = 0,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? activityType,
+    String? search,
   }) async =>
       activities;
 
@@ -229,6 +233,13 @@ void main() {
             activityTypeKey: 'cycling',
             startTime: now.subtract(const Duration(hours: 6)),
             durationSeconds: 3600,
+          ),
+          GarminActivity(
+            activityId: 4,
+            activityName: 'Old Run (10 days ago)',
+            activityTypeKey: 'running',
+            startTime: now.subtract(const Duration(days: 10)),
+            durationSeconds: 2000,
           ),
         ],
       );

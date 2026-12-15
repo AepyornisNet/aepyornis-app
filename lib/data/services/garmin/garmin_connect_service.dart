@@ -156,18 +156,39 @@ class GarminConnectService {
     return response;
   }
 
-  /// Lists recent activities from Garmin Connect.
+  /// Lists activities from Garmin Connect with optional pagination and filters.
   Future<List<GarminActivity>> listActivities({
     int start = 0,
     int limit = 50,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? activityType,
+    String? search,
   }) async {
+    final queryParameters = <String, String>{
+      'start': start.toString(),
+      'limit': limit.toString(),
+    };
+
+    if (startDate != null) {
+      queryParameters['startDate'] = _dateFormat.format(startDate);
+    }
+    if (endDate != null) {
+      queryParameters['endDate'] = _dateFormat.format(endDate);
+    }
+    final trimmedType = activityType?.trim();
+    if (trimmedType != null && trimmedType.isNotEmpty) {
+      queryParameters['activityType'] = trimmedType;
+    }
+    final trimmedSearch = search?.trim();
+    if (trimmedSearch != null && trimmedSearch.isNotEmpty) {
+      queryParameters['search'] = trimmedSearch;
+    }
+
     final uri = Uri.parse(
       '$baseUrl/activitylist-service/activities/search/activities',
     ).replace(
-      queryParameters: {
-        'start': start.toString(),
-        'limit': limit.toString(),
-      },
+      queryParameters: queryParameters,
     );
 
     final response = await _authorizedGet(uri);

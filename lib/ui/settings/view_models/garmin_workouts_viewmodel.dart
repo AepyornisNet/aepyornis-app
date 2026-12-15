@@ -33,9 +33,12 @@ class GarminWorkoutsViewModel extends ChangeNotifier {
         _workoutRepository = workoutRepository,
         _apiClient = apiClient {
     loadWorkouts = Command.createAsyncNoParam(_loadWorkouts, initialValue: []);
+    loadMore = Command.createAsyncNoParam(_loadMore, initialValue: []);
     syncWorkout = Command.createAsync(_syncWorkout, initialValue: null);
     syncAll = Command.createAsyncNoParam(_syncAll, initialValue: null);
   }
+
+  static const int pageSize = 50;
 
   final GarminConnectService _garminService;
   final GarminStorageService _garminStorage;
@@ -43,53 +46,182 @@ class GarminWorkoutsViewModel extends ChangeNotifier {
   final ApiClient _apiClient;
 
   List<GarminWorkoutItem> workouts = [];
-  int daysToLoad = 14;
+  bool hasMore = true;
+  int _nextStart = 0;
+
+  String searchQuery = '';
+  String? selectedActivityType;
+  DateTime? startDate;
+  DateTime? endDate;
+  bool showSynced = false;
+
+  final List<Workout> _cachedServerWorkouts = [];
+  int _nextServerPage = 1;
+  bool _hasMoreServerPages = true;
+  final Set<int> _loadedActivityIds = {};
+
+  bool get hasActiveFilters =>
+      searchQuery.trim().isNotEmpty ||
+      selectedActivityType != null ||
+      startDate != null ||
+      endDate != null ||
+      showSynced;
 
   late Command<void, List<GarminWorkoutItem>> loadWorkouts;
+  late Command<void, List<GarminWorkoutItem>> loadMore;
   late Command<GarminWorkoutItem, Result<void>?> syncWorkout;
   late Command<void, Result<int>?> syncAll;
 
   Future<List<GarminWorkoutItem>> _loadWorkouts() async {
-    final cutoff = DateTime.now().subtract(Duration(days: daysToLoad));
-    final activities = await _garminService.listActivities(limit: 50);
-    final recentActivities =
-        activities.where((a) => !a.startTime.isBefore(cutoff)).toList();
+    _nextStart = 0;
+    hasMore = true;
+    _loadedActivityIds.clear();
+    _cachedServerWorkouts.clear();
+    _nextServerPage = 1;
+    _hasMoreServerPages = true;
 
-    final syncedIds = await _garminStorage.getSyncedActivityIds();
-    final existingWorkouts = <Workout>[];
-
-    try {
-      var page = 1;
-      var hasMore = true;
-      while (hasMore) {
-        final repoResult =
-            await _workoutRepository.getWorkoutsPage(page: page, limit: 50);
-        final pageItems = repoResult.getOrDefault([]);
-        if (pageItems.isEmpty) {
-          break;
-        }
-        existingWorkouts.addAll(pageItems);
-        final oldestDate = pageItems.last.date;
-        if (oldestDate.isBefore(cutoff) || pageItems.length < 50) {
-          hasMore = false;
-        } else {
-          page++;
-        }
-      }
-    } catch (_) {}
-
-    final items = <GarminWorkoutItem>[];
-    for (final activity in recentActivities) {
-      if (syncedIds.contains(activity.activityId) ||
-          isActivityAlreadySynced(activity, existingWorkouts)) {
-        continue;
-      }
-      items.add(GarminWorkoutItem(activity: activity, isSynced: false));
-    }
-
+    final items = await _fetchPage(reset: true);
     workouts = items;
     notifyListeners();
     return items;
+  }
+
+  Future<List<GarminWorkoutItem>> _loadMore() async {
+    if (!hasMore) {
+      return workouts;
+    }
+
+    final newItems = await _fetchPage(reset: false);
+    if (newItems.isNotEmpty) {
+      workouts = [...workouts, ...newItems];
+    }
+    notifyListeners();
+    return workouts;
+  }
+
+  Future<List<GarminWorkoutItem>> _fetchPage({required bool reset}) async {
+    final activities = await _garminService.listActivities(
+      start: _nextStart,
+      limit: pageSize,
+      startDate: startDate,
+      endDate: endDate,
+      activityType: selectedActivityType,
+      search: searchQuery.trim().isEmpty ? null : searchQuery.trim(),
+    );
+
+    _nextStart += activities.length;
+    hasMore = activities.length == pageSize;
+
+    if (activities.isEmpty) {
+      return [];
+    }
+
+    final oldestActivityDate = activities
+        .map((a) => a.startTime)
+        .reduce((a, b) => a.isBefore(b) ? a : b);
+
+    await _ensureServerWorkoutsLoadedUntil(oldestActivityDate);
+    final syncedIds = await _garminStorage.getSyncedActivityIds();
+
+    final items = <GarminWorkoutItem>[];
+    for (final activity in activities) {
+      if (!_loadedActivityIds.add(activity.activityId)) {
+        continue;
+      }
+
+      final isAlreadySynced = syncedIds.contains(activity.activityId) ||
+          isActivityAlreadySynced(activity, _cachedServerWorkouts);
+
+      if (isAlreadySynced && !showSynced) {
+        continue;
+      }
+
+      items.add(
+        GarminWorkoutItem(
+          activity: activity,
+          isSynced: isAlreadySynced,
+        ),
+      );
+    }
+
+    return items;
+  }
+
+  Future<void> _ensureServerWorkoutsLoadedUntil(DateTime cutoff) async {
+    try {
+      while (_hasMoreServerPages) {
+        if (_cachedServerWorkouts.isNotEmpty &&
+            _cachedServerWorkouts.last.date.isBefore(cutoff)) {
+          break;
+        }
+        final repoResult = await _workoutRepository.getWorkoutsPage(
+          page: _nextServerPage,
+          limit: pageSize,
+        );
+        final pageItems = repoResult.getOrDefault([]);
+        if (pageItems.isEmpty) {
+          _hasMoreServerPages = false;
+          break;
+        }
+        _cachedServerWorkouts.addAll(pageItems);
+        if (pageItems.length < pageSize) {
+          _hasMoreServerPages = false;
+        } else {
+          _nextServerPage++;
+        }
+      }
+    } catch (_) {}
+  }
+
+  void setSearchQuery(String query) {
+    final trimmed = query.trim();
+    if (trimmed == searchQuery) {
+      return;
+    }
+    searchQuery = trimmed;
+    notifyListeners();
+    loadWorkouts.run();
+  }
+
+  void setActivityType(String? type) {
+    if (type == selectedActivityType) {
+      return;
+    }
+    selectedActivityType = type;
+    notifyListeners();
+    loadWorkouts.run();
+  }
+
+  void setDateRange(DateTime? start, DateTime? end) {
+    if (start == startDate && end == endDate) {
+      return;
+    }
+    startDate = start;
+    endDate = end;
+    notifyListeners();
+    loadWorkouts.run();
+  }
+
+  void setShowSynced(bool value) {
+    if (value == showSynced) {
+      return;
+    }
+    showSynced = value;
+    notifyListeners();
+    loadWorkouts.run();
+  }
+
+  void clearFilters() {
+    if (!hasActiveFilters) {
+      return;
+    }
+    searchQuery = '';
+    selectedActivityType = null;
+    startDate = null;
+    endDate = null;
+    showSynced = false;
+    notifyListeners();
+    loadWorkouts.run();
   }
 
   static bool isActivityAlreadySynced(

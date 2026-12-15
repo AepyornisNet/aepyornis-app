@@ -503,6 +503,54 @@ abstract class AppLocalizations {
   /// **'No unsynced Garmin workouts found'**
   String get garminNoUnsyncedWorkouts;
 
+  /// No description provided for @garminLoadMoreWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older workouts'**
+  String get garminLoadMoreWorkouts;
+
+  /// No description provided for @garminLoadMoreShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older'**
+  String get garminLoadMoreShort;
+
+  /// No description provided for @garminSearchWorkouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search workouts'**
+  String get garminSearchWorkouts;
+
+  /// No description provided for @garminFilterAllTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'All types'**
+  String get garminFilterAllTypes;
+
+  /// No description provided for @garminFilterActivityType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get garminFilterActivityType;
+
+  /// No description provided for @garminFilterDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Date range'**
+  String get garminFilterDateRange;
+
+  /// No description provided for @garminFilterShowSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Show synced'**
+  String get garminFilterShowSynced;
+
+  /// No description provided for @garminClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get garminClearFilters;
+
   /// No description provided for @syncAll.
   ///
   /// In en, this message translates to:
