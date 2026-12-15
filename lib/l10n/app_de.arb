@@ -82,6 +82,7 @@
   "garminFilterDateRange": "Zeitraum",
   "garminFilterShowSynced": "Synchronisierte anzeigen",
   "garminClearFilters": "Filter zurücksetzen",
+  "workoutAlreadyExists": "Dieses Workout existiert bereits",
   "syncAll": "Alle synchronisieren",
   "refresh": "Aktualisieren",
   "cancel": "Abbrechen",

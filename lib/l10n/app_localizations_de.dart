@@ -247,6 +247,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get garminClearFilters => 'Filter zurücksetzen';
 
   @override
+  String get workoutAlreadyExists => 'Dieses Workout existiert bereits';
+
+  @override
   String get syncAll => 'Alle synchronisieren';
 
   @override
