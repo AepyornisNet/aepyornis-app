@@ -82,6 +82,7 @@
   "garminFilterDateRange": "Date range",
   "garminFilterShowSynced": "Show synced",
   "garminClearFilters": "Clear filters",
+  "workoutAlreadyExists": "This workout already exists",
   "syncAll": "Sync All",
   "refresh": "Refresh",
   "cancel": "Cancel",

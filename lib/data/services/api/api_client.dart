@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
 import 'package:result_dart/result_dart.dart';
+import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/api/model/api_response/api_response.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/follow_request/follow_request.dart';
@@ -45,6 +46,17 @@ class ApiClient {
   set onUnauthorizedRefresh(UnauthorizedRefreshHandler? value) {
     _onUnauthorizedRefresh = value;
   }
+
+  Failure<T, Exception> _apiErrorFromResponse<T extends Object>(
+    http.Response response, {
+    String? fallbackMessage,
+  }) =>
+      Failure(
+        ApiException.fromResponse(
+          response,
+          fallbackMessage: fallbackMessage,
+        ),
+      );
 
   Map<String, String> get authHeaders {
     final headers = <String, String>{};
@@ -239,9 +251,7 @@ class ApiClient {
       if (response.statusCode == 200 || response.statusCode == 204) {
         return const Success(0);
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -283,9 +293,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -324,10 +332,12 @@ class ApiClient {
         return Failure(e);
       }
     } else if (response.statusCode == 401 || response.statusCode == 403) {
-      return Failure(HttpException("Unauthorized"));
+      return _apiErrorFromResponse(
+        response,
+        fallbackMessage: 'Unauthorized',
+      );
     } else {
-      return Failure(
-          HttpException("Invalid response (${response.statusCode})"));
+      return _apiErrorFromResponse(response);
     }
   }
 
@@ -379,11 +389,12 @@ class ApiClient {
             : 0;
         return Success(updated);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -405,11 +416,12 @@ class ApiClient {
             : true;
         return Success(enabled);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -430,11 +442,12 @@ class ApiClient {
             : <FollowRequest>[];
         return Success(list);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -455,11 +468,12 @@ class ApiClient {
         );
         return Success(apiResponse.getOrThrow());
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -481,11 +495,12 @@ class ApiClient {
             : '';
         return Success(msg);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -542,11 +557,7 @@ class ApiClient {
         }
         return Failure(HttpException('Unexpected response payload'));
       } else {
-        return Failure(
-          HttpException(
-            'Invalid response (${response.statusCode}): ${response.body}',
-          ),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -591,9 +602,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -613,9 +622,7 @@ class ApiClient {
         }
         return Success({'liked': true});
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -649,9 +656,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -682,9 +687,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response structure"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -720,9 +723,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response structure"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -762,9 +763,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response structure"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -813,9 +812,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response structure"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -883,11 +880,7 @@ class ApiClient {
         }
         return Failure(HttpException('Unexpected response payload'));
       } else {
-        return Failure(
-          HttpException(
-            'Invalid response (${response.statusCode}): ${response.body}',
-          ),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -917,10 +910,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response payload"));
       } else {
-        return Failure(
-          HttpException(
-              "Invalid response (${response.statusCode}): ${response.body}"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -984,10 +974,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response payload"));
       } else {
-        return Failure(
-          HttpException(
-              "Invalid response (${response.statusCode}): ${response.body}"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1000,8 +987,9 @@ class ApiClient {
       if (response.statusCode == 200 || response.statusCode == 204) {
         return Success(0);
       } else {
-        return Failure(
-          HttpException("Failed to delete workout (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: "Failed to delete workout (${response.statusCode})",
         );
       }
     } on Exception catch (e) {
@@ -1028,10 +1016,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response payload"));
       } else {
-        return Failure(
-          HttpException(
-              "Invalid response (${response.statusCode}): ${response.body}"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1044,8 +1029,9 @@ class ApiClient {
       if (response.statusCode == 200 || response.statusCode == 201) {
         return Success(0);
       } else {
-        return Failure(
-          HttpException("Failed to refresh workout (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: "Failed to refresh workout (${response.statusCode})",
         );
       }
     } on Exception catch (e) {
@@ -1080,9 +1066,7 @@ class ApiClient {
         }
         return Failure(HttpException("Invalid response"));
       } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
-        );
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1103,9 +1087,10 @@ class ApiClient {
       if (response.statusCode == 200 || response.statusCode == 201) {
         return Success(0);
       } else {
-        return Failure(
-          HttpException(
-              "Failed to mark notifications as read (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage:
+              "Failed to mark notifications as read (${response.statusCode})",
         );
       }
     } on Exception catch (e) {
@@ -1149,11 +1134,12 @@ class ApiClient {
             : <RouteSegmentMapFeature>[];
         return Success(features);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1171,11 +1157,12 @@ class ApiClient {
         }
         return Failure(Exception('Invalid route segment payload'));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1224,11 +1211,12 @@ class ApiClient {
           totalCount: totalCount,
         ));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1259,11 +1247,12 @@ class ApiClient {
         }
         return Success((liked: like, likeCount: 0));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1276,11 +1265,12 @@ class ApiClient {
       if (response.statusCode == 200) {
         return Success(response.bodyBytes);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1305,11 +1295,12 @@ class ApiClient {
         }
         return Failure(Exception('Invalid route segment payload'));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1337,11 +1328,12 @@ class ApiClient {
             : '';
         return Success(msg);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1354,11 +1346,12 @@ class ApiClient {
       if (response.statusCode == 200 || response.statusCode == 204) {
         return const Success(0);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return Failure(HttpException("Unauthorized"));
-      } else {
-        return Failure(
-          HttpException("Invalid response (${response.statusCode})"),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage: 'Unauthorized',
         );
+      } else {
+        return _apiErrorFromResponse(response);
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1380,9 +1373,10 @@ class ApiClient {
         }
         return Failure(HttpException('Invalid response structure'));
       } else {
-        return Failure(
-          HttpException(
-              'Failed to load Hammerhead connection (${response.statusCode})'),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage:
+              'Failed to load Hammerhead connection (${response.statusCode})',
         );
       }
     } on Exception catch (e) {
@@ -1411,17 +1405,11 @@ class ApiClient {
         }
         return Failure(HttpException('Authorize URL missing in response'));
       } else {
-        String message =
-            'Failed to start Hammerhead connection (${response.statusCode})';
-        try {
-          final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-          if (decoded is Map<String, dynamic> &&
-              decoded['errors'] is List &&
-              (decoded['errors'] as List).isNotEmpty) {
-            message = (decoded['errors'] as List).first.toString();
-          }
-        } catch (_) {}
-        return Failure(HttpException(message));
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage:
+              'Failed to start Hammerhead connection (${response.statusCode})',
+        );
       }
     } on Exception catch (e) {
       return Failure(e);
@@ -1443,9 +1431,10 @@ class ApiClient {
         }
         return const Success('Hammerhead disconnected');
       } else {
-        return Failure(
-          HttpException(
-              'Failed to disconnect Hammerhead (${response.statusCode})'),
+        return _apiErrorFromResponse(
+          response,
+          fallbackMessage:
+              'Failed to disconnect Hammerhead (${response.statusCode})',
         );
       }
     } on Exception catch (e) {

@@ -3,6 +3,7 @@ import 'package:command_it/command_it.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
+import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/garmin/garmin_connect_service.dart';
 import 'package:aepyornis_app/data/services/garmin/garmin_storage_service.dart';
 import 'package:aepyornis_app/domain/models/garmin/garmin_models.dart';
@@ -270,6 +271,13 @@ class GarminWorkoutsViewModel extends ChangeNotifier {
         return const Success(0);
       } else {
         final err = result.exceptionOrNull();
+        if (err is ApiException && err.isWorkoutAlreadyExists) {
+          await _garminStorage.markActivitySynced(item.activity.activityId);
+          item.isSynced = true;
+          item.isSyncing = false;
+          notifyListeners();
+          return const Success(0);
+        }
         item.errorMessage = err?.toString() ?? 'Upload failed';
         item.isSyncing = false;
         notifyListeners();

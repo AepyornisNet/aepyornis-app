@@ -113,7 +113,9 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              vm.errorMessage!,
+                              vm.isWorkoutAlreadyExistsError
+                                  ? l10n.workoutAlreadyExists
+                                  : vm.errorMessage!,
                               style: TextStyle(
                                   color: colorScheme.onErrorContainer),
                             ),

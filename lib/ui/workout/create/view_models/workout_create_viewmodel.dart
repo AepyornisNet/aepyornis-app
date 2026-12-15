@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';
+import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/share_intent_service.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
@@ -47,6 +48,12 @@ class WorkoutCreateViewModel extends ChangeNotifier {
 
   String? _errorMessage;
   String? get errorMessage => _errorMessage;
+
+  String? _errorCode;
+  String? get errorCode => _errorCode;
+
+  bool get isWorkoutAlreadyExistsError =>
+      _errorCode == ApiErrorCodes.workoutAlreadyExists;
 
   String? _successMessage;
   String? get successMessage => _successMessage;
@@ -128,6 +135,7 @@ class WorkoutCreateViewModel extends ChangeNotifier {
     if (index != _selectedTabIndex) {
       _selectedTabIndex = index;
       _errorMessage = null;
+      _errorCode = null;
       _successMessage = null;
       notifyListeners();
     }
@@ -283,6 +291,7 @@ class WorkoutCreateViewModel extends ChangeNotifier {
 
     _isLoading = true;
     _errorMessage = null;
+    _errorCode = null;
     _successMessage = null;
     notifyListeners();
 
@@ -301,7 +310,17 @@ class WorkoutCreateViewModel extends ChangeNotifier {
         notifyListeners();
       },
       (error) {
-        _errorMessage = error.toString();
+        if (error is ApiException) {
+          _errorCode = error.isWorkoutAlreadyExists
+              ? ApiErrorCodes.workoutAlreadyExists
+              : error.errorCodes.isNotEmpty
+                  ? error.errorCodes.first
+                  : null;
+          _errorMessage = error.message;
+        } else {
+          _errorCode = null;
+          _errorMessage = error.toString();
+        }
         notifyListeners();
       },
     );
@@ -408,6 +427,7 @@ class WorkoutCreateViewModel extends ChangeNotifier {
 
     _isLoading = true;
     _errorMessage = null;
+    _errorCode = null;
     _successMessage = null;
     notifyListeners();
 
@@ -462,7 +482,17 @@ class WorkoutCreateViewModel extends ChangeNotifier {
         notifyListeners();
       },
       (error) {
-        _errorMessage = error.toString();
+        if (error is ApiException) {
+          _errorCode = error.isWorkoutAlreadyExists
+              ? ApiErrorCodes.workoutAlreadyExists
+              : error.errorCodes.isNotEmpty
+                  ? error.errorCodes.first
+                  : null;
+          _errorMessage = error.message;
+        } else {
+          _errorCode = null;
+          _errorMessage = error.toString();
+        }
         notifyListeners();
       },
     );
