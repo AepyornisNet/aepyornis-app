@@ -90,7 +90,7 @@ class WorkoutSyncInboxService {
   /// Fetches unsynced workouts across enabled integrations, sorted newest first.
   Future<List<PendingWorkoutItem>> fetchPendingWorkouts({
     int healthDays = 7,
-    int garminDays = 14,
+    int garminDays = 7,
     bool includeRead = false,
   }) async {
     final now = DateTime.now();

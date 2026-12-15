@@ -222,6 +222,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get garminNoUnsyncedWorkouts => 'No unsynced Garmin workouts found';
 
   @override
+  String get garminLoadMoreWorkouts => 'Load older workouts';
+
+  @override
+  String get garminLoadMoreShort => 'Load older';
+
+  @override
+  String get garminSearchWorkouts => 'Search workouts';
+
+  @override
+  String get garminFilterAllTypes => 'All types';
+
+  @override
+  String get garminFilterActivityType => 'Type';
+
+  @override
+  String get garminFilterDateRange => 'Date range';
+
+  @override
+  String get garminFilterShowSynced => 'Show synced';
+
+  @override
+  String get garminClearFilters => 'Clear filters';
+
+  @override
   String get syncAll => 'Sync All';
 
   @override
