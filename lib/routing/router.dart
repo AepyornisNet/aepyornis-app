@@ -348,6 +348,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                       viewModel: RouteSegmentDetailViewModel(
                         apiClient: context.read(),
                         segmentId: id,
+                        authRepository: context.read(),
                       ),
                     );
                   },

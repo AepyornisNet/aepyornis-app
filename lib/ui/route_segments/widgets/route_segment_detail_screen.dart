@@ -1,13 +1,18 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:maplibre/maplibre.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/ui/core/themes/map_theme.dart';
+import 'package:aepyornis_app/ui/core/ui/image_lightbox_screen.dart';
+import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 import 'package:aepyornis_app/ui/route_segments/view_models/route_segment_detail_viewmodel.dart';
+import 'package:aepyornis_app/ui/workout/shared/workout_comments_widget.dart';
 
 class RouteSegmentDetailScreen extends StatefulWidget {
   const RouteSegmentDetailScreen({super.key, required this.viewModel});
@@ -169,6 +174,11 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
     var name = seg.name;
     var description = seg.description ?? '';
     var notes = seg.notes ?? '';
+    var subcategory = seg.subcategory ?? '';
+    var tagsText = seg.tags.join(', ');
+    var durationMinutes = seg.estimatedDuration > 0
+        ? (seg.estimatedDuration / 60).round().toString()
+        : '';
     var difficulty = seg.difficulty ?? '';
     var visibility = seg.visibility;
     var bidirectional = seg.bidirectional;
@@ -280,6 +290,35 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                         labelText: l10n.notesLabel,
                       ),
                     ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      initialValue: subcategory,
+                      onChanged: (v) => subcategory = v,
+                      decoration: InputDecoration(
+                        border: const OutlineInputBorder(),
+                        labelText: l10n.subcategoryLabel,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      initialValue: tagsText,
+                      onChanged: (v) => tagsText = v,
+                      decoration: InputDecoration(
+                        border: const OutlineInputBorder(),
+                        labelText: l10n.tagsLabel,
+                        hintText: 'gravel, climb, scenic',
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      initialValue: durationMinutes,
+                      keyboardType: TextInputType.number,
+                      onChanged: (v) => durationMinutes = v,
+                      decoration: InputDecoration(
+                        border: const OutlineInputBorder(),
+                        labelText: '${l10n.estimatedDurationLabel} (min)',
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     CheckboxListTile(
                       contentPadding: EdgeInsets.zero,
@@ -307,10 +346,21 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                         FilledButton(
                           onPressed: () {
                             if (name.trim().isEmpty) return;
+                            final parsedTags = tagsText
+                                .split(',')
+                                .map((t) => t.trim())
+                                .where((t) => t.isNotEmpty)
+                                .toList();
+                            final mins =
+                                double.tryParse(durationMinutes.trim());
                             Navigator.of(context).pop({
                               'name': name.trim(),
                               'description': description.trim(),
                               'notes': notes.trim(),
+                              'subcategory': subcategory.trim(),
+                              'tags': parsedTags,
+                              'estimated_duration':
+                                  mins != null && mins > 0 ? mins * 60 : 0.0,
                               'difficulty': difficulty,
                               'visibility': visibility,
                               'bidirectional': bidirectional,
@@ -387,6 +437,19 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
               return Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (seg.isRemote &&
+                      seg.remoteUrl != null &&
+                      seg.remoteUrl!.isNotEmpty)
+                    IconButton(
+                      icon: const Icon(Icons.open_in_new_rounded),
+                      tooltip: l10n.openOnRemoteServer,
+                      onPressed: () {
+                        final uri = Uri.tryParse(seg.remoteUrl!);
+                        if (uri != null) {
+                          launchUrl(uri, mode: LaunchMode.externalApplication);
+                        }
+                      },
+                    ),
                   ValueListenableBuilder<bool>(
                     valueListenable: widget.viewModel.downloadGpx.isRunning,
                     builder: (context, isDownloading, _) {
@@ -541,6 +604,12 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                     ),
                   ],
                 ),
+                if ((seg.profileName != null && seg.profileName!.isNotEmpty) ||
+                    (seg.profileHandle != null &&
+                        seg.profileHandle!.isNotEmpty)) ...[
+                  const SizedBox(height: 10),
+                  _buildAuthorRow(context, seg, l10n, colorScheme),
+                ],
                 if (seg.addressString != null &&
                     seg.addressString!.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -569,9 +638,33 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                   spacing: 8,
                   runSpacing: 6,
                   children: [
+                    if (seg.category != null && seg.category!.isNotEmpty)
+                      Chip(
+                        label: Text(
+                          (seg.subcategory != null &&
+                                  seg.subcategory!.isNotEmpty)
+                              ? '${seg.category!} • ${seg.subcategory!}'
+                              : seg.category!,
+                        ),
+                        visualDensity: VisualDensity.compact,
+                      )
+                    else if (seg.subcategory != null &&
+                        seg.subcategory!.isNotEmpty)
+                      Chip(
+                        label: Text(seg.subcategory!),
+                        visualDensity: VisualDensity.compact,
+                      ),
                     if (seg.difficulty != null && seg.difficulty!.isNotEmpty)
                       Chip(
                         label: Text(seg.difficulty!),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    if (seg.estimatedDuration > 0)
+                      Chip(
+                        avatar: const Icon(Icons.timer_outlined, size: 16),
+                        label: Text(
+                          formatWorkoutDuration(seg.estimatedDuration.round()),
+                        ),
                         visualDensity: VisualDensity.compact,
                       ),
                     if (seg.bidirectional)
@@ -584,10 +677,29 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                         label: Text(l10n.circular),
                         visualDensity: VisualDensity.compact,
                       ),
+                    for (final tag in seg.tags)
+                      Chip(
+                        label: Text('#$tag'),
+                        visualDensity: VisualDensity.compact,
+                      ),
                   ],
                 ),
                 const SizedBox(height: 16),
                 _buildMetricsCard(context, seg, l10n),
+                if (seg.points.any(
+                  (p) => p.elevation != null && p.totalDistance != null,
+                )) ...[
+                  const SizedBox(height: 16),
+                  _SegmentElevationChart(
+                    points: seg.points,
+                    title: l10n.elevationProfile,
+                  ),
+                ],
+                if (seg.previewImageUrl != null &&
+                    seg.previewImageUrl!.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  _buildPreviewImageCard(context, seg),
+                ],
                 if (seg.stats?.courseRecord != null) ...[
                   const SizedBox(height: 16),
                   _buildCourseRecordCard(
@@ -598,10 +710,127 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                 ],
                 const SizedBox(height: 20),
                 _buildLeaderboardSection(context, l10n),
+                const SizedBox(height: 24),
+                Text(
+                  seg.repliesCount > 0
+                      ? '${l10n.tabComments} (${seg.repliesCount})'
+                      : l10n.tabComments,
+                  style: Theme.of(context)
+                      .textTheme
+                      .titleMedium
+                      ?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                WorkoutCommentsWidget(
+                  replies: widget.viewModel.replies,
+                  isLoading: widget.viewModel.isLoadingReplies,
+                  isSubmitting: widget.viewModel.isSubmittingReply,
+                  resolveUrl: widget.viewModel.resolveUrl,
+                  headersForUrl: widget.viewModel.headersForUrl,
+                  canDeleteReply: (_) => widget.viewModel.canDeleteReplies,
+                  onSubmit: widget.viewModel.createReply,
+                  onDeleteReply: widget.viewModel.deleteReply,
+                ),
               ],
             ),
           );
         },
+      ),
+    );
+  }
+
+  Widget _buildAuthorRow(
+    BuildContext context,
+    RouteSegmentDetail seg,
+    AppLocalizations l10n,
+    ColorScheme colorScheme,
+  ) {
+    final authorName = (seg.profileName?.trim().isNotEmpty == true)
+        ? seg.profileName!.trim()
+        : (seg.profileUsername ?? '');
+    final handle = (seg.profileHandle?.trim().isNotEmpty == true)
+        ? seg.profileHandle!.trim()
+        : (seg.profileUsername ?? '');
+    final avatarUrl = widget.viewModel.resolveUrl(seg.profileAvatarUrl);
+
+    return InkWell(
+      onTap: handle.isNotEmpty
+          ? () => context.push(Routes.userProfile(handle))
+          : null,
+      borderRadius: BorderRadius.circular(12),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            UserAvatar(
+              displayName: authorName,
+              imageUrl: avatarUrl,
+              headers: widget.viewModel.headersForUrl(avatarUrl),
+              radius: 16,
+              isExternal: seg.isRemote,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    authorName,
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (handle.isNotEmpty)
+                    Text(
+                      handle,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                ],
+              ),
+            ),
+            if (seg.isRemote)
+              Chip(
+                avatar: const Icon(Icons.public, size: 14),
+                label: Text(l10n.remoteContentBadge),
+                visualDensity: VisualDensity.compact,
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPreviewImageCard(
+    BuildContext context,
+    RouteSegmentDetail seg,
+  ) {
+    final url = widget.viewModel.resolveUrl(seg.previewImageUrl);
+    if (url == null) return const SizedBox.shrink();
+    final headers = widget.viewModel.headersForUrl(url);
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: () => ImageLightboxScreen.open(
+          context,
+          images: [
+            LightboxImageItem(url: url, headers: headers, title: seg.name),
+          ],
+        ),
+        child: Image.network(
+          url,
+          headers: headers,
+          height: 160,
+          width: double.infinity,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+        ),
       ),
     );
   }
@@ -800,6 +1029,99 @@ class _MetricTile extends StatelessWidget {
               ?.copyWith(fontWeight: FontWeight.bold),
         ),
       ],
+    );
+  }
+}
+
+class _SegmentElevationChart extends StatelessWidget {
+  const _SegmentElevationChart({
+    required this.points,
+    required this.title,
+  });
+
+  final List<RouteSegmentPoint> points;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final spots = <FlSpot>[];
+    for (final p in points) {
+      if (p.elevation != null && p.totalDistance != null) {
+        spots.add(FlSpot(p.totalDistance! / 1000.0, p.elevation!));
+      }
+    }
+    if (spots.length < 2) return const SizedBox.shrink();
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: Theme.of(context)
+                  .textTheme
+                  .titleSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            SizedBox(
+              height: 150,
+              child: LineChart(
+                LineChartData(
+                  gridData:
+                      const FlGridData(show: true, drawVerticalLine: false),
+                  titlesData: FlTitlesData(
+                    topTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    rightTitles: const AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    bottomTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 22,
+                        getTitlesWidget: (val, _) => Text(
+                          '${val.toStringAsFixed(1)} km',
+                          style: const TextStyle(fontSize: 10),
+                        ),
+                      ),
+                    ),
+                    leftTitles: AxisTitles(
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 38,
+                        getTitlesWidget: (val, _) => Text(
+                          '${val.round()}m',
+                          style: const TextStyle(fontSize: 10),
+                        ),
+                      ),
+                    ),
+                  ),
+                  borderData: FlBorderData(show: false),
+                  lineBarsData: [
+                    LineChartBarData(
+                      spots: spots,
+                      isCurved: true,
+                      dotData: const FlDotData(show: false),
+                      color: colorScheme.primary,
+                      barWidth: 2.5,
+                      belowBarData: BarAreaData(
+                        show: true,
+                        color: colorScheme.primary.withValues(alpha: 0.18),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
