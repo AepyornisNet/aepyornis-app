@@ -144,6 +144,9 @@ class _FakeAuthRepository extends AuthRepository {
 
   @override
   Future<Result<String>> refreshWorkouts() async => const Success('ok');
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _FakeMeasurementRepository implements MeasurementRepository {

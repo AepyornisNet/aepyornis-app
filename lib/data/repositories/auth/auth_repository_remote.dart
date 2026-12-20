@@ -184,6 +184,47 @@ class AuthRepositoryRemote extends AuthRepository {
   }
 
   @override
+  Future<Result<User>> updateActivityPubSettings({
+    bool? activityPub,
+    bool? manuallyApprovesFollowers,
+    String? bio,
+  }) async {
+    final res = await _apiClient.updateActivityPubSettings(
+      activityPub: activityPub,
+      manuallyApprovesFollowers: manuallyApprovesFollowers,
+      bio: bio,
+    );
+    if (res.isSuccess()) {
+      _currentUser = res.getOrNull();
+      notifyListeners();
+    }
+    return res;
+  }
+
+  @override
+  Future<Result<User>> uploadProfileAvatar(
+    List<int> bytes,
+    String filename,
+  ) async {
+    final res = await _apiClient.uploadProfileAvatar(bytes, filename);
+    if (res.isSuccess()) {
+      _currentUser = res.getOrNull();
+      notifyListeners();
+    }
+    return res;
+  }
+
+  @override
+  Future<Result<User>> deleteProfileAvatar() async {
+    final res = await _apiClient.deleteProfileAvatar();
+    if (res.isSuccess()) {
+      _currentUser = res.getOrNull();
+      notifyListeners();
+    }
+    return res;
+  }
+
+  @override
   Future<Result<String>> refreshWorkouts() {
     return _apiClient.refreshWorkouts();
   }

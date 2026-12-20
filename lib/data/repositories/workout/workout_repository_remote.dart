@@ -4,6 +4,8 @@ import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart'
 import 'package:aepyornis_app/data/services/api/api_client.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/domain/models/workout_attachment/workout_attachment.dart';
+import 'package:aepyornis_app/domain/models/workout_like/workout_like.dart';
 import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
 class WorkoutRepositoryRemote implements WorkoutRepository {
@@ -113,6 +115,16 @@ class WorkoutRepositoryRemote implements WorkoutRepository {
   }
 
   @override
+  Future<Result<Map<String, dynamic>>> unlikeWorkout(int workoutId) {
+    return _apiClient.unlikeWorkout(workoutId);
+  }
+
+  @override
+  Future<Result<List<WorkoutLike>>> getWorkoutLikes(int workoutId) {
+    return _apiClient.getWorkoutLikes(workoutId);
+  }
+
+  @override
   Future<Result<List<WorkoutReply>>> getWorkoutReplies(int workoutId) {
     return _apiClient.getWorkoutReplies(workoutId);
   }
@@ -120,6 +132,38 @@ class WorkoutRepositoryRemote implements WorkoutRepository {
   @override
   Future<Result<WorkoutReply>> createReply(int workoutId, String content) {
     return _apiClient.createReply(workoutId, content);
+  }
+
+  @override
+  Future<Result<WorkoutReply>> updateReply(
+      int workoutId, int replyId, String content) {
+    return _apiClient.updateWorkoutReply(workoutId, replyId, content);
+  }
+
+  @override
+  Future<Result<void>> deleteReply(int workoutId, int replyId) {
+    return _apiClient.deleteWorkoutReply(workoutId, replyId);
+  }
+
+  @override
+  Future<Result<String>> republishWorkout(int workoutId) {
+    return _apiClient.republishWorkout(workoutId);
+  }
+
+  @override
+  Future<Result<List<WorkoutAttachment>>> uploadWorkoutAttachments(
+    int workoutId,
+    List<PlatformFile> files,
+  ) {
+    return _apiClient.uploadWorkoutAttachments(workoutId, files);
+  }
+
+  @override
+  Future<Result<List<WorkoutAttachment>>> deleteWorkoutAttachment(
+    int workoutId,
+    int attachmentId,
+  ) {
+    return _apiClient.deleteWorkoutAttachment(workoutId, attachmentId);
   }
 
   @override

@@ -39,6 +39,9 @@ class HomeViewModel extends ChangeNotifier {
 
   Map<String, String> get authHeaders => _apiClient.authHeaders;
 
+  Map<String, String>? headersForUrl(String? url) =>
+      _apiClient.headersForUrl(url);
+
   bool isOwnWorkout(Workout workout) {
     final current = _authRepository.currentUser;
     if (current == null) return false;
@@ -208,7 +211,9 @@ class HomeViewModel extends ChangeNotifier {
     _likingState[id] = true;
     notifyListeners();
 
-    final result = await _workoutRepository.likeWorkout(id);
+    final result = workout.likedByMe
+        ? await _workoutRepository.unlikeWorkout(id)
+        : await _workoutRepository.likeWorkout(id);
 
     result.fold(
       (res) {

@@ -16,8 +16,18 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FollowRequest {
   int get id;
+  @JsonKey(name: 'profile_id')
+  int? get profileId;
+  String get username;
+  @JsonKey(name: 'display_name')
+  String get displayName;
+  String get handle;
   @JsonKey(name: 'actor_iri')
   String get actorIri;
+  @JsonKey(name: 'avatar_url')
+  String? get avatarUrl;
+  @JsonKey(name: 'is_external')
+  bool get isExternal;
   @JsonKey(name: 'created_at')
   String get createdAt;
 
@@ -39,8 +49,20 @@ mixin _$FollowRequest {
         (other.runtimeType == runtimeType &&
             other is FollowRequest &&
             (identical(other.id, _this.id) || other.id == _this.id) &&
+            (identical(other.profileId, _this.profileId) ||
+                other.profileId == _this.profileId) &&
+            (identical(other.username, _this.username) ||
+                other.username == _this.username) &&
+            (identical(other.displayName, _this.displayName) ||
+                other.displayName == _this.displayName) &&
+            (identical(other.handle, _this.handle) ||
+                other.handle == _this.handle) &&
             (identical(other.actorIri, _this.actorIri) ||
                 other.actorIri == _this.actorIri) &&
+            (identical(other.avatarUrl, _this.avatarUrl) ||
+                other.avatarUrl == _this.avatarUrl) &&
+            (identical(other.isExternal, _this.isExternal) ||
+                other.isExternal == _this.isExternal) &&
             (identical(other.createdAt, _this.createdAt) ||
                 other.createdAt == _this.createdAt));
   }
@@ -49,13 +71,23 @@ mixin _$FollowRequest {
   @override
   int get hashCode {
     final _this = this as FollowRequest;
-    return Object.hash(runtimeType, _this.id, _this.actorIri, _this.createdAt);
+    return Object.hash(
+        runtimeType,
+        _this.id,
+        _this.profileId,
+        _this.username,
+        _this.displayName,
+        _this.handle,
+        _this.actorIri,
+        _this.avatarUrl,
+        _this.isExternal,
+        _this.createdAt);
   }
 
   @override
   String toString() {
     final _this = this as FollowRequest;
-    return 'FollowRequest(id: ${_this.id}, actorIri: ${_this.actorIri}, createdAt: ${_this.createdAt})';
+    return 'FollowRequest(id: ${_this.id}, profileId: ${_this.profileId}, username: ${_this.username}, displayName: ${_this.displayName}, handle: ${_this.handle}, actorIri: ${_this.actorIri}, avatarUrl: ${_this.avatarUrl}, isExternal: ${_this.isExternal}, createdAt: ${_this.createdAt})';
   }
 }
 
@@ -67,7 +99,13 @@ abstract mixin class $FollowRequestCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
+      @JsonKey(name: 'profile_id') int? profileId,
+      String username,
+      @JsonKey(name: 'display_name') String displayName,
+      String handle,
       @JsonKey(name: 'actor_iri') String actorIri,
+      @JsonKey(name: 'avatar_url') String? avatarUrl,
+      @JsonKey(name: 'is_external') bool isExternal,
       @JsonKey(name: 'created_at') String createdAt});
 }
 
@@ -85,7 +123,13 @@ class _$FollowRequestCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
+    Object? profileId = freezed,
+    Object? username = null,
+    Object? displayName = null,
+    Object? handle = null,
     Object? actorIri = null,
+    Object? avatarUrl = freezed,
+    Object? isExternal = null,
     Object? createdAt = null,
   }) {
     return _then(FollowRequest(
@@ -93,10 +137,34 @@ class _$FollowRequestCopyWithImpl<$Res>
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
+      profileId: freezed == profileId
+          ? _self.profileId
+          : profileId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      username: null == username
+          ? _self.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String,
+      displayName: null == displayName
+          ? _self.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String,
+      handle: null == handle
+          ? _self.handle
+          : handle // ignore: cast_nullable_to_non_nullable
+              as String,
       actorIri: null == actorIri
           ? _self.actorIri
           : actorIri // ignore: cast_nullable_to_non_nullable
               as String,
+      avatarUrl: freezed == avatarUrl
+          ? _self.avatarUrl
+          : avatarUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isExternal: null == isExternal
+          ? _self.isExternal
+          : isExternal // ignore: cast_nullable_to_non_nullable
+              as bool,
       createdAt: null == createdAt
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
@@ -198,7 +266,15 @@ extension FollowRequestPatterns on FollowRequest {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(int id, @JsonKey(name: 'actor_iri') String actorIri,
+    TResult Function(
+            int id,
+            @JsonKey(name: 'profile_id') int? profileId,
+            String username,
+            @JsonKey(name: 'display_name') String displayName,
+            String handle,
+            @JsonKey(name: 'actor_iri') String actorIri,
+            @JsonKey(name: 'avatar_url') String? avatarUrl,
+            @JsonKey(name: 'is_external') bool isExternal,
             @JsonKey(name: 'created_at') String createdAt)?
         $default, {
     required TResult orElse(),
@@ -206,7 +282,16 @@ extension FollowRequestPatterns on FollowRequest {
     final _that = this;
     switch (_that) {
       case _FollowRequest() when $default != null:
-        return $default(_that.id, _that.actorIri, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.profileId,
+            _that.username,
+            _that.displayName,
+            _that.handle,
+            _that.actorIri,
+            _that.avatarUrl,
+            _that.isExternal,
+            _that.createdAt);
       case _:
         return orElse();
     }
@@ -227,14 +312,31 @@ extension FollowRequestPatterns on FollowRequest {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(int id, @JsonKey(name: 'actor_iri') String actorIri,
+    TResult Function(
+            int id,
+            @JsonKey(name: 'profile_id') int? profileId,
+            String username,
+            @JsonKey(name: 'display_name') String displayName,
+            String handle,
+            @JsonKey(name: 'actor_iri') String actorIri,
+            @JsonKey(name: 'avatar_url') String? avatarUrl,
+            @JsonKey(name: 'is_external') bool isExternal,
             @JsonKey(name: 'created_at') String createdAt)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _FollowRequest():
-        return $default(_that.id, _that.actorIri, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.profileId,
+            _that.username,
+            _that.displayName,
+            _that.handle,
+            _that.actorIri,
+            _that.avatarUrl,
+            _that.isExternal,
+            _that.createdAt);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -254,14 +356,31 @@ extension FollowRequestPatterns on FollowRequest {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(int id, @JsonKey(name: 'actor_iri') String actorIri,
+    TResult? Function(
+            int id,
+            @JsonKey(name: 'profile_id') int? profileId,
+            String username,
+            @JsonKey(name: 'display_name') String displayName,
+            String handle,
+            @JsonKey(name: 'actor_iri') String actorIri,
+            @JsonKey(name: 'avatar_url') String? avatarUrl,
+            @JsonKey(name: 'is_external') bool isExternal,
             @JsonKey(name: 'created_at') String createdAt)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _FollowRequest() when $default != null:
-        return $default(_that.id, _that.actorIri, _that.createdAt);
+        return $default(
+            _that.id,
+            _that.profileId,
+            _that.username,
+            _that.displayName,
+            _that.handle,
+            _that.actorIri,
+            _that.avatarUrl,
+            _that.isExternal,
+            _that.createdAt);
       case _:
         return null;
     }
@@ -273,7 +392,13 @@ extension FollowRequestPatterns on FollowRequest {
 class _FollowRequest implements FollowRequest {
   const _FollowRequest(
       {required this.id,
+      @JsonKey(name: 'profile_id') this.profileId,
+      this.username = '',
+      @JsonKey(name: 'display_name') this.displayName = '',
+      this.handle = '',
       @JsonKey(name: 'actor_iri') this.actorIri = '',
+      @JsonKey(name: 'avatar_url') this.avatarUrl,
+      @JsonKey(name: 'is_external') this.isExternal = false,
       @JsonKey(name: 'created_at') this.createdAt = ''});
   factory _FollowRequest.fromJson(Map<String, dynamic> json) =>
       _$FollowRequestFromJson(json);
@@ -281,8 +406,26 @@ class _FollowRequest implements FollowRequest {
   @override
   final int id;
   @override
+  @JsonKey(name: 'profile_id')
+  final int? profileId;
+  @override
+  @JsonKey()
+  final String username;
+  @override
+  @JsonKey(name: 'display_name')
+  final String displayName;
+  @override
+  @JsonKey()
+  final String handle;
+  @override
   @JsonKey(name: 'actor_iri')
   final String actorIri;
+  @override
+  @JsonKey(name: 'avatar_url')
+  final String? avatarUrl;
+  @override
+  @JsonKey(name: 'is_external')
+  final bool isExternal;
   @override
   @JsonKey(name: 'created_at')
   final String createdAt;
@@ -308,8 +451,19 @@ class _FollowRequest implements FollowRequest {
         (other.runtimeType == runtimeType &&
             other is _FollowRequest &&
             (identical(other.id, id) || other.id == id) &&
+            (identical(other.profileId, profileId) ||
+                other.profileId == profileId) &&
+            (identical(other.username, username) ||
+                other.username == username) &&
+            (identical(other.displayName, displayName) ||
+                other.displayName == displayName) &&
+            (identical(other.handle, handle) || other.handle == handle) &&
             (identical(other.actorIri, actorIri) ||
                 other.actorIri == actorIri) &&
+            (identical(other.avatarUrl, avatarUrl) ||
+                other.avatarUrl == avatarUrl) &&
+            (identical(other.isExternal, isExternal) ||
+                other.isExternal == isExternal) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt));
   }
@@ -317,12 +471,13 @@ class _FollowRequest implements FollowRequest {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(runtimeType, id, actorIri, createdAt);
+    return Object.hash(runtimeType, id, profileId, username, displayName,
+        handle, actorIri, avatarUrl, isExternal, createdAt);
   }
 
   @override
   String toString() {
-    return 'FollowRequest(id: $id, actorIri: $actorIri, createdAt: $createdAt)';
+    return 'FollowRequest(id: $id, profileId: $profileId, username: $username, displayName: $displayName, handle: $handle, actorIri: $actorIri, avatarUrl: $avatarUrl, isExternal: $isExternal, createdAt: $createdAt)';
   }
 }
 
@@ -336,7 +491,13 @@ abstract mixin class _$FollowRequestCopyWith<$Res>
   @useResult
   $Res call(
       {int id,
+      @JsonKey(name: 'profile_id') int? profileId,
+      String username,
+      @JsonKey(name: 'display_name') String displayName,
+      String handle,
       @JsonKey(name: 'actor_iri') String actorIri,
+      @JsonKey(name: 'avatar_url') String? avatarUrl,
+      @JsonKey(name: 'is_external') bool isExternal,
       @JsonKey(name: 'created_at') String createdAt});
 }
 
@@ -354,7 +515,13 @@ class __$FollowRequestCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? id = null,
+    Object? profileId = freezed,
+    Object? username = null,
+    Object? displayName = null,
+    Object? handle = null,
     Object? actorIri = null,
+    Object? avatarUrl = freezed,
+    Object? isExternal = null,
     Object? createdAt = null,
   }) {
     return _then(_FollowRequest(
@@ -362,10 +529,34 @@ class __$FollowRequestCopyWithImpl<$Res>
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
+      profileId: freezed == profileId
+          ? _self.profileId
+          : profileId // ignore: cast_nullable_to_non_nullable
+              as int?,
+      username: null == username
+          ? _self.username
+          : username // ignore: cast_nullable_to_non_nullable
+              as String,
+      displayName: null == displayName
+          ? _self.displayName
+          : displayName // ignore: cast_nullable_to_non_nullable
+              as String,
+      handle: null == handle
+          ? _self.handle
+          : handle // ignore: cast_nullable_to_non_nullable
+              as String,
       actorIri: null == actorIri
           ? _self.actorIri
           : actorIri // ignore: cast_nullable_to_non_nullable
               as String,
+      avatarUrl: freezed == avatarUrl
+          ? _self.avatarUrl
+          : avatarUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
+      isExternal: null == isExternal
+          ? _self.isExternal
+          : isExternal // ignore: cast_nullable_to_non_nullable
+              as bool,
       createdAt: null == createdAt
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable

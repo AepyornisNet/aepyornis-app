@@ -24,8 +24,7 @@ class ApiException implements Exception {
   bool get isWorkoutAlreadyExists =>
       hasErrorCode(ApiErrorCodes.workoutAlreadyExists);
 
-  String get message =>
-      errors.isNotEmpty ? errors.join('\n') : fallbackMessage;
+  String get message => errors.isNotEmpty ? errors.join('\n') : fallbackMessage;
 
   @override
   String toString() => message;

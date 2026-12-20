@@ -17,3 +17,11 @@ abstract class WorkoutAttachment with _$WorkoutAttachment {
   factory WorkoutAttachment.fromJson(Map<String, dynamic> json) =>
       _$WorkoutAttachmentFromJson(json);
 }
+
+extension WorkoutAttachmentKindX on WorkoutAttachment {
+  static const String kindRouteImage = 'route_image';
+  static const String kindImage = 'image';
+
+  bool get isRouteImage => kind == kindRouteImage;
+  bool get isPhoto => kind == kindImage;
+}

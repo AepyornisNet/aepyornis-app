@@ -68,6 +68,12 @@ mixin _$Workout {
   bool get hasFile;
   @JsonKey(name: 'has_tracks')
   bool get hasTracks;
+  @JsonKey(name: 'activity_pub_published')
+  bool get activityPubPublished;
+  @JsonKey(name: 'is_remote')
+  bool get isRemote;
+  @JsonKey(name: 'remote_url')
+  String? get remoteUrl;
   @JsonKey(name: 'address_string')
   String? get addressString;
   @JsonKey(name: 'total_distance')
@@ -170,6 +176,12 @@ mixin _$Workout {
                 other.hasFile == _this.hasFile) &&
             (identical(other.hasTracks, _this.hasTracks) ||
                 other.hasTracks == _this.hasTracks) &&
+            (identical(other.activityPubPublished, _this.activityPubPublished) ||
+                other.activityPubPublished == _this.activityPubPublished) &&
+            (identical(other.isRemote, _this.isRemote) ||
+                other.isRemote == _this.isRemote) &&
+            (identical(other.remoteUrl, _this.remoteUrl) ||
+                other.remoteUrl == _this.remoteUrl) &&
             (identical(other.addressString, _this.addressString) ||
                 other.addressString == _this.addressString) &&
             (identical(other.totalDistance, _this.totalDistance) ||
@@ -210,19 +222,13 @@ mixin _$Workout {
                 other.maxPower == _this.maxPower) &&
             (identical(other.likedByMe, _this.likedByMe) ||
                 other.likedByMe == _this.likedByMe) &&
-            (identical(other.likesCount, _this.likesCount) ||
-                other.likesCount == _this.likesCount) &&
-            (identical(other.repliesCount, _this.repliesCount) ||
-                other.repliesCount == _this.repliesCount) &&
-            const DeepCollectionEquality()
-                .equals(other.recentLikes, _this.recentLikes) &&
-            const DeepCollectionEquality()
-                .equals(other.intervalBests, _this.intervalBests) &&
+            (identical(other.likesCount, _this.likesCount) || other.likesCount == _this.likesCount) &&
+            (identical(other.repliesCount, _this.repliesCount) || other.repliesCount == _this.repliesCount) &&
+            const DeepCollectionEquality().equals(other.recentLikes, _this.recentLikes) &&
+            const DeepCollectionEquality().equals(other.intervalBests, _this.intervalBests) &&
             const DeepCollectionEquality().equals(other.climbs, _this.climbs) &&
-            const DeepCollectionEquality()
-                .equals(other.routeSegmentMatches, _this.routeSegmentMatches) &&
-            const DeepCollectionEquality()
-                .equals(other.attachments, _this.attachments));
+            const DeepCollectionEquality().equals(other.routeSegmentMatches, _this.routeSegmentMatches) &&
+            const DeepCollectionEquality().equals(other.attachments, _this.attachments));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -250,6 +256,9 @@ mixin _$Workout {
       _this.locked,
       _this.hasFile,
       _this.hasTracks,
+      _this.activityPubPublished,
+      _this.isRemote,
+      _this.remoteUrl,
       _this.addressString,
       _this.totalDistance,
       _this.totalDuration,
@@ -283,7 +292,7 @@ mixin _$Workout {
   @override
   String toString() {
     final _this = this as Workout;
-    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, routeSegmentMatches: ${_this.routeSegmentMatches}, attachments: ${_this.attachments})';
+    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, activityPubPublished: ${_this.activityPubPublished}, isRemote: ${_this.isRemote}, remoteUrl: ${_this.remoteUrl}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, routeSegmentMatches: ${_this.routeSegmentMatches}, attachments: ${_this.attachments})';
   }
 }
 
@@ -312,6 +321,9 @@ abstract mixin class $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'locked') bool locked,
       @JsonKey(name: 'has_file') bool hasFile,
       @JsonKey(name: 'has_tracks') bool hasTracks,
+      @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
+      @JsonKey(name: 'is_remote') bool isRemote,
+      @JsonKey(name: 'remote_url') String? remoteUrl,
       @JsonKey(name: 'address_string') String? addressString,
       @JsonKey(name: 'total_distance') double totalDistance,
       @JsonKey(name: 'total_duration') int totalDuration,
@@ -376,6 +388,9 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
     Object? locked = null,
     Object? hasFile = null,
     Object? hasTracks = null,
+    Object? activityPubPublished = null,
+    Object? isRemote = null,
+    Object? remoteUrl = freezed,
     Object? addressString = freezed,
     Object? totalDistance = null,
     Object? totalDuration = null,
@@ -481,6 +496,18 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
           ? _self.hasTracks
           : hasTracks // ignore: cast_nullable_to_non_nullable
               as bool,
+      activityPubPublished: null == activityPubPublished
+          ? _self.activityPubPublished
+          : activityPubPublished // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isRemote: null == isRemote
+          ? _self.isRemote
+          : isRemote // ignore: cast_nullable_to_non_nullable
+              as bool,
+      remoteUrl: freezed == remoteUrl
+          ? _self.remoteUrl
+          : remoteUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
       addressString: freezed == addressString
           ? _self.addressString
           : addressString // ignore: cast_nullable_to_non_nullable
@@ -734,6 +761,9 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
+            @JsonKey(name: 'is_remote') bool isRemote,
+            @JsonKey(name: 'remote_url') String? remoteUrl,
             @JsonKey(name: 'address_string') String? addressString,
             @JsonKey(name: 'total_distance') double totalDistance,
             @JsonKey(name: 'total_duration') int totalDuration,
@@ -789,6 +819,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.activityPubPublished,
+            _that.isRemote,
+            _that.remoteUrl,
             _that.addressString,
             _that.totalDistance,
             _that.totalDuration,
@@ -856,6 +889,9 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
+            @JsonKey(name: 'is_remote') bool isRemote,
+            @JsonKey(name: 'remote_url') String? remoteUrl,
             @JsonKey(name: 'address_string') String? addressString,
             @JsonKey(name: 'total_distance') double totalDistance,
             @JsonKey(name: 'total_duration') int totalDuration,
@@ -910,6 +946,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.activityPubPublished,
+            _that.isRemote,
+            _that.remoteUrl,
             _that.addressString,
             _that.totalDistance,
             _that.totalDuration,
@@ -976,6 +1015,9 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
+            @JsonKey(name: 'is_remote') bool isRemote,
+            @JsonKey(name: 'remote_url') String? remoteUrl,
             @JsonKey(name: 'address_string') String? addressString,
             @JsonKey(name: 'total_distance') double totalDistance,
             @JsonKey(name: 'total_duration') int totalDuration,
@@ -1030,6 +1072,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.activityPubPublished,
+            _that.isRemote,
+            _that.remoteUrl,
             _that.addressString,
             _that.totalDistance,
             _that.totalDuration,
@@ -1086,6 +1131,10 @@ class _Workout implements Workout {
       @JsonKey(name: 'locked') this.locked = false,
       @JsonKey(name: 'has_file') this.hasFile = false,
       @JsonKey(name: 'has_tracks') this.hasTracks = false,
+      @JsonKey(name: 'activity_pub_published')
+      this.activityPubPublished = false,
+      @JsonKey(name: 'is_remote') this.isRemote = false,
+      @JsonKey(name: 'remote_url') this.remoteUrl,
       @JsonKey(name: 'address_string') this.addressString,
       @JsonKey(name: 'total_distance') this.totalDistance = 0.0,
       @JsonKey(name: 'total_duration') this.totalDuration = 0,
@@ -1204,6 +1253,15 @@ class _Workout implements Workout {
   @override
   @JsonKey(name: 'has_tracks')
   final bool hasTracks;
+  @override
+  @JsonKey(name: 'activity_pub_published')
+  final bool activityPubPublished;
+  @override
+  @JsonKey(name: 'is_remote')
+  final bool isRemote;
+  @override
+  @JsonKey(name: 'remote_url')
+  final String? remoteUrl;
   @override
   @JsonKey(name: 'address_string')
   final String? addressString;
@@ -1362,6 +1420,12 @@ class _Workout implements Workout {
             (identical(other.hasFile, hasFile) || other.hasFile == hasFile) &&
             (identical(other.hasTracks, hasTracks) ||
                 other.hasTracks == hasTracks) &&
+            (identical(other.activityPubPublished, activityPubPublished) ||
+                other.activityPubPublished == activityPubPublished) &&
+            (identical(other.isRemote, isRemote) ||
+                other.isRemote == isRemote) &&
+            (identical(other.remoteUrl, remoteUrl) ||
+                other.remoteUrl == remoteUrl) &&
             (identical(other.addressString, addressString) ||
                 other.addressString == addressString) &&
             (identical(other.totalDistance, totalDistance) ||
@@ -1440,6 +1504,9 @@ class _Workout implements Workout {
       locked,
       hasFile,
       hasTracks,
+      activityPubPublished,
+      isRemote,
+      remoteUrl,
       addressString,
       totalDistance,
       totalDuration,
@@ -1472,7 +1539,7 @@ class _Workout implements Workout {
 
   @override
   String toString() {
-    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, routeSegmentMatches: $routeSegmentMatches, attachments: $attachments)';
+    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, activityPubPublished: $activityPubPublished, isRemote: $isRemote, remoteUrl: $remoteUrl, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, routeSegmentMatches: $routeSegmentMatches, attachments: $attachments)';
   }
 }
 
@@ -1502,6 +1569,9 @@ abstract mixin class _$WorkoutCopyWith<$Res> implements $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'locked') bool locked,
       @JsonKey(name: 'has_file') bool hasFile,
       @JsonKey(name: 'has_tracks') bool hasTracks,
+      @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
+      @JsonKey(name: 'is_remote') bool isRemote,
+      @JsonKey(name: 'remote_url') String? remoteUrl,
       @JsonKey(name: 'address_string') String? addressString,
       @JsonKey(name: 'total_distance') double totalDistance,
       @JsonKey(name: 'total_duration') int totalDuration,
@@ -1568,6 +1638,9 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
     Object? locked = null,
     Object? hasFile = null,
     Object? hasTracks = null,
+    Object? activityPubPublished = null,
+    Object? isRemote = null,
+    Object? remoteUrl = freezed,
     Object? addressString = freezed,
     Object? totalDistance = null,
     Object? totalDuration = null,
@@ -1673,6 +1746,18 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
           ? _self.hasTracks
           : hasTracks // ignore: cast_nullable_to_non_nullable
               as bool,
+      activityPubPublished: null == activityPubPublished
+          ? _self.activityPubPublished
+          : activityPubPublished // ignore: cast_nullable_to_non_nullable
+              as bool,
+      isRemote: null == isRemote
+          ? _self.isRemote
+          : isRemote // ignore: cast_nullable_to_non_nullable
+              as bool,
+      remoteUrl: freezed == remoteUrl
+          ? _self.remoteUrl
+          : remoteUrl // ignore: cast_nullable_to_non_nullable
+              as String?,
       addressString: freezed == addressString
           ? _self.addressString
           : addressString // ignore: cast_nullable_to_non_nullable

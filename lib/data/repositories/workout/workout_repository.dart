@@ -2,6 +2,8 @@ import 'package:file_picker/file_picker.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/domain/models/workout_attachment/workout_attachment.dart';
+import 'package:aepyornis_app/domain/models/workout_like/workout_like.dart';
 import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
 abstract class WorkoutRepository {
@@ -30,14 +32,42 @@ abstract class WorkoutRepository {
     String scope = 'following',
   });
 
-  // Toggles like status for a workout
+  // Likes a workout
   Future<Result<Map<String, dynamic>>> likeWorkout(int workoutId);
+
+  // Unlikes a workout (and sends ActivityPub Undo for remote workouts)
+  Future<Result<Map<String, dynamic>>> unlikeWorkout(int workoutId);
+
+  // Fetches users who liked a workout
+  Future<Result<List<WorkoutLike>>> getWorkoutLikes(int workoutId);
 
   // Fetches replies/comments for a workout
   Future<Result<List<WorkoutReply>>> getWorkoutReplies(int workoutId);
 
   // Posts a new reply/comment for a workout
   Future<Result<WorkoutReply>> createReply(int workoutId, String content);
+
+  // Updates an existing reply/comment
+  Future<Result<WorkoutReply>> updateReply(
+      int workoutId, int replyId, String content);
+
+  // Deletes a reply/comment
+  Future<Result<void>> deleteReply(int workoutId, int replyId);
+
+  // Republishes a workout to ActivityPub
+  Future<Result<String>> republishWorkout(int workoutId);
+
+  // Uploads photo attachments to a workout
+  Future<Result<List<WorkoutAttachment>>> uploadWorkoutAttachments(
+    int workoutId,
+    List<PlatformFile> files,
+  );
+
+  // Deletes a photo attachment from a workout
+  Future<Result<List<WorkoutAttachment>>> deleteWorkoutAttachment(
+    int workoutId,
+    int attachmentId,
+  );
 
   // Creates a manual workout
   Future<Result<Workout>> createWorkoutManual(Map<String, dynamic> data);

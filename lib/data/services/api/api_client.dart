@@ -8,6 +8,8 @@ import 'package:http_parser/http_parser.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/services/api/model/api_exception.dart';
 import 'package:aepyornis_app/data/services/api/model/api_response/api_response.dart';
+import 'package:aepyornis_app/data/services/api/model/paginated_result.dart';
+import 'package:aepyornis_app/domain/models/app_info/app_info.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/follow_request/follow_request.dart';
 import 'package:aepyornis_app/domain/models/hammerhead/hammerhead_connection.dart';
@@ -15,9 +17,14 @@ import 'package:aepyornis_app/domain/models/measurement/measurement.dart';
 import 'package:aepyornis_app/domain/models/notification/app_notification.dart';
 import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.dart';
 import 'package:aepyornis_app/domain/models/route_segment/route_segment_map.dart';
+import 'package:aepyornis_app/domain/models/social/activitypub_profile_summary.dart';
+import 'package:aepyornis_app/domain/models/social/following_entry.dart';
+import 'package:aepyornis_app/domain/models/social/profile_block.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/domain/models/workout_attachment/workout_attachment.dart';
+import 'package:aepyornis_app/domain/models/workout_like/workout_like.dart';
 import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
 typedef AuthHeaderProvider = String? Function();
@@ -78,6 +85,28 @@ class ApiClient {
         base.endsWith('/') ? base.substring(0, base.length - 1) : base;
     final cleanPath = path.startsWith('/') ? path : '/$path';
     return '$cleanBase$cleanPath';
+  }
+
+  /// Returns [authHeaders] only when [url] targets the configured server origin
+  /// (or is a relative path), preventing token leakage to remote ActivityPub hosts.
+  Map<String, String>? headersForUrl(String? url) {
+    if (url == null || url.isEmpty) return null;
+    final headers = authHeaders;
+    if (headers.isEmpty) return null;
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      return headers;
+    }
+    final base = _apiUrlProvider?.call();
+    if (base == null || base.isEmpty) return null;
+    final baseUri = Uri.tryParse(base);
+    final targetUri = Uri.tryParse(url);
+    if (baseUri == null || targetUri == null) return null;
+    if (baseUri.scheme == targetUri.scheme &&
+        baseUri.host == targetUri.host &&
+        baseUri.port == targetUri.port) {
+      return headers;
+    }
+    return null;
   }
 
   Uri _url(String path) {
@@ -390,9 +419,9 @@ class ApiClient {
         return Success(updated);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -417,9 +446,9 @@ class ApiClient {
         return Success(enabled);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -443,9 +472,9 @@ class ApiClient {
         return Success(list);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -469,9 +498,9 @@ class ApiClient {
         return Success(apiResponse.getOrThrow());
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -496,9 +525,9 @@ class ApiClient {
         return Success(msg);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -989,8 +1018,7 @@ class ApiClient {
       } else {
         return _apiErrorFromResponse(
           response,
-          fallbackMessage:
-              "Failed to delete workout (${response.statusCode})",
+          fallbackMessage: "Failed to delete workout (${response.statusCode})",
         );
       }
     } on Exception catch (e) {
@@ -1032,8 +1060,7 @@ class ApiClient {
       } else {
         return _apiErrorFromResponse(
           response,
-          fallbackMessage:
-              "Failed to refresh workout (${response.statusCode})",
+          fallbackMessage: "Failed to refresh workout (${response.statusCode})",
         );
       }
     } on Exception catch (e) {
@@ -1137,9 +1164,9 @@ class ApiClient {
         return Success(features);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1160,9 +1187,9 @@ class ApiClient {
         return Failure(Exception('Invalid route segment payload'));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1214,9 +1241,9 @@ class ApiClient {
         ));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1250,9 +1277,9 @@ class ApiClient {
         return Success((liked: like, likeCount: 0));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1268,9 +1295,9 @@ class ApiClient {
         return Success(response.bodyBytes);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1298,9 +1325,9 @@ class ApiClient {
         return Failure(Exception('Invalid route segment payload'));
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1331,9 +1358,9 @@ class ApiClient {
         return Success(msg);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1349,9 +1376,9 @@ class ApiClient {
         return const Success(0);
       } else if (response.statusCode == 401 || response.statusCode == 403) {
         return _apiErrorFromResponse(
-        response,
-        fallbackMessage: 'Unauthorized',
-      );
+          response,
+          fallbackMessage: 'Unauthorized',
+        );
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1439,6 +1466,747 @@ class ApiClient {
               'Failed to disconnect Hammerhead (${response.statusCode})',
         );
       }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<AppInfo>> getAppInfo() async {
+    try {
+      final response = await _get(_url('/api/v2/app-info'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['results'] is Map<String, dynamic>) {
+          return Success(
+            AppInfo.fromJson(decoded['results'] as Map<String, dynamic>),
+          );
+        }
+        return Failure(HttpException('Invalid app-info response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Map<String, dynamic>>> unlikeWorkout(int id) async {
+    try {
+      final response = await _delete(_url('/api/v2/workouts/$id/like'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic> &&
+            decoded['results'] is Map<String, dynamic>) {
+          return Success(decoded['results'] as Map<String, dynamic>);
+        }
+        return const Success({'liked': false});
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<WorkoutLike>>> getWorkoutLikes(int workoutId) async {
+    try {
+      final response = await _get(_url('/api/v2/workouts/$workoutId/likes'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is List) {
+          return Success(
+            results
+                .whereType<Map<String, dynamic>>()
+                .map(WorkoutLike.fromJson)
+                .toList(),
+          );
+        }
+        return const Success([]);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<WorkoutReply>> updateWorkoutReply(
+    int workoutId,
+    int replyId,
+    String content,
+  ) async {
+    try {
+      final response = await _put(
+        _url('/api/v2/workouts/$workoutId/replies/$replyId'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'content': content}),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<WorkoutReply, dynamic>(
+            decoded,
+            (json) => WorkoutReply.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid reply payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteWorkoutReply(int workoutId, int replyId) async {
+    try {
+      final response =
+          await _delete(_url('/api/v2/workouts/$workoutId/replies/$replyId'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<String>> republishWorkout(int id) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/workouts/$id/republish'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final msg = results is Map<String, dynamic>
+            ? (results['message'] as String?) ?? ''
+            : '';
+        return Success(msg);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<WorkoutAttachment>>> uploadWorkoutAttachments(
+    int workoutId,
+    List<PlatformFile> files,
+  ) async {
+    try {
+      final uri = _url('/api/v2/workouts/$workoutId/attachments');
+      final response = await _sendMultipart(() async {
+        final request = http.MultipartRequest('POST', uri);
+        for (final file in files) {
+          final ext = file.name.split('.').last.toLowerCase();
+          final subtype = switch (ext) {
+            'jpg' || 'jpeg' => 'jpeg',
+            'gif' => 'gif',
+            _ => 'png',
+          };
+          if (file.path != null && file.path!.isNotEmpty) {
+            request.files.add(
+              await http.MultipartFile.fromPath(
+                'file',
+                file.path!,
+                filename: file.name,
+                contentType: MediaType('image', subtype),
+              ),
+            );
+          } else {
+            final bytes = await file.readAsBytes();
+            request.files.add(
+              http.MultipartFile.fromBytes(
+                'file',
+                bytes,
+                filename: file.name,
+                contentType: MediaType('image', subtype),
+              ),
+            );
+          }
+        }
+        return request;
+      });
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is List) {
+          return Success(
+            results
+                .whereType<Map<String, dynamic>>()
+                .map(WorkoutAttachment.fromJson)
+                .toList(),
+          );
+        }
+        return const Success([]);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<WorkoutAttachment>>> deleteWorkoutAttachment(
+    int workoutId,
+    int attachmentId,
+  ) async {
+    try {
+      final response = await _delete(
+        _url('/api/v2/workouts/$workoutId/attachments/$attachmentId'),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is List) {
+          return Success(
+            results
+                .whereType<Map<String, dynamic>>()
+                .map(WorkoutAttachment.fromJson)
+                .toList(),
+          );
+        }
+        return const Success([]);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<User>> uploadProfileAvatar(
+    List<int> bytes,
+    String filename,
+  ) async {
+    try {
+      final uri = _url('/api/v2/profile/avatar');
+      final response = await _sendMultipart(() async {
+        final request = http.MultipartRequest('POST', uri);
+        final ext = filename.split('.').last.toLowerCase();
+        final subtype = switch (ext) {
+          'jpg' || 'jpeg' => 'jpeg',
+          'gif' => 'gif',
+          _ => 'png',
+        };
+        request.files.add(
+          http.MultipartFile.fromBytes(
+            'file',
+            bytes,
+            filename: filename,
+            contentType: MediaType('image', subtype),
+          ),
+        );
+        return request;
+      });
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<User, dynamic>(
+            decoded,
+            (json) => User.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid profile response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<User>> deleteProfileAvatar() async {
+    try {
+      final response = await _delete(_url('/api/v2/profile/avatar'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<User, dynamic>(
+            decoded,
+            (json) => User.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid profile response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<User>> updateActivityPubSettings({
+    bool? activityPub,
+    bool? manuallyApprovesFollowers,
+    String? bio,
+  }) async {
+    try {
+      final payload = <String, dynamic>{
+        if (activityPub != null) 'activity_pub': activityPub,
+        if (manuallyApprovesFollowers != null)
+          'manually_approves_followers': manuallyApprovesFollowers,
+        if (bio != null) 'bio': bio,
+      };
+      final response = await _put(
+        _url('/api/v2/profile/activity-pub'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<User, dynamic>(
+            decoded,
+            (json) => User.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid profile response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<FollowRequest>> rejectFollowRequest(int id) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/profile/follow-requests/$id/reject'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({}),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<FollowRequest, dynamic>(
+            decoded,
+            (json) => FollowRequest.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid follow request response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<PaginatedResult<FollowRequest>>> getFollowers({
+    int page = 1,
+    int perPage = 25,
+    String? q,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/profile/followers');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      if (q != null && q.trim().isNotEmpty) {
+        queryParams['q'] = q.trim();
+      }
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(FollowRequest.fromJson)
+                .toList()
+            : <FollowRequest>[];
+        final totalPages = decoded is Map<String, dynamic>
+            ? (decoded['total_pages'] as num?)?.toInt() ?? 1
+            : 1;
+        final totalCount = decoded is Map<String, dynamic>
+            ? (decoded['total_count'] as num?)?.toInt() ?? items.length
+            : items.length;
+        return Success(PaginatedResult(
+          items: items,
+          page: page,
+          perPage: perPage,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> removeFollower(int id) async {
+    try {
+      final response = await _delete(_url('/api/v2/profile/followers/$id'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<PaginatedResult<FollowingEntry>>> getFollowing({
+    int page = 1,
+    int perPage = 25,
+    String? q,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/profile/following');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      if (q != null && q.trim().isNotEmpty) {
+        queryParams['q'] = q.trim();
+      }
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(FollowingEntry.fromJson)
+                .toList()
+            : <FollowingEntry>[];
+        final totalPages = decoded is Map<String, dynamic>
+            ? (decoded['total_pages'] as num?)?.toInt() ?? 1
+            : 1;
+        final totalCount = decoded is Map<String, dynamic>
+            ? (decoded['total_count'] as num?)?.toInt() ?? items.length
+            : items.length;
+        return Success(PaginatedResult(
+          items: items,
+          page: page,
+          perPage: perPage,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<ProfileBlock>>> getBlocks({String? blockType}) async {
+    try {
+      final baseUri = _url('/api/v2/profile/blocks');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      if (blockType != null && blockType.isNotEmpty) {
+        queryParams['block_type'] = blockType;
+      }
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(ProfileBlock.fromJson)
+                .toList()
+            : <ProfileBlock>[];
+        return Success(items);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<ProfileBlock>> createBlock({
+    int? profileId,
+    String? handle,
+    required String blockType,
+  }) async {
+    try {
+      final payload = <String, dynamic>{
+        'block_type': blockType,
+        if (profileId != null) 'profile_id': profileId,
+        if (handle != null && handle.isNotEmpty) 'handle': handle,
+      };
+      final response = await _post(
+        _url('/api/v2/profile/blocks'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success(ProfileBlock.fromJson(results));
+        }
+        return Failure(HttpException('Invalid block payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteBlock(int id) async {
+    try {
+      final response = await _delete(_url('/api/v2/profile/blocks/$id'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<ActivityPubProfileSummary>>> searchProfiles(
+    String query,
+  ) async {
+    try {
+      final baseUri = _url('/api/v2/user-profile/search');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['q'] = query.trim();
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(ActivityPubProfileSummary.fromJson)
+                .toList()
+            : <ActivityPubProfileSummary>[];
+        return Success(items);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<ActivityPubProfileSummary>> getUserProfileSummary({
+    String? handle,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/user-profile');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      if (handle != null && handle.trim().isNotEmpty) {
+        queryParams['handle'] = handle.trim();
+      }
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success(ActivityPubProfileSummary.fromJson(results));
+        }
+        return Failure(HttpException('Invalid profile summary payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Map<String, dynamic>>> followUserByHandle(String handle) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/user-profile/follow'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'handle': handle.trim()}),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        if (results is Map<String, dynamic>) {
+          return Success(results);
+        }
+        return const Success({'follow_status': 'approved'});
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> unfollowUserByHandle(String handle) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/user-profile/unfollow'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'handle': handle.trim()}),
+      );
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<PaginatedResult<WorkoutReply>>> getRouteSegmentReplies(
+    int id, {
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/route-segments/$id/replies');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(WorkoutReply.fromJson)
+                .toList()
+            : <WorkoutReply>[];
+        final totalPages = decoded is Map<String, dynamic>
+            ? (decoded['total_pages'] as num?)?.toInt() ?? 1
+            : 1;
+        final totalCount = decoded is Map<String, dynamic>
+            ? (decoded['total_count'] as num?)?.toInt() ?? items.length
+            : items.length;
+        return Success(PaginatedResult(
+          items: items,
+          page: page,
+          perPage: perPage,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<WorkoutReply>> createRouteSegmentReply(
+    int id,
+    String content,
+  ) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/route-segments/$id/replies'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode({'content': content}),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<WorkoutReply, dynamic>(
+            decoded,
+            (json) => WorkoutReply.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid reply payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteRouteSegmentReply(int id, int replyId) async {
+    try {
+      final response =
+          await _delete(_url('/api/v2/route-segments/$id/replies/$replyId'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<PaginatedResult<RouteSegmentDetail>>> getRouteSegments({
+    RouteSegmentFilterParams? filters,
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    try {
+      final baseUri = _url('/api/v2/route-segments');
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      if (filters != null) {
+        queryParams.addAll(filters.toQueryParameters());
+      }
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(RouteSegmentDetail.fromJson)
+                .toList()
+            : <RouteSegmentDetail>[];
+        final totalPages = decoded is Map<String, dynamic>
+            ? (decoded['total_pages'] as num?)?.toInt() ?? 1
+            : 1;
+        final totalCount = decoded is Map<String, dynamic>
+            ? (decoded['total_count'] as num?)?.toInt() ?? items.length
+            : items.length;
+        return Success(PaginatedResult(
+          items: items,
+          page: page,
+          perPage: perPage,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
+      }
+      return _apiErrorFromResponse(response);
     } on Exception catch (e) {
       return Failure(e);
     }

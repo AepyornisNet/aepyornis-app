@@ -96,9 +96,18 @@ class ProfileSettingsViewModel extends ChangeNotifier {
     );
   }
 
+  static const List<String> _privateByDefaultMetrics = [
+    'heart-rate',
+    'respiration-rate',
+  ];
+
+  static String _defaultVisibilityForMetric(String key) =>
+      _privateByDefaultMetrics.contains(key) ? '' : 'public';
+
   static Map<String, MetricPreference> _defaultMetricPreferences() {
     return {
-      for (final key in allMetricKeys) key: const MetricPreference(),
+      for (final key in allMetricKeys)
+        key: MetricPreference(visibility: _defaultVisibilityForMetric(key)),
     };
   }
 
@@ -113,7 +122,7 @@ class ProfileSettingsViewModel extends ChangeNotifier {
         final store = entry['store'] is bool ? entry['store'] as bool : true;
         final vis = entry['visibility'] is String
             ? entry['visibility'] as String
-            : 'public';
+            : _defaultVisibilityForMetric(key);
         base[key] = MetricPreference(store: store, visibility: vis);
       }
     }
