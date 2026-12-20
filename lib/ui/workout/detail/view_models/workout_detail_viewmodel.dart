@@ -1,6 +1,5 @@
 import 'package:command_it/command_it.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/repositories/workout/workout_repository.dart';

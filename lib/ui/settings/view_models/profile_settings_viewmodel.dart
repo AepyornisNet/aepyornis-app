@@ -1,5 +1,4 @@
 import 'package:command_it/command_it.dart';
-import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
