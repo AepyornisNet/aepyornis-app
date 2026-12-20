@@ -8,7 +8,6 @@ import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.d
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/ui/core/themes/map_theme.dart';
-import 'package:aepyornis_app/ui/core/ui/image_lightbox_screen.dart';
 import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 import 'package:aepyornis_app/ui/route_segments/view_models/route_segment_detail_viewmodel.dart';
@@ -695,11 +694,6 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                     title: l10n.elevationProfile,
                   ),
                 ],
-                if (seg.previewImageUrl != null &&
-                    seg.previewImageUrl!.isNotEmpty) ...[
-                  const SizedBox(height: 16),
-                  _buildPreviewImageCard(context, seg),
-                ],
                 if (seg.stats?.courseRecord != null) ...[
                   const SizedBox(height: 16),
                   _buildCourseRecordCard(
@@ -801,35 +795,6 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                 visualDensity: VisualDensity.compact,
               ),
           ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPreviewImageCard(
-    BuildContext context,
-    RouteSegmentDetail seg,
-  ) {
-    final url = widget.viewModel.resolveUrl(seg.previewImageUrl);
-    if (url == null) return const SizedBox.shrink();
-    final headers = widget.viewModel.headersForUrl(url);
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(16),
-      child: InkWell(
-        onTap: () => ImageLightboxScreen.open(
-          context,
-          images: [
-            LightboxImageItem(url: url, headers: headers, title: seg.name),
-          ],
-        ),
-        child: Image.network(
-          url,
-          headers: headers,
-          height: 160,
-          width: double.infinity,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => const SizedBox.shrink(),
         ),
       ),
     );
