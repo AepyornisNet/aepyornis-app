@@ -35,6 +35,10 @@ abstract final class Routes {
   static const settingsActionsRelative = 'actions';
   static const settingsActions = '$settings/$settingsActionsRelative';
   static const followers = '/followers';
+  static const userSearch = '/people/search';
+  static String userProfile(String handle) =>
+      '/people/profile?handle=${Uri.encodeComponent(handle)}';
+  static const userProfileBase = '/people/profile';
   static const measurements = '/measurements';
   static const routeSegments = '/route-segments';
   static String routeSegmentDetail(int id) => '$routeSegments/$id';

@@ -2488,6 +2488,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Max pace'**
   String get max_pace;
+
+  /// No description provided for @activityPubDisabledOnInstance.
+  ///
+  /// In en, this message translates to:
+  /// **'ActivityPub is disabled on this server'**
+  String get activityPubDisabledOnInstance;
+
+  /// No description provided for @enableActivityPub.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable ActivityPub'**
+  String get enableActivityPub;
+
+  /// No description provided for @manuallyApproveFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manually approve followers'**
+  String get manuallyApproveFollowers;
+
+  /// No description provided for @manuallyApproveFollowersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Require your approval for new follow requests'**
+  String get manuallyApproveFollowersSubtitle;
+
+  /// No description provided for @profileBio.
+  ///
+  /// In en, this message translates to:
+  /// **'Bio'**
+  String get profileBio;
+
+  /// No description provided for @actorIri.
+  ///
+  /// In en, this message translates to:
+  /// **'Actor IRI'**
+  String get actorIri;
+
+  /// No description provided for @publicKeyFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Public key fingerprint'**
+  String get publicKeyFingerprint;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied to clipboard'**
+  String get copiedToClipboard;
+
+  /// No description provided for @republishToActivityPub.
+  ///
+  /// In en, this message translates to:
+  /// **'Republish to ActivityPub'**
+  String get republishToActivityPub;
+
+  /// No description provided for @workoutRepublished.
+  ///
+  /// In en, this message translates to:
+  /// **'Workout republished to ActivityPub'**
+  String get workoutRepublished;
+
+  /// No description provided for @remoteContentBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get remoteContentBadge;
+
+  /// No description provided for @openOnRemoteServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on remote server'**
+  String get openOnRemoteServer;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @followRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow request rejected'**
+  String get followRequestRejected;
+
+  /// No description provided for @tabRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests'**
+  String get tabRequests;
+
+  /// No description provided for @tabFollowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get tabFollowers;
+
+  /// No description provided for @tabFollowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get tabFollowing;
+
+  /// No description provided for @tabBlockedMuted.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked & Muted'**
+  String get tabBlockedMuted;
+
+  /// No description provided for @removeFollower.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove follower'**
+  String get removeFollower;
+
+  /// No description provided for @removeFollowerConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this follower?'**
+  String get removeFollowerConfirm;
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @followingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get followingStatus;
+
+  /// No description provided for @followPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get followPending;
+
+  /// No description provided for @unfollow.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfollow'**
+  String get unfollow;
+
+  /// No description provided for @cancelFollowRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelFollowRequest;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockUser;
+
+  /// No description provided for @unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get unblockUser;
+
+  /// No description provided for @muteUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get muteUser;
+
+  /// No description provided for @unmuteUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get unmuteUser;
+
+  /// No description provided for @searchUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users'**
+  String get searchUsers;
+
+  /// No description provided for @searchUsersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search username or @user@instance'**
+  String get searchUsersHint;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found'**
+  String get noUsersFound;
+
+  /// No description provided for @changeAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Change avatar'**
+  String get changeAvatar;
+
+  /// No description provided for @removeAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove avatar'**
+  String get removeAvatar;
+
+  /// No description provided for @avatarTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatar image exceeds 5 MB limit'**
+  String get avatarTooLarge;
+
+  /// No description provided for @photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get photos;
+
+  /// No description provided for @addPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get addPhotos;
+
+  /// No description provided for @deletePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get deletePhoto;
+
+  /// No description provided for @deletePhotoConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo from the workout?'**
+  String get deletePhotoConfirm;
+
+  /// No description provided for @photoLimitExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 10 photos per workout'**
+  String get photoLimitExceeded;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Image exceeds 10 MB limit'**
+  String get photoTooLarge;
+
+  /// No description provided for @editComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit comment'**
+  String get editComment;
+
+  /// No description provided for @deleteComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete comment'**
+  String get deleteComment;
+
+  /// No description provided for @deleteCommentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this comment?'**
+  String get deleteCommentConfirm;
+
+  /// No description provided for @tabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get tabOverview;
+
+  /// No description provided for @tabAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get tabAnalysis;
+
+  /// No description provided for @tabPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get tabPhotos;
+
+  /// No description provided for @tabComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get tabComments;
+
+  /// No description provided for @likedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Liked by'**
+  String get likedBy;
+
+  /// No description provided for @subcategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subcategory'**
+  String get subcategoryLabel;
+
+  /// No description provided for @tagsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tagsLabel;
+
+  /// No description provided for @estimatedDurationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated duration'**
+  String get estimatedDurationLabel;
+
+  /// No description provided for @elevationProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Elevation profile'**
+  String get elevationProfile;
+
+  /// No description provided for @postsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts'**
+  String get postsCount;
+
+  /// No description provided for @followingCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get followingCountLabel;
+
+  /// No description provided for @noFollowersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No followers yet'**
+  String get noFollowersYet;
+
+  /// No description provided for @notFollowingAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not following anyone yet'**
+  String get notFollowingAnyone;
+
+  /// No description provided for @noBlockedOrMuted.
+  ///
+  /// In en, this message translates to:
+  /// **'No blocked or muted accounts'**
+  String get noBlockedOrMuted;
+
+  /// No description provided for @mutedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Muted'**
+  String get mutedLabel;
+
+  /// No description provided for @blockedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get blockedLabel;
+
+  /// No description provided for @searchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchLabel;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @noRouteSegmentsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No route segments found'**
+  String get noRouteSegmentsFound;
 }
 
 class _AppLocalizationsDelegate

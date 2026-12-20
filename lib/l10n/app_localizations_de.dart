@@ -1260,4 +1260,199 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get max_pace => 'Max. Tempo';
+
+  @override
+  String get activityPubDisabledOnInstance =>
+      'ActivityPub ist auf diesem Server deaktiviert';
+
+  @override
+  String get enableActivityPub => 'ActivityPub aktivieren';
+
+  @override
+  String get manuallyApproveFollowers => 'Follower manuell bestätigen';
+
+  @override
+  String get manuallyApproveFollowersSubtitle =>
+      'Neue Folgeanfragen müssen bestätigt werden';
+
+  @override
+  String get profileBio => 'Biografie';
+
+  @override
+  String get actorIri => 'Actor-IRI';
+
+  @override
+  String get publicKeyFingerprint =>
+      'Fingerabdruck des öffentlichen Schlüssels';
+
+  @override
+  String get copiedToClipboard => 'In die Zwischenablage kopiert';
+
+  @override
+  String get republishToActivityPub =>
+      'Erneut über ActivityPub veröffentlichen';
+
+  @override
+  String get workoutRepublished =>
+      'Workout erneut über ActivityPub veröffentlicht';
+
+  @override
+  String get remoteContentBadge => 'Extern';
+
+  @override
+  String get openOnRemoteServer => 'Auf externem Server öffnen';
+
+  @override
+  String get reject => 'Ablehnen';
+
+  @override
+  String get followRequestRejected => 'Folgeanfrage abgelehnt';
+
+  @override
+  String get tabRequests => 'Anfragen';
+
+  @override
+  String get tabFollowers => 'Follower';
+
+  @override
+  String get tabFollowing => 'Folge ich';
+
+  @override
+  String get tabBlockedMuted => 'Blockiert & Stumm';
+
+  @override
+  String get removeFollower => 'Follower entfernen';
+
+  @override
+  String get removeFollowerConfirm => 'Diesen Follower entfernen?';
+
+  @override
+  String get follow => 'Folgen';
+
+  @override
+  String get followingStatus => 'Folge ich';
+
+  @override
+  String get followPending => 'Angefragt';
+
+  @override
+  String get unfollow => 'Entfolgen';
+
+  @override
+  String get cancelFollowRequest => 'Anfrage abbrechen';
+
+  @override
+  String get blockUser => 'Blockieren';
+
+  @override
+  String get unblockUser => 'Entsperren';
+
+  @override
+  String get muteUser => 'Stummschalten';
+
+  @override
+  String get unmuteUser => 'Stummschaltung aufheben';
+
+  @override
+  String get searchUsers => 'Nutzer suchen';
+
+  @override
+  String get searchUsersHint => 'Benutzername oder @user@instanz suchen';
+
+  @override
+  String get noUsersFound => 'Keine Nutzer gefunden';
+
+  @override
+  String get changeAvatar => 'Profilbild ändern';
+
+  @override
+  String get removeAvatar => 'Profilbild entfernen';
+
+  @override
+  String get avatarTooLarge => 'Profilbild überschreitet das 5-MB-Limit';
+
+  @override
+  String get photos => 'Fotos';
+
+  @override
+  String get addPhotos => 'Fotos hinzufügen';
+
+  @override
+  String get deletePhoto => 'Foto löschen';
+
+  @override
+  String get deletePhotoConfirm => 'Dieses Foto aus dem Workout löschen?';
+
+  @override
+  String get photoLimitExceeded => 'Maximal 10 Fotos pro Workout';
+
+  @override
+  String get photoTooLarge => 'Bild überschreitet das 10-MB-Limit';
+
+  @override
+  String get editComment => 'Kommentar bearbeiten';
+
+  @override
+  String get deleteComment => 'Kommentar löschen';
+
+  @override
+  String get deleteCommentConfirm => 'Diesen Kommentar löschen?';
+
+  @override
+  String get tabOverview => 'Übersicht';
+
+  @override
+  String get tabAnalysis => 'Analyse';
+
+  @override
+  String get tabPhotos => 'Fotos';
+
+  @override
+  String get tabComments => 'Kommentare';
+
+  @override
+  String get likedBy => 'Gefällt';
+
+  @override
+  String get subcategoryLabel => 'Unterkategorie';
+
+  @override
+  String get tagsLabel => 'Schlagwörter';
+
+  @override
+  String get estimatedDurationLabel => 'Geschätzte Dauer';
+
+  @override
+  String get elevationProfile => 'Höhenprofil';
+
+  @override
+  String get postsCount => 'Beiträge';
+
+  @override
+  String get followingCountLabel => 'Folge ich';
+
+  @override
+  String get noFollowersYet => 'Noch keine Follower';
+
+  @override
+  String get notFollowingAnyone => 'Du folgst noch niemandem';
+
+  @override
+  String get noBlockedOrMuted =>
+      'Keine blockierten oder stummgeschalteten Konten';
+
+  @override
+  String get mutedLabel => 'Stummgeschaltet';
+
+  @override
+  String get blockedLabel => 'Blockiert';
+
+  @override
+  String get searchLabel => 'Suchen';
+
+  @override
+  String get loadMore => 'Mehr laden';
+
+  @override
+  String get noRouteSegmentsFound => 'Keine Routensegmente gefunden';
 }
