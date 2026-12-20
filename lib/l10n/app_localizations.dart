@@ -2866,6 +2866,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No route segments found'**
   String get noRouteSegmentsFound;
+
+  /// No description provided for @workoutsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Workouts'**
+  String get workoutsTab;
+
+  /// No description provided for @noProfileWorkoutsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No workouts found'**
+  String get noProfileWorkoutsFound;
+
+  /// No description provided for @totalsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Totals'**
+  String get totalsLabel;
+
+  /// No description provided for @personalRecordsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal records'**
+  String get personalRecordsLabel;
+
+  /// No description provided for @memberSinceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since'**
+  String get memberSinceLabel;
+
+  /// No description provided for @remoteProfileBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get remoteProfileBadge;
+
+  /// No description provided for @approvalRequiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Approval required'**
+  String get approvalRequiredLabel;
+
+  /// No description provided for @editProfileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfileLabel;
+
+  /// No description provided for @cropAvatarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop profile picture'**
+  String get cropAvatarTitle;
+
+  /// No description provided for @cropAvatarHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch to zoom and drag to adjust'**
+  String get cropAvatarHint;
+
+  /// No description provided for @cropAndUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get cropAndUpload;
 }
 
 class _AppLocalizationsDelegate

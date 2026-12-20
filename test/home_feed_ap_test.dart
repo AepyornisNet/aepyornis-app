@@ -37,6 +37,7 @@ class _FakeWorkoutRepo implements WorkoutRepository {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   }) async =>
       Success(offset == 0 ? feedWorkouts : []);
 

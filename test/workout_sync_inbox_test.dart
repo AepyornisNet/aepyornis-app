@@ -91,6 +91,7 @@ class _FakeWorkoutRepository implements WorkoutRepository {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   }) async =>
       const Success([]);
 

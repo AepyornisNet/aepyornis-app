@@ -30,6 +30,7 @@ abstract class WorkoutRepository {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   });
 
   // Likes a workout

@@ -101,11 +101,13 @@ class WorkoutRepositoryRemote implements WorkoutRepository {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   }) {
     return _apiClient.getRecentWorkouts(
       limit: limit,
       offset: offset,
       scope: scope,
+      handle: handle,
     );
   }
 

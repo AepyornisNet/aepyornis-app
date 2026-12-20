@@ -513,5 +513,16 @@
   "blockedLabel": "Blocked",
   "searchLabel": "Search",
   "loadMore": "Load more",
-  "noRouteSegmentsFound": "No route segments found"
+  "noRouteSegmentsFound": "No route segments found",
+  "workoutsTab": "Workouts",
+  "noProfileWorkoutsFound": "No workouts found",
+  "totalsLabel": "Totals",
+  "personalRecordsLabel": "Personal records",
+  "memberSinceLabel": "Member since",
+  "remoteProfileBadge": "Remote",
+  "approvalRequiredLabel": "Approval required",
+  "editProfileLabel": "Edit profile",
+  "cropAvatarTitle": "Crop profile picture",
+  "cropAvatarHint": "Pinch to zoom and drag to adjust",
+  "cropAndUpload": "Upload"
 }

@@ -21,7 +21,9 @@ import 'package:aepyornis_app/domain/models/social/activitypub_profile_summary.d
 import 'package:aepyornis_app/domain/models/social/following_entry.dart';
 import 'package:aepyornis_app/domain/models/social/profile_block.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
+import 'package:aepyornis_app/domain/models/statistics/totals.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
+import 'package:aepyornis_app/domain/models/user_summary/user_summary.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
 import 'package:aepyornis_app/domain/models/workout_attachment/workout_attachment.dart';
 import 'package:aepyornis_app/domain/models/workout_like/workout_like.dart';
@@ -597,13 +599,18 @@ class ApiClient {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   }) async {
     try {
       final baseUri = _url('/api/v2/workouts/recent');
       final queryParams = Map<String, String>.from(baseUri.queryParameters);
       queryParams['limit'] = limit.toString();
       queryParams['offset'] = offset.toString();
-      queryParams['scope'] = scope;
+      if (handle != null && handle.isNotEmpty) {
+        queryParams['handle'] = handle;
+      } else {
+        queryParams['scope'] = scope;
+      }
       final uri = baseUri.replace(queryParameters: queryParams);
 
       final response = await _get(uri);
@@ -749,6 +756,45 @@ class ApiClient {
           } on Exception catch (e) {
             return Failure(e);
           }
+        }
+        return Failure(HttpException("Invalid response structure"));
+      } else {
+        return _apiErrorFromResponse(response);
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<Totals>>> getTotals({String? handle}) async {
+    try {
+      final queryParams = <String, String>{};
+      if (handle != null && handle.isNotEmpty) queryParams['handle'] = handle;
+
+      final uri = _url('/api/v2/totals').replace(
+          queryParameters: queryParams.isNotEmpty ? queryParams : null);
+      final response = await _get(uri);
+
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<List<Totals>, List<dynamic>>(
+            decoded,
+            (results) => results
+                .map((e) => Totals.fromJson(e as Map<String, dynamic>))
+                .toList(),
+          );
+          try {
+            final data = apiResponse.getOrThrow();
+            return Success(data);
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        } else if (decoded is List) {
+          final list = decoded
+              .map((e) => Totals.fromJson(e as Map<String, dynamic>))
+              .toList();
+          return Success(list);
         }
         return Failure(HttpException("Invalid response structure"));
       } else {
@@ -1811,6 +1857,76 @@ class ApiClient {
           }
         }
         return Failure(HttpException('Invalid follow request response'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<PaginatedResult<UserSummary>>> getUserFollowers({
+    String? handle,
+    int page = 1,
+    int perPage = 20,
+  }) =>
+      _getUserSocialList(
+        '/api/v2/user-profile/followers',
+        handle: handle,
+        page: page,
+        perPage: perPage,
+      );
+
+  Future<Result<PaginatedResult<UserSummary>>> getUserFollowing({
+    String? handle,
+    int page = 1,
+    int perPage = 20,
+  }) =>
+      _getUserSocialList(
+        '/api/v2/user-profile/following',
+        handle: handle,
+        page: page,
+        perPage: perPage,
+      );
+
+  Future<Result<PaginatedResult<UserSummary>>> _getUserSocialList(
+    String path, {
+    String? handle,
+    int page = 1,
+    int perPage = 20,
+  }) async {
+    try {
+      final baseUri = _url(path);
+      final queryParams = Map<String, String>.from(baseUri.queryParameters);
+      if (handle != null && handle.trim().isNotEmpty) {
+        queryParams['handle'] = handle.trim();
+      }
+      queryParams['page'] = page.toString();
+      queryParams['per_page'] = perPage.toString();
+      final response =
+          await _get(baseUri.replace(queryParameters: queryParams));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        final results =
+            decoded is Map<String, dynamic> ? decoded['results'] : null;
+        final items = results is List
+            ? results
+                .whereType<Map<String, dynamic>>()
+                .map(UserSummary.fromJson)
+                .toList()
+            : <UserSummary>[];
+        final totalPages = decoded is Map<String, dynamic>
+            ? (decoded['total_pages'] as num?)?.toInt() ?? 1
+            : 1;
+        final totalCount = decoded is Map<String, dynamic>
+            ? (decoded['total_count'] as num?)?.toInt() ?? items.length
+            : items.length;
+        return Success(PaginatedResult(
+          items: items,
+          page: page,
+          perPage: perPage,
+          totalPages: totalPages,
+          totalCount: totalCount,
+        ));
       }
       return _apiErrorFromResponse(response);
     } on Exception catch (e) {

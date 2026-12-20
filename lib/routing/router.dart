@@ -72,7 +72,7 @@ GoRouter createRouter(AuthRepository authRepository) {
         path: Routes.notifications,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => MaterialPage(
-          key: ValueKey(state.uri.toString()),
+          key: state.pageKey,
           child: NotificationScreen(
             viewModel: NotificationViewModel(
               notificationRepository: context.read(),
@@ -123,6 +123,9 @@ GoRouter createRouter(AuthRepository authRepository) {
           return UserProfileScreen(
             viewModel: UserProfileViewModel(
               apiClient: context.read(),
+              workoutRepository: context.read(),
+              statisticsRepository: context.read(),
+              authRepository: context.read(),
               handle: handle,
             ),
           );
@@ -164,7 +167,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                   path: Routes.workoutCreateRelative,
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (context, state) => MaterialPage(
-                    key: ValueKey(state.uri.toString()),
+                    key: state.pageKey,
                     child: WorkoutCreateScreen(
                       viewModel: WorkoutCreateViewModel(
                         workoutRepository: context.read(),
@@ -188,7 +191,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     workoutDetailViewModel.loadWorkout.run(id);
 
                     return MaterialPage(
-                      key: ValueKey(state.uri.toString()),
+                      key: state.pageKey,
                       child: WorkoutDetailScreen(
                         viewModel: workoutDetailViewModel,
                       ),
@@ -207,7 +210,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                         );
                         vm.loadWorkoutForEdit(id);
                         return MaterialPage(
-                          key: ValueKey(state.uri.toString()),
+                          key: state.pageKey,
                           child: WorkoutCreateScreen(viewModel: vm),
                         );
                       },

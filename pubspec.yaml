@@ -37,6 +37,7 @@ dependencies:
   workmanager: ^0.10.10
   url_launcher: ^6.3.3
   command_it: ^10.0.0
+  crop_your_image: ^2.0.1
 
 dev_dependencies:
   flutter_test:

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/widgets/avatar_crop_dialog.dart';
 
 class ProfileSettingsScreen extends StatefulWidget {
   const ProfileSettingsScreen({super.key, required this.viewModel});
@@ -115,10 +116,16 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     if (!mounted || files.isEmpty) return;
 
     final picked = files.first;
-    final bytes = await picked.readAsBytes();
+    final rawBytes = await picked.readAsBytes();
     if (!mounted) return;
 
-    if (bytes.length > ProfileSettingsViewModel.maxAvatarBytes) {
+    final croppedBytes = await AvatarCropDialog.show(
+      context,
+      imageBytes: rawBytes,
+    );
+    if (!mounted || croppedBytes == null) return;
+
+    if (croppedBytes.length > ProfileSettingsViewModel.maxAvatarBytes) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(l10n.avatarTooLarge),
@@ -128,9 +135,12 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
       return;
     }
 
+    final baseName = picked.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
+    final filename = '${baseName.isNotEmpty ? baseName : 'avatar'}.png';
+
     final res = await widget.viewModel.uploadAvatar.runAsync((
-      bytes: bytes,
-      filename: picked.name,
+      bytes: croppedBytes,
+      filename: filename,
     ));
     if (!mounted || res == null) return;
     if (res.isSuccess()) {

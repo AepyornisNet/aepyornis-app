@@ -1440,4 +1440,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noRouteSegmentsFound => 'No route segments found';
+
+  @override
+  String get workoutsTab => 'Workouts';
+
+  @override
+  String get noProfileWorkoutsFound => 'No workouts found';
+
+  @override
+  String get totalsLabel => 'Totals';
+
+  @override
+  String get personalRecordsLabel => 'Personal records';
+
+  @override
+  String get memberSinceLabel => 'Member since';
+
+  @override
+  String get remoteProfileBadge => 'Remote';
+
+  @override
+  String get approvalRequiredLabel => 'Approval required';
+
+  @override
+  String get editProfileLabel => 'Edit profile';
+
+  @override
+  String get cropAvatarTitle => 'Crop profile picture';
+
+  @override
+  String get cropAvatarHint => 'Pinch to zoom and drag to adjust';
+
+  @override
+  String get cropAndUpload => 'Upload';
 }

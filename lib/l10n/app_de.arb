@@ -506,5 +506,16 @@
   "blockedLabel": "Blockiert",
   "searchLabel": "Suchen",
   "loadMore": "Mehr laden",
-  "noRouteSegmentsFound": "Keine Routensegmente gefunden"
+  "noRouteSegmentsFound": "Keine Routensegmente gefunden",
+  "workoutsTab": "Workouts",
+  "noProfileWorkoutsFound": "Keine Workouts gefunden",
+  "totalsLabel": "Summen",
+  "personalRecordsLabel": "Persönliche Rekorde",
+  "memberSinceLabel": "Mitglied seit",
+  "remoteProfileBadge": "Extern",
+  "approvalRequiredLabel": "Bestätigung erforderlich",
+  "editProfileLabel": "Profil bearbeiten",
+  "cropAvatarTitle": "Profilbild zuschneiden",
+  "cropAvatarHint": "Zum Zoomen und Verschieben ziehen",
+  "cropAndUpload": "Hochladen"
 }
