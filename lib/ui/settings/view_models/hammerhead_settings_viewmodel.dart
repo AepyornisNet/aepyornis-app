@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:command_it/command_it.dart';
 import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
 import 'package:result_dart/result_dart.dart';

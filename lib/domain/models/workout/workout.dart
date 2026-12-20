@@ -52,6 +52,11 @@ abstract class Workout with _$Workout {
     @JsonKey(name: 'locked') @Default(false) bool locked,
     @JsonKey(name: 'has_file') @Default(false) bool hasFile,
     @JsonKey(name: 'has_tracks') @Default(false) bool hasTracks,
+    @JsonKey(name: 'activity_pub_published')
+    @Default(false)
+    bool activityPubPublished,
+    @JsonKey(name: 'is_remote') @Default(false) bool isRemote,
+    @JsonKey(name: 'remote_url') String? remoteUrl,
     @JsonKey(name: 'address_string') String? addressString,
     @JsonKey(name: 'total_distance') @Default(0.0) double totalDistance,
     @JsonKey(name: 'total_duration') @Default(0) int totalDuration,
@@ -93,14 +98,39 @@ abstract class Workout with _$Workout {
 
 extension WorkoutOwnership on Workout {
   bool isOwnedBy(User? currentUser) {
-    if (currentUser == null) return true;
+    if (isRemote) return false;
+    if (user?.isExternal == true) return false;
+    if (user?.isOwn == true) return true;
+    if (currentUser == null) return false;
     final currentUserId = currentUser.id ?? currentUser.profile?.id;
-    if (currentUserId == null) return true;
+    if (currentUserId == null) return false;
 
     final ownerId = userID ?? user?.id;
-    if (ownerId == null) return true;
+    if (ownerId == null) return false;
 
     return ownerId == currentUserId;
+  }
+
+  /// Identifier safe for public/detail routes (prefers public_uuid when present).
+  String? get apiRef => (publicUUID != null && publicUUID!.isNotEmpty)
+      ? publicUUID
+      : id?.toString();
+
+  WorkoutAttachment? get routeImageAttachment {
+    for (final att in attachments) {
+      if (att.isRouteImage) return att;
+    }
+    return null;
+  }
+
+  List<WorkoutAttachment> get photoAttachments {
+    final photos = attachments.where((a) => a.isPhoto).toList();
+    photos.sort((a, b) {
+      final orderCmp = (a.order ?? 0).compareTo(b.order ?? 0);
+      if (orderCmp != 0) return orderCmp;
+      return (a.id ?? 0).compareTo(b.id ?? 0);
+    });
+    return photos;
   }
 }
 
@@ -147,6 +177,9 @@ Map<String, dynamic> _normalizeWorkoutJson(Map<String, dynamic> json) {
   copyKey('recent_likes', 'recentLikes');
   copyKey('interval_bests', 'intervalBests');
   copyKey('climbs', 'climbs');
+  copyKey('activity_pub_published', 'activityPubPublished');
+  copyKey('is_remote', 'isRemote');
+  copyKey('remote_url', 'remoteUrl');
 
   if (normalized['user'] == null ||
       normalized['user'] is! Map<String, dynamic>) {

@@ -1249,4 +1249,228 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get max_pace => 'Max pace';
+
+  @override
+  String get activityPubDisabledOnInstance =>
+      'ActivityPub is disabled on this server';
+
+  @override
+  String get enableActivityPub => 'Enable ActivityPub';
+
+  @override
+  String get manuallyApproveFollowers => 'Manually approve followers';
+
+  @override
+  String get manuallyApproveFollowersSubtitle =>
+      'Require your approval for new follow requests';
+
+  @override
+  String get profileBio => 'Bio';
+
+  @override
+  String get actorIri => 'Actor IRI';
+
+  @override
+  String get publicKeyFingerprint => 'Public key fingerprint';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String get republishToActivityPub => 'Republish to ActivityPub';
+
+  @override
+  String get workoutRepublished => 'Workout republished to ActivityPub';
+
+  @override
+  String get remoteContentBadge => 'Remote';
+
+  @override
+  String get openOnRemoteServer => 'Open on remote server';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get followRequestRejected => 'Follow request rejected';
+
+  @override
+  String get tabRequests => 'Requests';
+
+  @override
+  String get tabFollowers => 'Followers';
+
+  @override
+  String get tabFollowing => 'Following';
+
+  @override
+  String get tabBlockedMuted => 'Blocked & Muted';
+
+  @override
+  String get removeFollower => 'Remove follower';
+
+  @override
+  String get removeFollowerConfirm => 'Remove this follower?';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get followingStatus => 'Following';
+
+  @override
+  String get followPending => 'Requested';
+
+  @override
+  String get unfollow => 'Unfollow';
+
+  @override
+  String get cancelFollowRequest => 'Cancel request';
+
+  @override
+  String get blockUser => 'Block';
+
+  @override
+  String get unblockUser => 'Unblock';
+
+  @override
+  String get muteUser => 'Mute';
+
+  @override
+  String get unmuteUser => 'Unmute';
+
+  @override
+  String get searchUsers => 'Search users';
+
+  @override
+  String get searchUsersHint => 'Search username or @user@instance';
+
+  @override
+  String get noUsersFound => 'No users found';
+
+  @override
+  String get changeAvatar => 'Change avatar';
+
+  @override
+  String get removeAvatar => 'Remove avatar';
+
+  @override
+  String get avatarTooLarge => 'Avatar image exceeds 5 MB limit';
+
+  @override
+  String get photos => 'Photos';
+
+  @override
+  String get addPhotos => 'Add photos';
+
+  @override
+  String get deletePhoto => 'Delete photo';
+
+  @override
+  String get deletePhotoConfirm => 'Delete this photo from the workout?';
+
+  @override
+  String get photoLimitExceeded => 'Maximum 10 photos per workout';
+
+  @override
+  String get photoTooLarge => 'Image exceeds 10 MB limit';
+
+  @override
+  String get editComment => 'Edit comment';
+
+  @override
+  String get deleteComment => 'Delete comment';
+
+  @override
+  String get deleteCommentConfirm => 'Delete this comment?';
+
+  @override
+  String get tabOverview => 'Overview';
+
+  @override
+  String get tabAnalysis => 'Analysis';
+
+  @override
+  String get tabPhotos => 'Photos';
+
+  @override
+  String get tabComments => 'Comments';
+
+  @override
+  String get likedBy => 'Liked by';
+
+  @override
+  String get subcategoryLabel => 'Subcategory';
+
+  @override
+  String get tagsLabel => 'Tags';
+
+  @override
+  String get estimatedDurationLabel => 'Estimated duration';
+
+  @override
+  String get elevationProfile => 'Elevation profile';
+
+  @override
+  String get postsCount => 'Posts';
+
+  @override
+  String get followingCountLabel => 'Following';
+
+  @override
+  String get noFollowersYet => 'No followers yet';
+
+  @override
+  String get notFollowingAnyone => 'Not following anyone yet';
+
+  @override
+  String get noBlockedOrMuted => 'No blocked or muted accounts';
+
+  @override
+  String get mutedLabel => 'Muted';
+
+  @override
+  String get blockedLabel => 'Blocked';
+
+  @override
+  String get searchLabel => 'Search';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get noRouteSegmentsFound => 'No route segments found';
+
+  @override
+  String get workoutsTab => 'Workouts';
+
+  @override
+  String get noProfileWorkoutsFound => 'No workouts found';
+
+  @override
+  String get totalsLabel => 'Totals';
+
+  @override
+  String get personalRecordsLabel => 'Personal records';
+
+  @override
+  String get memberSinceLabel => 'Member since';
+
+  @override
+  String get remoteProfileBadge => 'Remote';
+
+  @override
+  String get approvalRequiredLabel => 'Approval required';
+
+  @override
+  String get editProfileLabel => 'Edit profile';
+
+  @override
+  String get cropAvatarTitle => 'Crop profile picture';
+
+  @override
+  String get cropAvatarHint => 'Pinch to zoom and drag to adjust';
+
+  @override
+  String get cropAndUpload => 'Upload';
 }

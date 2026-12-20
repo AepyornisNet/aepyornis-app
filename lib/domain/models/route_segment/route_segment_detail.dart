@@ -152,21 +152,40 @@ class RouteSegmentDetail {
     required this.hasLiked,
     required this.canEdit,
     required this.canDelete,
+    this.publicUuid,
     this.profileName,
+    this.profileUsername,
+    this.profileHandle,
+    this.profileAvatarUrl,
     this.notes,
     this.category,
+    this.subcategory,
+    this.tags = const [],
+    this.estimatedDuration = 0,
     this.description,
     this.difficulty,
     this.addressString,
+    this.isRemote = false,
+    this.remoteIri,
+    this.remoteUrl,
+    this.previewImageUrl,
+    this.repliesCount = 0,
     this.points = const [],
     this.stats,
   });
 
   final int id;
+  final String? publicUuid;
   final String name;
   final String? profileName;
+  final String? profileUsername;
+  final String? profileHandle;
+  final String? profileAvatarUrl;
   final String? notes;
   final String? category;
+  final String? subcategory;
+  final List<String> tags;
+  final double estimatedDuration;
   final String visibility;
   final String? description;
   final String? difficulty;
@@ -179,8 +198,13 @@ class RouteSegmentDetail {
   final double totalDown;
   final bool bidirectional;
   final bool circular;
+  final bool isRemote;
+  final String? remoteIri;
+  final String? remoteUrl;
+  final String? previewImageUrl;
   final int matchCount;
   final int likeCount;
+  final int repliesCount;
   final bool hasLiked;
   final bool canEdit;
   final bool canDelete;
@@ -190,13 +214,21 @@ class RouteSegmentDetail {
   RouteSegmentDetail copyWith({
     int? likeCount,
     bool? hasLiked,
+    int? repliesCount,
   }) {
     return RouteSegmentDetail(
       id: id,
+      publicUuid: publicUuid,
       name: name,
       profileName: profileName,
+      profileUsername: profileUsername,
+      profileHandle: profileHandle,
+      profileAvatarUrl: profileAvatarUrl,
       notes: notes,
       category: category,
+      subcategory: subcategory,
+      tags: tags,
+      estimatedDuration: estimatedDuration,
       visibility: visibility,
       description: description,
       difficulty: difficulty,
@@ -209,8 +241,13 @@ class RouteSegmentDetail {
       totalDown: totalDown,
       bidirectional: bidirectional,
       circular: circular,
+      isRemote: isRemote,
+      remoteIri: remoteIri,
+      remoteUrl: remoteUrl,
+      previewImageUrl: previewImageUrl,
       matchCount: matchCount,
       likeCount: likeCount ?? this.likeCount,
+      repliesCount: repliesCount ?? this.repliesCount,
       hasLiked: hasLiked ?? this.hasLiked,
       canEdit: canEdit,
       canDelete: canDelete,
@@ -228,13 +265,28 @@ class RouteSegmentDetail {
             .toList()
         : const <RouteSegmentPoint>[];
     final rawStats = json['stats'];
+    final rawTags = json['tags'];
+    final tags = rawTags is List
+        ? rawTags
+            .map((e) => e?.toString().trim() ?? '')
+            .where((s) => s.isNotEmpty)
+            .toList()
+        : const <String>[];
+    final isRemote = json['is_remote'] == true;
 
     return RouteSegmentDetail(
       id: (json['id'] as num?)?.toInt() ?? 0,
+      publicUuid: json['public_uuid'] as String?,
       name: (json['name'] as String?) ?? '',
       profileName: json['profile_name'] as String?,
+      profileUsername: json['profile_username'] as String?,
+      profileHandle: json['profile_handle'] as String?,
+      profileAvatarUrl: json['profile_avatar_url'] as String?,
       notes: json['notes'] as String?,
       category: json['category'] as String?,
+      subcategory: json['subcategory'] as String?,
+      tags: tags,
+      estimatedDuration: (json['estimated_duration'] as num?)?.toDouble() ?? 0,
       visibility: (json['visibility'] as String?) ?? '',
       description: json['description'] as String?,
       difficulty: json['difficulty'] as String?,
@@ -247,11 +299,18 @@ class RouteSegmentDetail {
       totalDown: (json['total_down'] as num?)?.toDouble() ?? 0,
       bidirectional: json['bidirectional'] == true,
       circular: json['circular'] == true,
+      isRemote: isRemote,
+      remoteIri: json['remote_iri'] as String?,
+      remoteUrl: json['remote_url'] as String?,
+      previewImageUrl: json['preview_image_url'] as String?,
       matchCount: (json['match_count'] as num?)?.toInt() ?? 0,
       likeCount: (json['like_count'] as num?)?.toInt() ?? 0,
+      repliesCount:
+          ((json['replies_count'] ?? json['reply_count']) as num?)?.toInt() ??
+              0,
       hasLiked: json['has_liked'] == true,
-      canEdit: json['can_edit'] != false,
-      canDelete: json['can_delete'] != false,
+      canEdit: !isRemote && json['can_edit'] == true,
+      canDelete: !isRemote && json['can_delete'] == true,
       points: points,
       stats: rawStats is Map<String, dynamic>
           ? RouteSegmentStats.fromJson(rawStats)

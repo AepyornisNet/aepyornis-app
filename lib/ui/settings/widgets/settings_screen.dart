@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
+import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/settings/view_models/settings_viewmodel.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -56,6 +57,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
         children: [
+          ListenableBuilder(
+            listenable: widget.viewModel,
+            builder: (context, _) {
+              final user = widget.viewModel.currentUser;
+              if (user == null) return const SizedBox.shrink();
+              final name = widget.viewModel.displayName;
+              final handle = widget.viewModel.fullHandle;
+              final subtitle = handle.isNotEmpty
+                  ? handle
+                  : (user.email ?? l10n.profileSettingsSubtitle);
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 16.0),
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 16.0,
+                      vertical: 8.0,
+                    ),
+                    leading: UserAvatar(
+                      displayName: name,
+                      imageUrl: widget.viewModel.resolvedAvatarUrl,
+                      headers: widget.viewModel.avatarHeaders,
+                      radius: 26,
+                    ),
+                    title: Text(
+                      name,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    subtitle: Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push(Routes.settingsProfile),
+                  ),
+                ),
+              );
+            },
+          ),
           _buildSectionHeader(context, l10n.sectionIntegrations),
           const SizedBox(height: 6),
           Card(

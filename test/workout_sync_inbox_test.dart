@@ -91,6 +91,7 @@ class _FakeWorkoutRepository implements WorkoutRepository {
     int limit = 10,
     int offset = 0,
     String scope = 'following',
+    String? handle,
   }) async =>
       const Success([]);
 
@@ -144,6 +145,9 @@ class _FakeAuthRepository extends AuthRepository {
 
   @override
   Future<Result<String>> refreshWorkouts() async => const Success('ok');
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _FakeMeasurementRepository implements MeasurementRepository {

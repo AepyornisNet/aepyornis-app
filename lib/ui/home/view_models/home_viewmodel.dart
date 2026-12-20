@@ -39,6 +39,9 @@ class HomeViewModel extends ChangeNotifier {
 
   Map<String, String> get authHeaders => _apiClient.authHeaders;
 
+  Map<String, String>? headersForUrl(String? url) =>
+      _apiClient.headersForUrl(url);
+
   bool isOwnWorkout(Workout workout) {
     final current = _authRepository.currentUser;
     if (current == null) return false;
@@ -208,7 +211,9 @@ class HomeViewModel extends ChangeNotifier {
     _likingState[id] = true;
     notifyListeners();
 
-    final result = await _workoutRepository.likeWorkout(id);
+    final result = workout.likedByMe
+        ? await _workoutRepository.unlikeWorkout(id)
+        : await _workoutRepository.likeWorkout(id);
 
     result.fold(
       (res) {
@@ -286,6 +291,64 @@ class HomeViewModel extends ChangeNotifier {
     _replyingState[workoutId] = false;
     notifyListeners();
     return success;
+  }
+
+  bool canEditReply(WorkoutReply reply) {
+    final currentId = _authRepository.currentUser?.id;
+    if (currentId == null) return false;
+    return reply.userId == currentId || reply.user?.isOwn == true;
+  }
+
+  bool canDeleteReply(Workout workout, WorkoutReply reply) {
+    if (canEditReply(reply)) return true;
+    if (isOwnWorkout(workout)) return true;
+    return _authRepository.currentUser?.admin ?? false;
+  }
+
+  Future<bool> updateReply(int workoutId, int replyId, String content) async {
+    if (content.trim().isEmpty) return false;
+    final res = await _workoutRepository.updateReply(
+        workoutId, replyId, content.trim());
+    var ok = false;
+    res.fold(
+      (updated) {
+        final list = _workoutReplies[workoutId];
+        if (list != null) {
+          final idx = list.indexWhere((r) => r.id == replyId);
+          if (idx >= 0) {
+            _workoutReplies[workoutId] = List.of(list)..[idx] = updated;
+          }
+        }
+        ok = true;
+      },
+      (_) {},
+    );
+    notifyListeners();
+    return ok;
+  }
+
+  Future<bool> deleteReply(int workoutId, int replyId) async {
+    final res = await _workoutRepository.deleteReply(workoutId, replyId);
+    var ok = false;
+    res.fold(
+      (_) {
+        final list = _workoutReplies[workoutId];
+        if (list != null) {
+          _workoutReplies[workoutId] =
+              list.where((r) => r.id != replyId).toList();
+        }
+        final idx = _workouts.indexWhere((w) => w.id == workoutId);
+        if (idx >= 0 && _workouts[idx].repliesCount > 0) {
+          _workouts[idx] = _workouts[idx].copyWith(
+            repliesCount: _workouts[idx].repliesCount - 1,
+          );
+        }
+        ok = true;
+      },
+      (_) {},
+    );
+    notifyListeners();
+    return ok;
   }
 
   Future<void> requestPermissions() async {

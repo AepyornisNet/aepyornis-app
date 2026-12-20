@@ -1,17 +1,21 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
+import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/workout/detail/view_models/workout_detail_viewmodel.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_climbs_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_chart.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_data.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_map.dart';
+import 'package:aepyornis_app/ui/workout/detail/widgets/workout_photos_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_records_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_route_segments_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_zone_distribution_widget.dart';
+import 'package:aepyornis_app/ui/workout/shared/workout_comments_widget.dart';
 
 extension WorkoutGeoInfo on Workout {
   bool get hasGeoInfo {
@@ -37,253 +41,396 @@ class WorkoutDetailScreen extends StatefulWidget {
 }
 
 class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+  Future<void> _openRemoteUrl(String url) async {
+    final uri = Uri.tryParse(url);
+    if (uri != null) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n?.workoutDetail ?? 'Workout Detail'),
-        elevation: 0,
-        actions: [
-          ListenableBuilder(
-            listenable: widget.viewModel.loadWorkout,
-            builder: (context, child) {
-              final workout = widget.viewModel.workout;
-              if (workout == null || !widget.viewModel.isCurrentOwner) {
-                return const SizedBox.shrink();
-              }
-
-              return Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (workout.locked)
-                    IconButton(
-                      icon: const Icon(Icons.lock_rounded, size: 20),
-                      tooltip: 'Locked',
-                      onPressed: () => _toggleLock(context),
-                    ),
-                  PopupMenuButton<String>(
-                    icon: const Icon(Icons.more_vert),
-                    onSelected: (value) =>
-                        _handleAction(context, value, workout),
-                    itemBuilder: (context) => [
-                      const PopupMenuItem(
-                        value: 'edit',
-                        child: Row(
-                          children: [
-                            Icon(Icons.edit_rounded, size: 20),
-                            SizedBox(width: 12),
-                            Text('Edit'),
-                          ],
-                        ),
-                      ),
-                      if (workout.hasFile)
-                        const PopupMenuItem(
-                          value: 'refresh',
-                          child: Row(
-                            children: [
-                              Icon(Icons.refresh_rounded, size: 20),
-                              SizedBox(width: 12),
-                              Text('Refresh'),
-                            ],
-                          ),
-                        ),
-                      PopupMenuItem(
-                        value: 'toggleLock',
-                        child: Row(
-                          children: [
-                            Icon(
-                              workout.locked
-                                  ? Icons.lock_open_rounded
-                                  : Icons.lock_rounded,
-                              size: 20,
-                            ),
-                            const SizedBox(width: 12),
-                            Text(workout.locked ? 'Unlock' : 'Lock'),
-                          ],
-                        ),
-                      ),
-                      const PopupMenuDivider(),
-                      const PopupMenuItem(
-                        value: 'delete',
-                        child: Row(
-                          children: [
-                            Icon(Icons.delete_outline_rounded,
-                                size: 20, color: Colors.red),
-                            SizedBox(width: 12),
-                            Text('Delete', style: TextStyle(color: Colors.red)),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              );
-            },
+  void _openFullScreenMap(Workout workout) {
+    Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (context) => Scaffold(
+          appBar: AppBar(title: Text(workout.name)),
+          body: WorkoutDetailMap(
+            workout: workout,
+            mapPadding: const EdgeInsets.all(32),
           ),
-        ],
-      ),
-      body: ListenableBuilder(
-        listenable: widget.viewModel.loadWorkout,
-        builder: (context, child) {
-          final workout = widget.viewModel.workout;
-          if (workout == null) {
-            return const Center(
-              child: CircularProgressIndicator(),
-            );
-          }
-
-          final showMap = workout.hasGeoInfo;
-
-          if (showMap) {
-            return _buildLocationLayout(context, workout);
-          } else {
-            return _buildNonLocationLayout(context, workout);
-          }
-        },
+        ),
       ),
     );
   }
 
-  Widget _buildLocationLayout(BuildContext context, Workout workout) {
-    final details = workout.data?.details;
-    final hasPoints = details != null && details.points.isNotEmpty;
-
-    final mediaQuery = MediaQuery.of(context);
-    const initialSheetSize = 0.45;
-    final bottomSheetHeight = mediaQuery.size.height * initialSheetSize;
-
-    final mapPadding = EdgeInsets.only(
-      top: 40,
-      left: 32,
-      right: 32,
-      bottom: bottomSheetHeight + 24,
-    );
-
-    return Stack(
-      children: [
-        // Full screen map with custom bottom padding so route is fully framed above sheet
-        Positioned.fill(
-          child: WorkoutDetailMap(
-            workout: workout,
-            mapPadding: mapPadding,
-          ),
-        ),
-
-        // Bottom sheet for workout details overlaying the map
-        DraggableScrollableSheet(
-          initialChildSize: initialSheetSize,
-          minChildSize: 0.25,
-          maxChildSize: 0.95,
-          builder: (context, scrollController) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.surface,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(24),
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.15),
-                    blurRadius: 12,
-                    offset: const Offset(0, -4),
-                  ),
-                ],
-              ),
-              child: ListView(
-                controller: scrollController,
-                padding: const EdgeInsets.only(top: 12, bottom: 32),
-                children: [
-                  // Drag indicator handle
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.withValues(alpha: 0.4),
-                        borderRadius: BorderRadius.circular(3),
+  Future<void> _showLikesSheet() async {
+    final l10n = AppLocalizations.of(context);
+    widget.viewModel.loadLikes();
+    await showModalBottomSheet<void>(
+      context: context,
+      builder: (context) {
+        return ListenableBuilder(
+          listenable: widget.viewModel,
+          builder: (context, _) {
+            final likes = widget.viewModel.likes;
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n?.likedBy ?? 'Liked by',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                    ),
+                    const SizedBox(height: 12),
+                    if (widget.viewModel.isLoadingLikes)
+                      const Padding(
+                        padding: EdgeInsets.all(24),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    else if (likes.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Text(l10n?.noActivitiesFound ?? 'None yet'),
+                      )
+                    else
+                      Flexible(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: likes.length,
+                          itemBuilder: (context, index) {
+                            final like = likes[index];
+                            final name = like.user?.name.isNotEmpty == true
+                                ? like.user!.name
+                                : (like.actorName ??
+                                    like.user?.username ??
+                                    'User');
+                            final handle = like.user?.handle.isNotEmpty == true
+                                ? like.user!.handle
+                                : (like.user?.username ?? '');
+                            final avatarUrl = widget.viewModel.resolveUrl(
+                              like.avatarUrl ?? like.user?.iconUrl,
+                            );
+                            return ListTile(
+                              leading: UserAvatar(
+                                displayName: name,
+                                imageUrl: avatarUrl,
+                                headers:
+                                    widget.viewModel.headersForUrl(avatarUrl),
+                                isExternal: like.user?.isExternal ?? false,
+                              ),
+                              title: Text(name),
+                              subtitle: handle.isNotEmpty ? Text(handle) : null,
+                              onTap: handle.isNotEmpty
+                                  ? () {
+                                      Navigator.of(context).pop();
+                                      context.push(Routes.userProfile(handle));
+                                    }
+                                  : null,
+                            );
+                          },
+                        ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Header section
-                  _WorkoutHeader(workout: workout),
-
-                  // Summary stats & breakdown details
-                  WorkoutDetailData(workout),
-
-                  // Time Series Chart (if available)
-                  if (hasPoints) ...[
-                    WorkoutDetailChart(
-                      workoutDetails: details,
-                      workoutType: workout.type.value,
-                    ),
-                    WorkoutZoneDistributionWidget(
-                      workoutDetails: details,
-                      maxHeartRate: workout.maxHeartRate,
-                      maxPower: workout.maxPower,
-                    ),
-                    WorkoutClimbsWidget(
-                      workout: workout,
-                      workoutDetails: details,
-                    ),
-                    WorkoutRecordsWidget(
-                      workout: workout,
-                      workoutDetails: details,
-                    ),
-                    WorkoutRouteSegmentsWidget(workout: workout),
                   ],
-                ],
+                ),
               ),
             );
           },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final vm = widget.viewModel;
+
+    return ListenableBuilder(
+      listenable: Listenable.merge([vm, vm.loadWorkout]),
+      builder: (context, _) {
+        final workout = vm.workout;
+        final isOwner = vm.isCurrentOwner;
+
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(l10n?.workoutDetail ?? 'Workout Detail'),
+            elevation: 0,
+            actions: [
+              if (workout != null &&
+                  workout.isRemote &&
+                  workout.remoteUrl != null &&
+                  workout.remoteUrl!.isNotEmpty)
+                IconButton(
+                  icon: const Icon(Icons.open_in_new_rounded),
+                  tooltip: l10n?.openOnRemoteServer ?? 'Open on remote server',
+                  onPressed: () => _openRemoteUrl(workout.remoteUrl!),
+                ),
+              if (workout != null && isOwner && !workout.isRemote) ...[
+                if (workout.locked)
+                  IconButton(
+                    icon: const Icon(Icons.lock_rounded, size: 20),
+                    tooltip: 'Locked',
+                    onPressed: () => _toggleLock(context),
+                  ),
+                PopupMenuButton<String>(
+                  icon: const Icon(Icons.more_vert),
+                  onSelected: (value) => _handleAction(context, value, workout),
+                  itemBuilder: (context) => [
+                    const PopupMenuItem(
+                      value: 'edit',
+                      child: Row(
+                        children: [
+                          Icon(Icons.edit_rounded, size: 20),
+                          SizedBox(width: 12),
+                          Text('Edit'),
+                        ],
+                      ),
+                    ),
+                    if (workout.hasFile)
+                      const PopupMenuItem(
+                        value: 'refresh',
+                        child: Row(
+                          children: [
+                            Icon(Icons.refresh_rounded, size: 20),
+                            SizedBox(width: 12),
+                            Text('Refresh'),
+                          ],
+                        ),
+                      ),
+                    if (vm.canRepublish)
+                      PopupMenuItem(
+                        value: 'republish',
+                        child: Row(
+                          children: [
+                            const Icon(Icons.public_rounded, size: 20),
+                            const SizedBox(width: 12),
+                            Text(
+                              l10n?.republishToActivityPub ??
+                                  'Republish to ActivityPub',
+                            ),
+                          ],
+                        ),
+                      ),
+                    PopupMenuItem(
+                      value: 'toggleLock',
+                      child: Row(
+                        children: [
+                          Icon(
+                            workout.locked
+                                ? Icons.lock_open_rounded
+                                : Icons.lock_rounded,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 12),
+                          Text(workout.locked ? 'Unlock' : 'Lock'),
+                        ],
+                      ),
+                    ),
+                    const PopupMenuDivider(),
+                    const PopupMenuItem(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete_outline_rounded,
+                              size: 20, color: Colors.red),
+                          SizedBox(width: 12),
+                          Text('Delete', style: TextStyle(color: Colors.red)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+          body: workout == null
+              ? const Center(child: CircularProgressIndicator())
+              : _buildTabbedBody(context, workout, l10n),
+        );
+      },
+    );
+  }
+
+  Widget _buildTabbedBody(
+    BuildContext context,
+    Workout workout,
+    AppLocalizations? l10n,
+  ) {
+    final vm = widget.viewModel;
+    final details = workout.data?.details;
+    final hasPoints = details != null && details.points.isNotEmpty;
+    final photos = workout.photoAttachments;
+    final showPhotosTab =
+        photos.isNotEmpty || (vm.isCurrentOwner && !workout.isRemote);
+    final showMap = workout.hasGeoInfo;
+
+    final tabs = <Tab>[
+      Tab(text: l10n?.tabOverview ?? 'Overview'),
+      if (hasPoints) Tab(text: l10n?.tabAnalysis ?? 'Analysis'),
+      if (showPhotosTab)
+        Tab(
+          text: photos.isNotEmpty
+              ? '${l10n?.tabPhotos ?? 'Photos'} (${photos.length})'
+              : (l10n?.tabPhotos ?? 'Photos'),
+        ),
+      Tab(
+        text: workout.repliesCount > 0
+            ? '${l10n?.tabComments ?? 'Comments'} (${workout.repliesCount})'
+            : (l10n?.tabComments ?? 'Comments'),
+      ),
+    ];
+
+    final tabViews = <Widget>[
+      _buildOverviewTab(context, workout, hasPoints),
+      if (hasPoints) _buildAnalysisTab(workout),
+      if (showPhotosTab)
+        SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 32),
+          child: WorkoutPhotosWidget(
+            photos: photos,
+            canEdit: vm.isCurrentOwner && !workout.isRemote,
+            isUploading: vm.isUploadingPhotos,
+            deletingIds: vm.deletingAttachmentIds,
+            resolveUrl: vm.resolveUrl,
+            headersForUrl: vm.headersForUrl,
+            onUploadPhotos: (files) async {
+              final res = await vm.uploadPhotos(files);
+              if (res.isError() && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content:
+                        Text('${res.exceptionOrNull() ?? "Upload failed"}'),
+                    backgroundColor: Theme.of(context).colorScheme.error,
+                  ),
+                );
+              }
+            },
+            onDeletePhoto: vm.deletePhoto,
+          ),
+        ),
+      _buildCommentsTab(context, workout),
+    ];
+
+    return DefaultTabController(
+      length: tabs.length,
+      child: NestedScrollView(
+        headerSliverBuilder: (context, innerBoxIsScrolled) => [
+          if (showMap)
+            SliverToBoxAdapter(
+              child: SizedBox(
+                height: 240,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    WorkoutDetailMap(
+                      workout: workout,
+                      mapPadding: const EdgeInsets.all(24),
+                      interactive: false,
+                    ),
+                    Positioned(
+                      right: 12,
+                      bottom: 12,
+                      child: FloatingActionButton.small(
+                        heroTag: 'expand_workout_map_${workout.id}',
+                        onPressed: () => _openFullScreenMap(workout),
+                        child: const Icon(Icons.fullscreen_rounded),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 12),
+                _WorkoutHeader(
+                  workout: workout,
+                  viewModel: vm,
+                  onShowLikes: _showLikesSheet,
+                ),
+              ],
+            ),
+          ),
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: _SliverTabBarDelegate(
+              TabBar(
+                isScrollable: true,
+                tabs: tabs,
+              ),
+            ),
+          ),
+        ],
+        body: TabBarView(children: tabViews),
+      ),
+    );
+  }
+
+  Widget _buildOverviewTab(
+    BuildContext context,
+    Workout workout,
+    bool hasPoints,
+  ) {
+    return ListView(
+      padding: const EdgeInsets.only(top: 12, bottom: 32),
+      children: [
+        WorkoutDetailData(workout),
+        if (hasPoints) WorkoutRouteSegmentsWidget(workout: workout),
+      ],
+    );
+  }
+
+  Widget _buildAnalysisTab(Workout workout) {
+    final details = workout.data!.details!;
+    return ListView(
+      padding: const EdgeInsets.only(top: 12, bottom: 32),
+      children: [
+        WorkoutDetailChart(
+          workoutDetails: details,
+          workoutType: workout.type.value,
+        ),
+        WorkoutZoneDistributionWidget(
+          workoutDetails: details,
+          maxHeartRate: workout.maxHeartRate,
+          maxPower: workout.maxPower,
+        ),
+        WorkoutClimbsWidget(
+          workout: workout,
+          workoutDetails: details,
+        ),
+        WorkoutRecordsWidget(
+          workout: workout,
+          workoutDetails: details,
         ),
       ],
     );
   }
 
-  Widget _buildNonLocationLayout(BuildContext context, Workout workout) {
-    final details = workout.data?.details;
-    final hasPoints = details != null && details.points.isNotEmpty;
-
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Header section
-            _WorkoutHeader(workout: workout),
-            const SizedBox(height: 12),
-
-            // Summary stats & breakdown details
-            WorkoutDetailData(workout),
-
-            // Time series charts & analytical components if available
-            if (hasPoints) ...[
-              WorkoutDetailChart(
-                workoutDetails: details,
-                workoutType: workout.type.value,
-              ),
-              WorkoutZoneDistributionWidget(
-                workoutDetails: details,
-                maxHeartRate: workout.maxHeartRate,
-                maxPower: workout.maxPower,
-              ),
-              WorkoutClimbsWidget(
-                workout: workout,
-                workoutDetails: details,
-              ),
-              WorkoutRecordsWidget(
-                workout: workout,
-                workoutDetails: details,
-              ),
-            ],
-          ],
+  Widget _buildCommentsTab(BuildContext context, Workout workout) {
+    final vm = widget.viewModel;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        WorkoutCommentsWidget(
+          replies: vm.replies,
+          isLoading: vm.isLoadingReplies,
+          isSubmitting: vm.isSubmittingReply,
+          resolveUrl: vm.resolveUrl,
+          headersForUrl: vm.headersForUrl,
+          canEditReply: vm.canEditReply,
+          canDeleteReply: vm.canDeleteReply,
+          onSubmit: vm.createReply,
+          onEditReply: vm.updateReply,
+          onDeleteReply: vm.deleteReply,
         ),
-      ),
+      ],
     );
   }
 
@@ -302,6 +449,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
 
   Future<void> _handleAction(
       BuildContext context, String action, Workout workout) async {
+    final l10n = AppLocalizations.of(context);
     switch (action) {
       case 'edit':
         if (workout.id != null) {
@@ -310,6 +458,29 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
         break;
       case 'toggleLock':
         await _toggleLock(context);
+        break;
+      case 'republish':
+        final res = await widget.viewModel.republishToActivityPub();
+        if (res.isSuccess() && context.mounted) {
+          final msg = res.getOrNull();
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                (msg != null && msg.isNotEmpty)
+                    ? msg
+                    : (l10n?.workoutRepublished ??
+                        'Workout republished to ActivityPub'),
+              ),
+            ),
+          );
+        } else if (res.isError() && context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('${res.exceptionOrNull()}'),
+              backgroundColor: Theme.of(context).colorScheme.error,
+            ),
+          );
+        }
         break;
       case 'refresh':
         final res = await widget.viewModel.refreshWorkout();
@@ -372,65 +543,198 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
   }
 }
 
+class _SliverTabBarDelegate extends SliverPersistentHeaderDelegate {
+  _SliverTabBarDelegate(this._tabBar);
+
+  final TabBar _tabBar;
+
+  @override
+  double get minExtent => _tabBar.preferredSize.height;
+
+  @override
+  double get maxExtent => _tabBar.preferredSize.height;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return Material(
+      color: Theme.of(context).colorScheme.surface,
+      elevation: overlapsContent ? 1 : 0,
+      child: _tabBar,
+    );
+  }
+
+  @override
+  bool shouldRebuild(_SliverTabBarDelegate oldDelegate) =>
+      _tabBar != oldDelegate._tabBar;
+}
+
 class _WorkoutHeader extends StatelessWidget {
-  const _WorkoutHeader({required this.workout});
+  const _WorkoutHeader({
+    required this.workout,
+    required this.viewModel,
+    required this.onShowLikes,
+  });
 
   final Workout workout;
+  final WorkoutDetailViewModel viewModel;
+  final VoidCallback onShowLikes;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
     final dateStr = DateFormat.yMMMMd().format(workout.date.toLocal());
     final timeStr = DateFormat.jm().format(workout.date.toLocal());
+    final user = workout.user;
+    final authorName = (user?.name.trim().isNotEmpty == true)
+        ? user!.name.trim()
+        : (user?.username ?? '');
+    final handle = (user?.handle.trim().isNotEmpty == true)
+        ? user!.handle.trim()
+        : (user?.username ?? '');
+    final avatarUrl = viewModel.resolveUrl(user?.iconUrl);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Activity Type Icon Badge
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primaryContainer,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              workout.type.icon,
-              size: 28,
-              color: theme.colorScheme.onPrimaryContainer,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  workout.name,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Row(
+          if (authorName.isNotEmpty) ...[
+            InkWell(
+              onTap: handle.isNotEmpty
+                  ? () => context.push(Routes.userProfile(handle))
+                  : null,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
                   children: [
-                    Icon(
-                      Icons.calendar_today,
-                      size: 14,
-                      color: Colors.grey.shade600,
+                    UserAvatar(
+                      displayName: authorName,
+                      imageUrl: avatarUrl,
+                      headers: viewModel.headersForUrl(avatarUrl),
+                      radius: 16,
+                      isExternal:
+                          workout.isRemote || (user?.isExternal ?? false),
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            authorName,
+                            style: theme.textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          if (handle.isNotEmpty)
+                            Text(
+                              handle,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                        ],
+                      ),
+                    ),
+                    if (workout.isRemote)
+                      Chip(
+                        avatar: const Icon(Icons.public, size: 14),
+                        label: Text(l10n?.remoteContentBadge ?? 'Remote'),
+                        visualDensity: VisualDensity.compact,
+                      )
+                    else if (workout.activityPubPublished)
+                      const Padding(
+                        padding: EdgeInsets.only(left: 6),
+                        child: Icon(Icons.public, size: 16),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: colorScheme.primaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  workout.type.icon,
+                  size: 24,
+                  color: colorScheme.onPrimaryContainer,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      '$dateStr - $timeStr',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey.shade700,
+                      workout.name,
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '$dateStr • $timeStr',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              if (!viewModel.isCurrentOwner)
+                IconButton(
+                  icon: Icon(
+                    workout.likedByMe ? Icons.favorite : Icons.favorite_border,
+                    color: workout.likedByMe ? Colors.red : null,
+                  ),
+                  onPressed:
+                      viewModel.isTogglingLike ? null : viewModel.toggleLike,
+                  tooltip: l10n?.like ?? 'Like',
+                ),
+              InkWell(
+                onTap: workout.likesCount > 0 ? onShowLikes : null,
+                borderRadius: BorderRadius.circular(8),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 4,
+                  ),
+                  child: Text(
+                    l10n?.likesAndComments(
+                            workout.likesCount, workout.repliesCount) ??
+                        '${workout.likesCount} likes • ${workout.repliesCount} comments',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

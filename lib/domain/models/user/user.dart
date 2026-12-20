@@ -20,6 +20,29 @@ abstract class User with _$User {
     /* Whether ActivityPub is enabled for this account */
     @JsonKey(name: 'activity_pub') @Default(false) bool activityPub,
 
+    /* Whether new ActivityPub followers require manual approval */
+    @JsonKey(name: 'manually_approves_followers')
+    @Default(false)
+    bool manuallyApprovesFollowers,
+
+    /* User bio / ActivityPub summary */
+    @Default("") String bio,
+
+    /* Local ActivityPub actor IRI */
+    @JsonKey(name: 'actor_iri') String? actorIri,
+
+    /* Whether ActivityPub keys are generated */
+    @JsonKey(name: 'has_ap_keys') @Default(false) bool hasApKeys,
+
+    /* SHA-256 fingerprint of the ActivityPub public key */
+    @JsonKey(name: 'public_key_fingerprint') String? publicKeyFingerprint,
+
+    /* Whether the user has a local password configured */
+    @JsonKey(name: 'has_password') @Default(true) bool hasPassword,
+
+    /* Total workouts count */
+    @JsonKey(name: 'workouts_count') @Default(0) int workoutsCount,
+
     /* Which version of the app the user has last seen and acknowledged */
     @Default("") String lastVersion,
 

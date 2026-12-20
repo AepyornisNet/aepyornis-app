@@ -32,6 +32,10 @@ import 'package:aepyornis_app/ui/settings/widgets/health_workouts_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/privacy_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/profile_settings_screen.dart';
 import 'package:aepyornis_app/ui/settings/widgets/settings_screen.dart';
+import 'package:aepyornis_app/ui/social/view_models/user_profile_viewmodel.dart';
+import 'package:aepyornis_app/ui/social/view_models/user_search_viewmodel.dart';
+import 'package:aepyornis_app/ui/social/widgets/user_profile_screen.dart';
+import 'package:aepyornis_app/ui/social/widgets/user_search_screen.dart';
 import 'package:aepyornis_app/ui/statistic/overview/view_models/statistic_overview_viewmodel.dart';
 import 'package:aepyornis_app/ui/statistic/overview/widgets/statistic_overview_screen.dart';
 import 'package:aepyornis_app/ui/statistic/records_ranking/view_models/record_ranking_viewmodel.dart';
@@ -68,7 +72,7 @@ GoRouter createRouter(AuthRepository authRepository) {
         path: Routes.notifications,
         parentNavigatorKey: _rootNavigatorKey,
         pageBuilder: (context, state) => MaterialPage(
-          key: ValueKey(state.uri.toString()),
+          key: state.pageKey,
           child: NotificationScreen(
             viewModel: NotificationViewModel(
               notificationRepository: context.read(),
@@ -96,6 +100,33 @@ GoRouter createRouter(AuthRepository authRepository) {
             viewModel: FollowersViewModel(
               authRepository: context.read(),
               apiClient: context.read(),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.userSearch,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          return UserSearchScreen(
+            viewModel: UserSearchViewModel(
+              apiClient: context.read(),
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        path: Routes.userProfileBase,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          final handle = state.uri.queryParameters['handle'] ?? '';
+          return UserProfileScreen(
+            viewModel: UserProfileViewModel(
+              apiClient: context.read(),
+              workoutRepository: context.read(),
+              statisticsRepository: context.read(),
+              authRepository: context.read(),
+              handle: handle,
             ),
           );
         },
@@ -136,7 +167,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                   path: Routes.workoutCreateRelative,
                   parentNavigatorKey: _rootNavigatorKey,
                   pageBuilder: (context, state) => MaterialPage(
-                    key: ValueKey(state.uri.toString()),
+                    key: state.pageKey,
                     child: WorkoutCreateScreen(
                       viewModel: WorkoutCreateViewModel(
                         workoutRepository: context.read(),
@@ -154,12 +185,13 @@ GoRouter createRouter(AuthRepository authRepository) {
                     final workoutDetailViewModel = WorkoutDetailViewModel(
                       workoutRepository: context.read(),
                       authRepository: context.read(),
+                      apiClient: context.read(),
                     );
 
                     workoutDetailViewModel.loadWorkout.run(id);
 
                     return MaterialPage(
-                      key: ValueKey(state.uri.toString()),
+                      key: state.pageKey,
                       child: WorkoutDetailScreen(
                         viewModel: workoutDetailViewModel,
                       ),
@@ -178,7 +210,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                         );
                         vm.loadWorkoutForEdit(id);
                         return MaterialPage(
-                          key: ValueKey(state.uri.toString()),
+                          key: state.pageKey,
                           child: WorkoutCreateScreen(viewModel: vm),
                         );
                       },
@@ -230,6 +262,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return ProfileSettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },
@@ -240,6 +273,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return PrivacySettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },
@@ -261,6 +295,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return ActionsSettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },
@@ -316,6 +351,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                       viewModel: RouteSegmentDetailViewModel(
                         apiClient: context.read(),
                         segmentId: id,
+                        authRepository: context.read(),
                       ),
                     );
                   },
@@ -412,6 +448,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return ProfileSettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },
@@ -422,6 +459,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return PrivacySettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },
@@ -443,6 +481,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     return ActionsSettingsScreen(
                       viewModel: ProfileSettingsViewModel(
                         authRepository: context.read(),
+                        apiClient: context.read(),
                       ),
                     );
                   },

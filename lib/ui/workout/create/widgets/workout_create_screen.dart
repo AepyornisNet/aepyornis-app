@@ -283,6 +283,9 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
               enabled: !vm.isLoading,
               onChanged: vm.setFileNotes,
             ),
+            const SizedBox(height: 16),
+
+            _buildOptionalPhotosSection(context, vm, l10n),
             const SizedBox(height: 24),
 
             // Submit Button
@@ -673,6 +676,9 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
                   enabled: !vm.isLoading,
                   onChanged: vm.setManualNotes,
                 ),
+                const SizedBox(height: 16),
+
+                _buildOptionalPhotosSection(context, vm, l10n),
                 const SizedBox(height: 24),
 
                 // Save Button
@@ -708,6 +714,46 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildOptionalPhotosSection(
+    BuildContext context,
+    WorkoutCreateViewModel vm,
+    AppLocalizations l10n,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              '${l10n.photos} (${vm.selectedPhotos.length}/${WorkoutCreateViewModel.maxPhotos})',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const Spacer(),
+            OutlinedButton.icon(
+              onPressed: vm.isLoading ? null : vm.pickPhotos,
+              icon: const Icon(Icons.add_a_photo_outlined, size: 18),
+              label: Text(l10n.addPhotos),
+            ),
+          ],
+        ),
+        if (vm.selectedPhotos.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: vm.selectedPhotos.asMap().entries.map((entry) {
+              return Chip(
+                label: Text(entry.value.name),
+                onDeleted:
+                    vm.isLoading ? null : () => vm.removePhoto(entry.key),
+              );
+            }).toList(),
+          ),
+        ],
+      ],
     );
   }
 }

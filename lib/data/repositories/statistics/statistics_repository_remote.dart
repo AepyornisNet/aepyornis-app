@@ -2,6 +2,7 @@ import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/statistics/statistics_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
+import 'package:aepyornis_app/domain/models/statistics/totals.dart';
 
 class StatisticsRepositoryRemote implements StatisticsRepository {
   StatisticsRepositoryRemote({
@@ -16,6 +17,13 @@ class StatisticsRepositoryRemote implements StatisticsRepository {
     String? per,
   }) {
     return _apiClient.getStatistics(since: since, per: per);
+  }
+
+  @override
+  Future<Result<List<Totals>>> getTotals({
+    String? handle,
+  }) {
+    return _apiClient.getTotals(handle: handle);
   }
 
   @override

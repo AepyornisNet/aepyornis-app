@@ -8,6 +8,7 @@ class RouteSegmentFilterParams {
     this.bidirectional,
     this.circular,
     this.owner,
+    this.handle,
   });
 
   final String? q;
@@ -16,6 +17,7 @@ class RouteSegmentFilterParams {
   final bool? bidirectional;
   final bool? circular;
   final String? owner; // 'all' | 'mine'
+  final String? handle;
 
   bool get hasActiveFilters =>
       (q != null && q!.trim().isNotEmpty) ||
@@ -23,7 +25,8 @@ class RouteSegmentFilterParams {
       (difficulty != null && difficulty!.isNotEmpty) ||
       bidirectional == true ||
       circular == true ||
-      owner == 'mine';
+      owner == 'mine' ||
+      (handle != null && handle!.trim().isNotEmpty);
 
   Map<String, String> toQueryParameters() {
     final params = <String, String>{};
@@ -37,6 +40,9 @@ class RouteSegmentFilterParams {
     if (bidirectional == true) params['bidirectional'] = 'true';
     if (circular == true) params['circular'] = 'true';
     if (owner != null && owner!.isNotEmpty) params['owner'] = owner!;
+    if (handle != null && handle!.trim().isNotEmpty) {
+      params['handle'] = handle!.trim();
+    }
     return params;
   }
 }

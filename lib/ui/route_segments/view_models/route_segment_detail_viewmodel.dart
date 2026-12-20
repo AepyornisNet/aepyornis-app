@@ -1,14 +1,18 @@
 import 'package:command_it/command_it.dart';
 import 'package:flutter/foundation.dart';
 import 'package:result_dart/result_dart.dart';
+import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
 import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.dart';
+import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 
 class RouteSegmentDetailViewModel extends ChangeNotifier {
   RouteSegmentDetailViewModel({
     required ApiClient apiClient,
     required this.segmentId,
-  }) : _apiClient = apiClient {
+    AuthRepository? authRepository,
+  })  : _apiClient = apiClient,
+        _authRepository = authRepository {
     loadSegment = Command.createAsyncNoParam(_loadSegment, initialValue: null);
     toggleLike = Command.createAsyncNoParam(_toggleLike, initialValue: null);
     downloadGpx = Command.createAsyncNoParam(_downloadGpx, initialValue: null);
@@ -21,7 +25,19 @@ class RouteSegmentDetailViewModel extends ChangeNotifier {
   }
 
   final ApiClient _apiClient;
+  final AuthRepository? _authRepository;
   final int segmentId;
+
+  String? resolveUrl(String? path) => _apiClient.resolveUrl(path);
+  Map<String, String>? headersForUrl(String? url) =>
+      _apiClient.headersForUrl(url);
+
+  bool get canDeleteReplies {
+    final seg = segment;
+    if (seg == null) return false;
+    if (seg.canEdit) return true;
+    return _authRepository?.currentUser?.admin ?? false;
+  }
 
   late Command<void, Result<RouteSegmentDetail>?> loadSegment;
   late Command<void, Result<void>?> toggleLike;
@@ -33,10 +49,13 @@ class RouteSegmentDetailViewModel extends ChangeNotifier {
 
   RouteSegmentDetail? segment;
   List<RouteSegmentMatch> matches = [];
+  List<WorkoutReply> replies = [];
   String matchesSort = 'best';
   bool isLoading = true;
   bool isLoadingMatches = false;
   bool isLoadingMoreMatches = false;
+  bool isLoadingReplies = false;
+  bool isSubmittingReply = false;
   int _matchesPage = 1;
   int _matchesTotalPages = 1;
   bool get hasMoreMatches => _matchesPage < _matchesTotalPages;
@@ -61,10 +80,68 @@ class RouteSegmentDetailViewModel extends ChangeNotifier {
     notifyListeners();
 
     if (res.isSuccess()) {
-      await loadMatches(sort: matchesSort);
+      await Future.wait([
+        loadMatches(sort: matchesSort),
+        loadReplies(),
+      ]);
     }
 
     return res;
+  }
+
+  Future<void> loadReplies() async {
+    isLoadingReplies = true;
+    notifyListeners();
+    final res = await _apiClient.getRouteSegmentReplies(segmentId);
+    res.fold(
+      (page) => replies = page.items,
+      (_) {},
+    );
+    isLoadingReplies = false;
+    notifyListeners();
+  }
+
+  Future<bool> createReply(String content) async {
+    if (content.trim().isEmpty || isSubmittingReply) return false;
+    isSubmittingReply = true;
+    notifyListeners();
+
+    var ok = false;
+    final res = await _apiClient.createRouteSegmentReply(
+      segmentId,
+      content.trim(),
+    );
+    res.fold(
+      (reply) {
+        replies = [reply, ...replies];
+        if (segment != null) {
+          segment = segment!.copyWith(repliesCount: segment!.repliesCount + 1);
+        }
+        ok = true;
+      },
+      (_) {},
+    );
+
+    isSubmittingReply = false;
+    notifyListeners();
+    return ok;
+  }
+
+  Future<bool> deleteReply(int replyId) async {
+    final res = await _apiClient.deleteRouteSegmentReply(segmentId, replyId);
+    var ok = false;
+    res.fold(
+      (_) {
+        replies = replies.where((r) => r.id != replyId).toList();
+        if (segment != null && segment!.repliesCount > 0) {
+          segment = segment!.copyWith(repliesCount: segment!.repliesCount - 1);
+        }
+        ok = true;
+      },
+      (_) {},
+    );
+    notifyListeners();
+    return ok;
   }
 
   Future<void> loadMatches({String sort = 'best'}) async {

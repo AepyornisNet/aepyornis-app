@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
@@ -12,30 +13,43 @@ class PrivacySettingsScreen extends StatefulWidget {
 }
 
 class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
+  late final TextEditingController _bioController;
+
   @override
   void initState() {
     super.initState();
+    _bioController = TextEditingController(text: widget.viewModel.bio);
+    widget.viewModel.loadProfile.addListener(_onLoadResult);
     widget.viewModel.saveProfile.addListener(_onSaveResult);
-    widget.viewModel.enableActivityPub.addListener(_onEnableActivityPubResult);
+    widget.viewModel.saveActivityPubSettings.addListener(_onSaveApResult);
     widget.viewModel.loadProfile.run();
   }
 
   @override
   void didUpdateWidget(covariant PrivacySettingsScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    oldWidget.viewModel.loadProfile.removeListener(_onLoadResult);
     oldWidget.viewModel.saveProfile.removeListener(_onSaveResult);
-    oldWidget.viewModel.enableActivityPub
-        .removeListener(_onEnableActivityPubResult);
+    oldWidget.viewModel.saveActivityPubSettings.removeListener(_onSaveApResult);
+    widget.viewModel.loadProfile.addListener(_onLoadResult);
     widget.viewModel.saveProfile.addListener(_onSaveResult);
-    widget.viewModel.enableActivityPub.addListener(_onEnableActivityPubResult);
+    widget.viewModel.saveActivityPubSettings.addListener(_onSaveApResult);
   }
 
   @override
   void dispose() {
+    widget.viewModel.loadProfile.removeListener(_onLoadResult);
     widget.viewModel.saveProfile.removeListener(_onSaveResult);
-    widget.viewModel.enableActivityPub
-        .removeListener(_onEnableActivityPubResult);
+    widget.viewModel.saveActivityPubSettings.removeListener(_onSaveApResult);
+    _bioController.dispose();
     super.dispose();
+  }
+
+  void _onLoadResult() {
+    if (!mounted) return;
+    if (_bioController.text != widget.viewModel.bio) {
+      _bioController.text = widget.viewModel.bio;
+    }
   }
 
   void _onSaveResult() {
@@ -59,15 +73,15 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
     }
   }
 
-  void _onEnableActivityPubResult() {
+  void _onSaveApResult() {
     if (!mounted) return;
-    final res = widget.viewModel.enableActivityPub.value;
+    final res = widget.viewModel.saveActivityPubSettings.value;
     if (res == null) return;
     final l10n = AppLocalizations.of(context)!;
 
     if (res.isSuccess()) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.activityPubEnabledMessage)),
+        SnackBar(content: Text(l10n.profileUpdated)),
       );
     } else {
       final err = res.exceptionOrNull();
@@ -78,6 +92,14 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
         ),
       );
     }
+  }
+
+  Future<void> _copyText(String value) async {
+    await Clipboard.setData(ClipboardData(text: value));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context)!.copiedToClipboard)),
+    );
   }
 
   @override
@@ -268,52 +290,138 @@ class _PrivacySettingsScreenState extends State<PrivacySettingsScreen> {
                 margin: EdgeInsets.zero,
                 child: Padding(
                   padding: const EdgeInsets.all(16.0),
-                  child: widget.viewModel.activityPub
+                  child: !widget.viewModel.isActivityPubEnabledOnServer
                       ? Row(
                           children: [
                             Icon(
-                              Icons.check_circle_rounded,
-                              color: colorScheme.primary,
+                              Icons.info_outline_rounded,
+                              color: colorScheme.onSurfaceVariant,
                             ),
                             const SizedBox(width: 12),
                             Expanded(
-                              child: Text(l10n.activityPubEnabledMessage),
+                              child: Text(l10n.activityPubDisabledOnInstance),
                             ),
                           ],
                         )
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(
-                              l10n.activityPubCannotDisable,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .bodyMedium
-                                  ?.copyWith(
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(l10n.enableActivityPub),
+                              value: widget.viewModel.activityPub,
+                              onChanged: (value) {
+                                setState(() {
+                                  widget.viewModel.activityPub = value;
+                                });
+                              },
+                            ),
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(l10n.manuallyApproveFollowers),
+                              subtitle:
+                                  Text(l10n.manuallyApproveFollowersSubtitle),
+                              value: widget.viewModel.manuallyApprovesFollowers,
+                              onChanged: widget.viewModel.activityPub
+                                  ? (value) {
+                                      setState(() {
+                                        widget.viewModel
+                                            .manuallyApprovesFollowers = value;
+                                      });
+                                    }
+                                  : null,
+                            ),
+                            const SizedBox(height: 8),
+                            TextFormField(
+                              controller: _bioController,
+                              maxLines: 3,
+                              enabled: widget.viewModel.activityPub,
+                              decoration: InputDecoration(
+                                border: const OutlineInputBorder(),
+                                labelText: l10n.profileBio,
+                              ),
+                              onChanged: (value) {
+                                widget.viewModel.bio = value;
+                              },
                             ),
                             const SizedBox(height: 12),
                             ValueListenableBuilder<bool>(
-                              valueListenable:
-                                  widget.viewModel.enableActivityPub.isRunning,
-                              builder: (context, isEnabling, _) {
+                              valueListenable: widget
+                                  .viewModel.saveActivityPubSettings.isRunning,
+                              builder: (context, isSavingAp, _) {
                                 return FilledButton.tonal(
-                                  onPressed: isEnabling
+                                  onPressed: isSavingAp
                                       ? null
-                                      : () => widget.viewModel.enableActivityPub
-                                          .run(),
-                                  child: isEnabling
+                                      : () {
+                                          widget.viewModel.bio =
+                                              _bioController.text;
+                                          widget
+                                              .viewModel.saveActivityPubSettings
+                                              .run();
+                                        },
+                                  child: isSavingAp
                                       ? const SizedBox(
                                           width: 18,
                                           height: 18,
                                           child: CircularProgressIndicator(
-                                              strokeWidth: 2),
+                                            strokeWidth: 2,
+                                          ),
                                         )
-                                      : Text(l10n.enable),
+                                      : Text(l10n.saveProfile),
                                 );
                               },
                             ),
+                            if (widget.viewModel.activityPub &&
+                                (widget.viewModel.fullHandle.isNotEmpty ||
+                                    (widget.viewModel.actorIri != null &&
+                                        widget.viewModel.actorIri!
+                                            .isNotEmpty))) ...[
+                              const Divider(height: 24),
+                              if (widget.viewModel.fullHandle.isNotEmpty)
+                                ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  dense: true,
+                                  title: Text(widget.viewModel.fullHandle),
+                                  trailing: IconButton(
+                                    icon: const Icon(Icons.copy_rounded,
+                                        size: 18),
+                                    onPressed: () =>
+                                        _copyText(widget.viewModel.fullHandle),
+                                  ),
+                                ),
+                              if (widget.viewModel.actorIri != null &&
+                                  widget.viewModel.actorIri!.isNotEmpty)
+                                ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  dense: true,
+                                  title: Text(l10n.actorIri),
+                                  subtitle: Text(
+                                    widget.viewModel.actorIri!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  trailing: IconButton(
+                                    icon: const Icon(Icons.copy_rounded,
+                                        size: 18),
+                                    onPressed: () =>
+                                        _copyText(widget.viewModel.actorIri!),
+                                  ),
+                                ),
+                              if (widget.viewModel.publicKeyFingerprint !=
+                                      null &&
+                                  widget.viewModel.publicKeyFingerprint!
+                                      .isNotEmpty)
+                                ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  dense: true,
+                                  title: Text(l10n.publicKeyFingerprint),
+                                  subtitle: Text(
+                                    widget.viewModel.publicKeyFingerprint!,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
                           ],
                         ),
                 ),

@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:command_it/command_it.dart';
 import 'package:health_connector/health_connector.dart';
 import 'package:result_dart/result_dart.dart';

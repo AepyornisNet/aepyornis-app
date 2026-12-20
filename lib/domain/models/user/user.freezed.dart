@@ -22,6 +22,19 @@ mixin _$User {
   bool get admin;
   @JsonKey(name: 'activity_pub')
   bool get activityPub;
+  @JsonKey(name: 'manually_approves_followers')
+  bool get manuallyApprovesFollowers;
+  String get bio;
+  @JsonKey(name: 'actor_iri')
+  String? get actorIri;
+  @JsonKey(name: 'has_ap_keys')
+  bool get hasApKeys;
+  @JsonKey(name: 'public_key_fingerprint')
+  String? get publicKeyFingerprint;
+  @JsonKey(name: 'has_password')
+  bool get hasPassword;
+  @JsonKey(name: 'workouts_count')
+  int get workoutsCount;
   String get lastVersion;
   String get name;
   String? get email;
@@ -59,6 +72,22 @@ mixin _$User {
                 other.admin == _this.admin) &&
             (identical(other.activityPub, _this.activityPub) ||
                 other.activityPub == _this.activityPub) &&
+            (identical(other.manuallyApprovesFollowers,
+                    _this.manuallyApprovesFollowers) ||
+                other.manuallyApprovesFollowers ==
+                    _this.manuallyApprovesFollowers) &&
+            (identical(other.bio, _this.bio) || other.bio == _this.bio) &&
+            (identical(other.actorIri, _this.actorIri) ||
+                other.actorIri == _this.actorIri) &&
+            (identical(other.hasApKeys, _this.hasApKeys) ||
+                other.hasApKeys == _this.hasApKeys) &&
+            (identical(
+                    other.publicKeyFingerprint, _this.publicKeyFingerprint) ||
+                other.publicKeyFingerprint == _this.publicKeyFingerprint) &&
+            (identical(other.hasPassword, _this.hasPassword) ||
+                other.hasPassword == _this.hasPassword) &&
+            (identical(other.workoutsCount, _this.workoutsCount) ||
+                other.workoutsCount == _this.workoutsCount) &&
             (identical(other.lastVersion, _this.lastVersion) ||
                 other.lastVersion == _this.lastVersion) &&
             (identical(other.name, _this.name) || other.name == _this.name) &&
@@ -80,28 +109,36 @@ mixin _$User {
   @override
   int get hashCode {
     final _this = this as User;
-    return Object.hash(
-        runtimeType,
-        _this.id,
-        _this.createdAt,
-        _this.updatedAt,
-        _this.active,
-        _this.admin,
-        _this.activityPub,
-        _this.lastVersion,
-        _this.name,
-        _this.email,
-        _this.birthdate,
-        _this.profile,
-        _this.username,
-        _this.iconUrl,
-        _this.domain);
+    return Object.hashAll([
+      runtimeType,
+      _this.id,
+      _this.createdAt,
+      _this.updatedAt,
+      _this.active,
+      _this.admin,
+      _this.activityPub,
+      _this.manuallyApprovesFollowers,
+      _this.bio,
+      _this.actorIri,
+      _this.hasApKeys,
+      _this.publicKeyFingerprint,
+      _this.hasPassword,
+      _this.workoutsCount,
+      _this.lastVersion,
+      _this.name,
+      _this.email,
+      _this.birthdate,
+      _this.profile,
+      _this.username,
+      _this.iconUrl,
+      _this.domain
+    ]);
   }
 
   @override
   String toString() {
     final _this = this as User;
-    return 'User(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, active: ${_this.active}, admin: ${_this.admin}, activityPub: ${_this.activityPub}, lastVersion: ${_this.lastVersion}, name: ${_this.name}, email: ${_this.email}, birthdate: ${_this.birthdate}, profile: ${_this.profile}, username: ${_this.username}, iconUrl: ${_this.iconUrl}, domain: ${_this.domain})';
+    return 'User(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, active: ${_this.active}, admin: ${_this.admin}, activityPub: ${_this.activityPub}, manuallyApprovesFollowers: ${_this.manuallyApprovesFollowers}, bio: ${_this.bio}, actorIri: ${_this.actorIri}, hasApKeys: ${_this.hasApKeys}, publicKeyFingerprint: ${_this.publicKeyFingerprint}, hasPassword: ${_this.hasPassword}, workoutsCount: ${_this.workoutsCount}, lastVersion: ${_this.lastVersion}, name: ${_this.name}, email: ${_this.email}, birthdate: ${_this.birthdate}, profile: ${_this.profile}, username: ${_this.username}, iconUrl: ${_this.iconUrl}, domain: ${_this.domain})';
   }
 }
 
@@ -117,6 +154,14 @@ abstract mixin class $UserCopyWith<$Res> {
       bool active,
       bool admin,
       @JsonKey(name: 'activity_pub') bool activityPub,
+      @JsonKey(name: 'manually_approves_followers')
+      bool manuallyApprovesFollowers,
+      String bio,
+      @JsonKey(name: 'actor_iri') String? actorIri,
+      @JsonKey(name: 'has_ap_keys') bool hasApKeys,
+      @JsonKey(name: 'public_key_fingerprint') String? publicKeyFingerprint,
+      @JsonKey(name: 'has_password') bool hasPassword,
+      @JsonKey(name: 'workouts_count') int workoutsCount,
       String lastVersion,
       String name,
       String? email,
@@ -147,6 +192,13 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
     Object? active = null,
     Object? admin = null,
     Object? activityPub = null,
+    Object? manuallyApprovesFollowers = null,
+    Object? bio = null,
+    Object? actorIri = freezed,
+    Object? hasApKeys = null,
+    Object? publicKeyFingerprint = freezed,
+    Object? hasPassword = null,
+    Object? workoutsCount = null,
     Object? lastVersion = null,
     Object? name = null,
     Object? email = freezed,
@@ -181,6 +233,34 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.activityPub
           : activityPub // ignore: cast_nullable_to_non_nullable
               as bool,
+      manuallyApprovesFollowers: null == manuallyApprovesFollowers
+          ? _self.manuallyApprovesFollowers
+          : manuallyApprovesFollowers // ignore: cast_nullable_to_non_nullable
+              as bool,
+      bio: null == bio
+          ? _self.bio
+          : bio // ignore: cast_nullable_to_non_nullable
+              as String,
+      actorIri: freezed == actorIri
+          ? _self.actorIri
+          : actorIri // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasApKeys: null == hasApKeys
+          ? _self.hasApKeys
+          : hasApKeys // ignore: cast_nullable_to_non_nullable
+              as bool,
+      publicKeyFingerprint: freezed == publicKeyFingerprint
+          ? _self.publicKeyFingerprint
+          : publicKeyFingerprint // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasPassword: null == hasPassword
+          ? _self.hasPassword
+          : hasPassword // ignore: cast_nullable_to_non_nullable
+              as bool,
+      workoutsCount: null == workoutsCount
+          ? _self.workoutsCount
+          : workoutsCount // ignore: cast_nullable_to_non_nullable
+              as int,
       lastVersion: null == lastVersion
           ? _self.lastVersion
           : lastVersion // ignore: cast_nullable_to_non_nullable
@@ -331,6 +411,15 @@ extension UserPatterns on User {
             bool active,
             bool admin,
             @JsonKey(name: 'activity_pub') bool activityPub,
+            @JsonKey(name: 'manually_approves_followers')
+            bool manuallyApprovesFollowers,
+            String bio,
+            @JsonKey(name: 'actor_iri') String? actorIri,
+            @JsonKey(name: 'has_ap_keys') bool hasApKeys,
+            @JsonKey(name: 'public_key_fingerprint')
+            String? publicKeyFingerprint,
+            @JsonKey(name: 'has_password') bool hasPassword,
+            @JsonKey(name: 'workouts_count') int workoutsCount,
             String lastVersion,
             String name,
             String? email,
@@ -352,6 +441,13 @@ extension UserPatterns on User {
             _that.active,
             _that.admin,
             _that.activityPub,
+            _that.manuallyApprovesFollowers,
+            _that.bio,
+            _that.actorIri,
+            _that.hasApKeys,
+            _that.publicKeyFingerprint,
+            _that.hasPassword,
+            _that.workoutsCount,
             _that.lastVersion,
             _that.name,
             _that.email,
@@ -387,6 +483,15 @@ extension UserPatterns on User {
             bool active,
             bool admin,
             @JsonKey(name: 'activity_pub') bool activityPub,
+            @JsonKey(name: 'manually_approves_followers')
+            bool manuallyApprovesFollowers,
+            String bio,
+            @JsonKey(name: 'actor_iri') String? actorIri,
+            @JsonKey(name: 'has_ap_keys') bool hasApKeys,
+            @JsonKey(name: 'public_key_fingerprint')
+            String? publicKeyFingerprint,
+            @JsonKey(name: 'has_password') bool hasPassword,
+            @JsonKey(name: 'workouts_count') int workoutsCount,
             String lastVersion,
             String name,
             String? email,
@@ -407,6 +512,13 @@ extension UserPatterns on User {
             _that.active,
             _that.admin,
             _that.activityPub,
+            _that.manuallyApprovesFollowers,
+            _that.bio,
+            _that.actorIri,
+            _that.hasApKeys,
+            _that.publicKeyFingerprint,
+            _that.hasPassword,
+            _that.workoutsCount,
             _that.lastVersion,
             _that.name,
             _that.email,
@@ -441,6 +553,15 @@ extension UserPatterns on User {
             bool active,
             bool admin,
             @JsonKey(name: 'activity_pub') bool activityPub,
+            @JsonKey(name: 'manually_approves_followers')
+            bool manuallyApprovesFollowers,
+            String bio,
+            @JsonKey(name: 'actor_iri') String? actorIri,
+            @JsonKey(name: 'has_ap_keys') bool hasApKeys,
+            @JsonKey(name: 'public_key_fingerprint')
+            String? publicKeyFingerprint,
+            @JsonKey(name: 'has_password') bool hasPassword,
+            @JsonKey(name: 'workouts_count') int workoutsCount,
             String lastVersion,
             String name,
             String? email,
@@ -461,6 +582,13 @@ extension UserPatterns on User {
             _that.active,
             _that.admin,
             _that.activityPub,
+            _that.manuallyApprovesFollowers,
+            _that.bio,
+            _that.actorIri,
+            _that.hasApKeys,
+            _that.publicKeyFingerprint,
+            _that.hasPassword,
+            _that.workoutsCount,
             _that.lastVersion,
             _that.name,
             _that.email,
@@ -485,6 +613,14 @@ class _User implements User {
       this.active = false,
       this.admin = false,
       @JsonKey(name: 'activity_pub') this.activityPub = false,
+      @JsonKey(name: 'manually_approves_followers')
+      this.manuallyApprovesFollowers = false,
+      this.bio = "",
+      @JsonKey(name: 'actor_iri') this.actorIri,
+      @JsonKey(name: 'has_ap_keys') this.hasApKeys = false,
+      @JsonKey(name: 'public_key_fingerprint') this.publicKeyFingerprint,
+      @JsonKey(name: 'has_password') this.hasPassword = true,
+      @JsonKey(name: 'workouts_count') this.workoutsCount = 0,
       this.lastVersion = "",
       this.name = "",
       this.email,
@@ -510,6 +646,27 @@ class _User implements User {
   @override
   @JsonKey(name: 'activity_pub')
   final bool activityPub;
+  @override
+  @JsonKey(name: 'manually_approves_followers')
+  final bool manuallyApprovesFollowers;
+  @override
+  @JsonKey()
+  final String bio;
+  @override
+  @JsonKey(name: 'actor_iri')
+  final String? actorIri;
+  @override
+  @JsonKey(name: 'has_ap_keys')
+  final bool hasApKeys;
+  @override
+  @JsonKey(name: 'public_key_fingerprint')
+  final String? publicKeyFingerprint;
+  @override
+  @JsonKey(name: 'has_password')
+  final bool hasPassword;
+  @override
+  @JsonKey(name: 'workouts_count')
+  final int workoutsCount;
   @override
   @JsonKey()
   final String lastVersion;
@@ -560,6 +717,20 @@ class _User implements User {
             (identical(other.admin, admin) || other.admin == admin) &&
             (identical(other.activityPub, activityPub) ||
                 other.activityPub == activityPub) &&
+            (identical(other.manuallyApprovesFollowers,
+                    manuallyApprovesFollowers) ||
+                other.manuallyApprovesFollowers == manuallyApprovesFollowers) &&
+            (identical(other.bio, bio) || other.bio == bio) &&
+            (identical(other.actorIri, actorIri) ||
+                other.actorIri == actorIri) &&
+            (identical(other.hasApKeys, hasApKeys) ||
+                other.hasApKeys == hasApKeys) &&
+            (identical(other.publicKeyFingerprint, publicKeyFingerprint) ||
+                other.publicKeyFingerprint == publicKeyFingerprint) &&
+            (identical(other.hasPassword, hasPassword) ||
+                other.hasPassword == hasPassword) &&
+            (identical(other.workoutsCount, workoutsCount) ||
+                other.workoutsCount == workoutsCount) &&
             (identical(other.lastVersion, lastVersion) ||
                 other.lastVersion == lastVersion) &&
             (identical(other.name, name) || other.name == name) &&
@@ -576,27 +747,35 @@ class _User implements User {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(
-        runtimeType,
-        id,
-        createdAt,
-        updatedAt,
-        active,
-        admin,
-        activityPub,
-        lastVersion,
-        name,
-        email,
-        birthdate,
-        profile,
-        username,
-        iconUrl,
-        domain);
+    return Object.hashAll([
+      runtimeType,
+      id,
+      createdAt,
+      updatedAt,
+      active,
+      admin,
+      activityPub,
+      manuallyApprovesFollowers,
+      bio,
+      actorIri,
+      hasApKeys,
+      publicKeyFingerprint,
+      hasPassword,
+      workoutsCount,
+      lastVersion,
+      name,
+      email,
+      birthdate,
+      profile,
+      username,
+      iconUrl,
+      domain
+    ]);
   }
 
   @override
   String toString() {
-    return 'User(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, admin: $admin, activityPub: $activityPub, lastVersion: $lastVersion, name: $name, email: $email, birthdate: $birthdate, profile: $profile, username: $username, iconUrl: $iconUrl, domain: $domain)';
+    return 'User(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, active: $active, admin: $admin, activityPub: $activityPub, manuallyApprovesFollowers: $manuallyApprovesFollowers, bio: $bio, actorIri: $actorIri, hasApKeys: $hasApKeys, publicKeyFingerprint: $publicKeyFingerprint, hasPassword: $hasPassword, workoutsCount: $workoutsCount, lastVersion: $lastVersion, name: $name, email: $email, birthdate: $birthdate, profile: $profile, username: $username, iconUrl: $iconUrl, domain: $domain)';
   }
 }
 
@@ -613,6 +792,14 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
       bool active,
       bool admin,
       @JsonKey(name: 'activity_pub') bool activityPub,
+      @JsonKey(name: 'manually_approves_followers')
+      bool manuallyApprovesFollowers,
+      String bio,
+      @JsonKey(name: 'actor_iri') String? actorIri,
+      @JsonKey(name: 'has_ap_keys') bool hasApKeys,
+      @JsonKey(name: 'public_key_fingerprint') String? publicKeyFingerprint,
+      @JsonKey(name: 'has_password') bool hasPassword,
+      @JsonKey(name: 'workouts_count') int workoutsCount,
       String lastVersion,
       String name,
       String? email,
@@ -644,6 +831,13 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
     Object? active = null,
     Object? admin = null,
     Object? activityPub = null,
+    Object? manuallyApprovesFollowers = null,
+    Object? bio = null,
+    Object? actorIri = freezed,
+    Object? hasApKeys = null,
+    Object? publicKeyFingerprint = freezed,
+    Object? hasPassword = null,
+    Object? workoutsCount = null,
     Object? lastVersion = null,
     Object? name = null,
     Object? email = freezed,
@@ -678,6 +872,34 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.activityPub
           : activityPub // ignore: cast_nullable_to_non_nullable
               as bool,
+      manuallyApprovesFollowers: null == manuallyApprovesFollowers
+          ? _self.manuallyApprovesFollowers
+          : manuallyApprovesFollowers // ignore: cast_nullable_to_non_nullable
+              as bool,
+      bio: null == bio
+          ? _self.bio
+          : bio // ignore: cast_nullable_to_non_nullable
+              as String,
+      actorIri: freezed == actorIri
+          ? _self.actorIri
+          : actorIri // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasApKeys: null == hasApKeys
+          ? _self.hasApKeys
+          : hasApKeys // ignore: cast_nullable_to_non_nullable
+              as bool,
+      publicKeyFingerprint: freezed == publicKeyFingerprint
+          ? _self.publicKeyFingerprint
+          : publicKeyFingerprint // ignore: cast_nullable_to_non_nullable
+              as String?,
+      hasPassword: null == hasPassword
+          ? _self.hasPassword
+          : hasPassword // ignore: cast_nullable_to_non_nullable
+              as bool,
+      workoutsCount: null == workoutsCount
+          ? _self.workoutsCount
+          : workoutsCount // ignore: cast_nullable_to_non_nullable
+              as int,
       lastVersion: null == lastVersion
           ? _self.lastVersion
           : lastVersion // ignore: cast_nullable_to_non_nullable

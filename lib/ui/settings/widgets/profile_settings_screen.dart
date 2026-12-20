@@ -1,6 +1,9 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
+import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
+import 'package:aepyornis_app/ui/settings/widgets/avatar_crop_dialog.dart';
 
 class ProfileSettingsScreen extends StatefulWidget {
   const ProfileSettingsScreen({super.key, required this.viewModel});
@@ -107,6 +110,73 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
     }
   }
 
+  Future<void> _pickAndUploadAvatar() async {
+    final l10n = AppLocalizations.of(context)!;
+    final files = await FilePicker.pickFiles(type: FileType.image);
+    if (!mounted || files.isEmpty) return;
+
+    final picked = files.first;
+    final rawBytes = await picked.readAsBytes();
+    if (!mounted) return;
+
+    final croppedBytes = await AvatarCropDialog.show(
+      context,
+      imageBytes: rawBytes,
+    );
+    if (!mounted || croppedBytes == null) return;
+
+    if (croppedBytes.length > ProfileSettingsViewModel.maxAvatarBytes) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(l10n.avatarTooLarge),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+      return;
+    }
+
+    final baseName = picked.name.replaceFirst(RegExp(r'\.[^.]+$'), '');
+    final filename = '${baseName.isNotEmpty ? baseName : 'avatar'}.png';
+
+    final res = await widget.viewModel.uploadAvatar.runAsync((
+      bytes: croppedBytes,
+      filename: filename,
+    ));
+    if (!mounted || res == null) return;
+    if (res.isSuccess()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.profileUpdated)),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+              '${l10n.profileUpdateFailed}: ${res.exceptionOrNull() ?? ''}'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
+
+  Future<void> _removeAvatar() async {
+    final l10n = AppLocalizations.of(context)!;
+    final res = await widget.viewModel.deleteAvatar.runAsync();
+    if (!mounted || res == null) return;
+    if (res.isSuccess()) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.profileUpdated)),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+              '${l10n.profileUpdateFailed}: ${res.exceptionOrNull() ?? ''}'),
+          backgroundColor: Theme.of(context).colorScheme.error,
+        ),
+      );
+    }
+  }
+
   void _onSavePressed() {
     if (!(_formKey.currentState?.validate() ?? true)) {
       return;
@@ -155,6 +225,94 @@ class _ProfileSettingsScreenState extends State<ProfileSettingsScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16.0),
               children: [
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Row(
+                      children: [
+                        UserAvatar(
+                          displayName: widget.viewModel.name.isNotEmpty
+                              ? widget.viewModel.name
+                              : widget.viewModel.username,
+                          imageUrl: widget.viewModel.resolvedAvatarUrl,
+                          headers: widget.viewModel.avatarHeaders,
+                          radius: 32,
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (widget.viewModel.fullHandle.isNotEmpty)
+                                Text(
+                                  widget.viewModel.fullHandle,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .onSurfaceVariant,
+                                      ),
+                                ),
+                              const SizedBox(height: 8),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  ValueListenableBuilder<bool>(
+                                    valueListenable:
+                                        widget.viewModel.uploadAvatar.isRunning,
+                                    builder: (context, isUploading, _) {
+                                      return OutlinedButton.icon(
+                                        onPressed: isUploading
+                                            ? null
+                                            : _pickAndUploadAvatar,
+                                        icon: isUploading
+                                            ? const SizedBox(
+                                                width: 16,
+                                                height: 16,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                ),
+                                              )
+                                            : const Icon(
+                                                Icons.photo_camera_outlined,
+                                                size: 18,
+                                              ),
+                                        label: Text(l10n.changeAvatar),
+                                      );
+                                    },
+                                  ),
+                                  if (widget.viewModel.iconUrl != null &&
+                                      widget.viewModel.iconUrl!.isNotEmpty)
+                                    ValueListenableBuilder<bool>(
+                                      valueListenable: widget
+                                          .viewModel.deleteAvatar.isRunning,
+                                      builder: (context, isDeleting, _) {
+                                        return TextButton.icon(
+                                          onPressed:
+                                              isDeleting ? null : _removeAvatar,
+                                          icon: const Icon(
+                                            Icons.delete_outline_rounded,
+                                            size: 18,
+                                          ),
+                                          label: Text(l10n.removeAvatar),
+                                        );
+                                      },
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
                 _buildSectionHeader(context, l10n.personalInfo),
                 const SizedBox(height: 6),
                 Card(
