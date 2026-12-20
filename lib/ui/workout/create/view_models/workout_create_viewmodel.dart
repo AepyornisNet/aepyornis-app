@@ -66,6 +66,18 @@ class WorkoutCreateViewModel extends ChangeNotifier {
   List<PlatformFile> _selectedFiles = [];
   List<PlatformFile> get selectedFiles => _selectedFiles;
 
+  List<PlatformFile> _selectedPhotos = [];
+  List<PlatformFile> get selectedPhotos => _selectedPhotos;
+
+  static const int maxPhotos = 10;
+  static const int maxPhotoBytes = 10 * 1024 * 1024;
+  static const Set<String> allowedPhotoExtensions = {
+    'png',
+    'jpg',
+    'jpeg',
+    'gif',
+  };
+
   String _fileUploadType = 'auto';
   String get fileUploadType => _fileUploadType;
 
@@ -282,6 +294,47 @@ class WorkoutCreateViewModel extends ChangeNotifier {
     }
   }
 
+  Future<void> pickPhotos() async {
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.image,
+      );
+      if (files.isEmpty) return;
+
+      final remaining = maxPhotos - _selectedPhotos.length;
+      if (files.length > remaining) {
+        _errorMessage = 'Maximum 10 photos per workout';
+        notifyListeners();
+        return;
+      }
+
+      for (final file in files) {
+        final ext = file.name.split('.').last.toLowerCase();
+        final bytes = await file.readAsBytes();
+        if (!allowedPhotoExtensions.contains(ext) ||
+            bytes.length > maxPhotoBytes) {
+          _errorMessage = 'Images must be PNG, JPEG, or GIF and under 10 MB';
+          notifyListeners();
+          return;
+        }
+      }
+
+      _selectedPhotos = [..._selectedPhotos, ...files];
+      _errorMessage = null;
+      notifyListeners();
+    } catch (e) {
+      _errorMessage = 'Failed to pick photos: $e';
+      notifyListeners();
+    }
+  }
+
+  void removePhoto(int index) {
+    if (index >= 0 && index < _selectedPhotos.length) {
+      _selectedPhotos.removeAt(index);
+      notifyListeners();
+    }
+  }
+
   Future<Result<List<Workout>>> uploadFiles() async {
     if (_selectedFiles.isEmpty) {
       _errorMessage = 'Please select at least one file';
@@ -302,28 +355,37 @@ class WorkoutCreateViewModel extends ChangeNotifier {
     );
 
     _isLoading = false;
-    result.fold(
-      (workouts) {
-        _successMessage = 'Successfully uploaded ${workouts.length} workout(s)';
-        _selectedFiles = [];
-        _fileNotes = '';
-        notifyListeners();
-      },
-      (error) {
-        if (error is ApiException) {
-          _errorCode = error.isWorkoutAlreadyExists
-              ? ApiErrorCodes.workoutAlreadyExists
-              : error.errorCodes.isNotEmpty
-                  ? error.errorCodes.first
-                  : null;
-          _errorMessage = error.message;
-        } else {
-          _errorCode = null;
-          _errorMessage = error.toString();
+    if (result.isSuccess()) {
+      final workouts = result.getOrThrow();
+      if (_selectedPhotos.isNotEmpty && workouts.isNotEmpty) {
+        final firstId = workouts.first.id;
+        if (firstId != null) {
+          await _workoutRepository.uploadWorkoutAttachments(
+            firstId,
+            _selectedPhotos,
+          );
         }
-        notifyListeners();
-      },
-    );
+      }
+      _successMessage = 'Successfully uploaded ${workouts.length} workout(s)';
+      _selectedFiles = [];
+      _selectedPhotos = [];
+      _fileNotes = '';
+      notifyListeners();
+    } else {
+      final error = result.exceptionOrNull()!;
+      if (error is ApiException) {
+        _errorCode = error.isWorkoutAlreadyExists
+            ? ApiErrorCodes.workoutAlreadyExists
+            : error.errorCodes.isNotEmpty
+                ? error.errorCodes.first
+                : null;
+        _errorMessage = error.message;
+      } else {
+        _errorCode = null;
+        _errorMessage = error.toString();
+      }
+      notifyListeners();
+    }
 
     return result;
   }
@@ -474,28 +536,34 @@ class WorkoutCreateViewModel extends ChangeNotifier {
     }
 
     _isLoading = false;
-    result.fold(
-      (workout) {
-        _successMessage = _isEditMode
-            ? 'Workout updated successfully'
-            : 'Workout created successfully';
-        notifyListeners();
-      },
-      (error) {
-        if (error is ApiException) {
-          _errorCode = error.isWorkoutAlreadyExists
-              ? ApiErrorCodes.workoutAlreadyExists
-              : error.errorCodes.isNotEmpty
-                  ? error.errorCodes.first
-                  : null;
-          _errorMessage = error.message;
-        } else {
-          _errorCode = null;
-          _errorMessage = error.toString();
-        }
-        notifyListeners();
-      },
-    );
+    if (result.isSuccess()) {
+      final workout = result.getOrThrow();
+      if (_selectedPhotos.isNotEmpty && workout.id != null) {
+        await _workoutRepository.uploadWorkoutAttachments(
+          workout.id!,
+          _selectedPhotos,
+        );
+        _selectedPhotos = [];
+      }
+      _successMessage = _isEditMode
+          ? 'Workout updated successfully'
+          : 'Workout created successfully';
+      notifyListeners();
+    } else {
+      final error = result.exceptionOrNull()!;
+      if (error is ApiException) {
+        _errorCode = error.isWorkoutAlreadyExists
+            ? ApiErrorCodes.workoutAlreadyExists
+            : error.errorCodes.isNotEmpty
+                ? error.errorCodes.first
+                : null;
+        _errorMessage = error.message;
+      } else {
+        _errorCode = null;
+        _errorMessage = error.toString();
+      }
+      notifyListeners();
+    }
 
     return result;
   }

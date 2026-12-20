@@ -12,6 +12,7 @@ import 'package:aepyornis_app/data/services/garmin/garmin_storage_service.dart';
 import 'package:aepyornis_app/data/services/health_connect/health_connect_service.dart';
 import 'package:aepyornis_app/data/services/measurement_sync_service.dart';
 import 'package:aepyornis_app/data/services/shared_preferences_service.dart';
+import 'package:aepyornis_app/domain/models/user/user.dart';
 
 class SettingsViewModel extends ChangeNotifier {
   SettingsViewModel({
@@ -44,9 +45,41 @@ class SettingsViewModel extends ChangeNotifier {
         Command.createAsync(_syncHealthMeasurements, initialValue: null);
     setHealthAutoSync =
         Command.createAsync(_setHealthAutoSync, initialValue: null);
+    _authRepository.addListener(_onAuthChanged);
     _checkHammerheadAvailability();
     loadHealthStatus();
   }
+
+  void _onAuthChanged() => notifyListeners();
+
+  @override
+  void dispose() {
+    _authRepository.removeListener(_onAuthChanged);
+    super.dispose();
+  }
+
+  User? get currentUser => _authRepository.currentUser;
+
+  String get displayName {
+    final u = currentUser;
+    if (u == null) return '';
+    if (u.name.trim().isNotEmpty) return u.name.trim();
+    return u.username;
+  }
+
+  String get fullHandle {
+    final u = currentUser;
+    if (u == null || u.username.isEmpty) return '';
+    if (u.domain != null && u.domain!.trim().isNotEmpty) {
+      return '@${u.username}@${u.domain!.trim()}';
+    }
+    return '@${u.username}';
+  }
+
+  String? get resolvedAvatarUrl => _apiClient?.resolveUrl(currentUser?.iconUrl);
+
+  Map<String, String>? get avatarHeaders =>
+      _apiClient?.headersForUrl(resolvedAvatarUrl);
 
   final AuthRepository _authRepository;
   final SharedPreferencesService _sharedPreferencesService;

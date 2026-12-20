@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
-import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
+import 'package:aepyornis_app/ui/core/ui/image_lightbox_screen.dart';
+import 'package:aepyornis_app/ui/core/ui/user_avatar.dart';
 import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 import 'package:aepyornis_app/ui/home/view_models/home_viewmodel.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_map.dart';
+import 'package:aepyornis_app/ui/workout/shared/workout_comments_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.viewModel});
@@ -91,6 +93,11 @@ class _HomeScreenState extends State<HomeScreen>
                         },
                       ),
                       const Spacer(),
+                      IconButton(
+                        icon: const Icon(Icons.person_search_rounded),
+                        tooltip: l10n?.searchUsers ?? 'Search users',
+                        onPressed: () => context.push(Routes.userSearch),
+                      ),
                       IconButton(
                         icon: Badge(
                           isLabelVisible: unreadCount > 0,
@@ -336,6 +343,7 @@ class _FeedPostItem extends StatefulWidget {
 
 class _FeedPostItemState extends State<_FeedPostItem> {
   bool _commentsExpanded = false;
+  int _mediaIndex = 0;
 
   void _toggleComments() {
     setState(() {
@@ -360,11 +368,11 @@ class _FeedPostItemState extends State<_FeedPostItem> {
     return AppLocalizations.of(context)?.athlete ?? 'Athlete';
   }
 
-  String? _getAttachmentUrl(Workout workout) {
-    if (workout.attachments.isNotEmpty &&
-        workout.attachments.first.url != null) {
-      return widget.viewModel.resolveUrl(workout.attachments.first.url);
-    }
+  String? _getAuthorHandle(Workout workout) {
+    final handle = workout.user?.handle.trim();
+    if (handle != null && handle.isNotEmpty) return handle;
+    final username = workout.user?.username.trim();
+    if (username != null && username.isNotEmpty) return username;
     return null;
   }
 
@@ -385,14 +393,39 @@ class _FeedPostItemState extends State<_FeedPostItem> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final workout = widget.workout;
-    final attachmentUrl = _getAttachmentUrl(workout);
     final avatarUrl = _getUserAvatarUrl(workout);
-
-    final authHeaders = widget.viewModel.authHeaders;
-
+    final authorName = _formatAuthorName(workout, context);
+    final authorHandle = _getAuthorHandle(workout);
     final l10n = AppLocalizations.of(context);
-
     final isOwn = widget.viewModel.isOwnWorkout(workout);
+    final isRemote = workout.isRemote || (workout.user?.isExternal ?? false);
+
+    final routeImage = workout.routeImageAttachment;
+    final photos = workout.photoAttachments;
+    final routeImageUrl = widget.viewModel.resolveUrl(routeImage?.url);
+
+    final imageSlides = <LightboxImageItem>[
+      if (routeImageUrl != null)
+        LightboxImageItem(
+          id: routeImage?.id,
+          url: routeImageUrl,
+          headers: widget.viewModel.headersForUrl(routeImageUrl),
+          title: routeImage?.filename,
+        ),
+      for (final p in photos)
+        if (widget.viewModel.resolveUrl(p.url) != null)
+          LightboxImageItem(
+            id: p.id,
+            url: widget.viewModel.resolveUrl(p.url)!,
+            headers: widget.viewModel.headersForUrl(
+              widget.viewModel.resolveUrl(p.url),
+            ),
+            title: p.filename,
+          ),
+    ];
+
+    final showMapSlide = routeImageUrl == null && _hasMapData(workout);
+    final totalSlides = imageSlides.length + (showMapSlide ? 1 : 0);
 
     return InkWell(
       onTap: workout.id != null
@@ -407,52 +440,56 @@ class _FeedPostItemState extends State<_FeedPostItem> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundColor: colorScheme.primaryContainer,
-                  backgroundImage: avatarUrl != null
-                      ? NetworkImage(
-                          avatarUrl,
-                          headers: authHeaders.isNotEmpty ? authHeaders : null,
-                        )
+                GestureDetector(
+                  onTap: authorHandle != null
+                      ? () => context.push(Routes.userProfile(authorHandle))
                       : null,
-                  child: avatarUrl == null
-                      ? Text(
-                          _formatAuthorName(workout, context)
-                              .characters
-                              .first
-                              .toUpperCase(),
-                          style: TextStyle(
-                            color: colorScheme.onPrimaryContainer,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      : null,
+                  child: UserAvatar(
+                    displayName: authorName,
+                    imageUrl: avatarUrl,
+                    headers: widget.viewModel.headersForUrl(avatarUrl),
+                    radius: 20,
+                    isExternal: isRemote,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        _formatAuthorName(workout, context),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      if (workout.addressString != null &&
-                          workout.addressString!.isNotEmpty)
+                  child: GestureDetector(
+                    onTap: authorHandle != null
+                        ? () => context.push(Routes.userProfile(authorHandle))
+                        : null,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
-                          workout.addressString!,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colorScheme.onSurfaceVariant,
+                          authorName,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                    ],
+                        if (isRemote && authorHandle != null)
+                          Text(
+                            authorHandle,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colorScheme.primary,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          )
+                        else if (workout.addressString != null &&
+                            workout.addressString!.isNotEmpty)
+                          Text(
+                            workout.addressString!,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -544,52 +581,94 @@ class _FeedPostItemState extends State<_FeedPostItem> {
               ],
             ),
 
-            // Preview Image or Map Route
-            if (attachmentUrl != null) ...[
-              const SizedBox(height: 14),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.network(
-                  attachmentUrl,
-                  headers: authHeaders.isNotEmpty ? authHeaders : null,
-                  height: 220,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      height: 220,
-                      color: colorScheme.surfaceContainerHighest,
-                      child: const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    height: 120,
-                    color: colorScheme.surfaceContainerHighest,
-                    child: Center(
-                      child: Icon(
-                        Icons.broken_image_outlined,
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ] else if (_hasMapData(workout)) ...[
+            // Preview Image / Map & Photo Carousel
+            if (totalSlides > 0) ...[
               const SizedBox(height: 14),
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: SizedBox(
-                  height: 200,
+                  height: 220,
                   width: double.infinity,
-                  child: IgnorePointer(
-                    child: WorkoutDetailMap(
-                      workout: workout,
-                      mapPadding: const EdgeInsets.all(20),
-                      interactive: false,
-                    ),
+                  child: Stack(
+                    children: [
+                      PageView.builder(
+                        itemCount: totalSlides,
+                        onPageChanged: (idx) =>
+                            setState(() => _mediaIndex = idx),
+                        itemBuilder: (context, idx) {
+                          if (showMapSlide && idx == 0) {
+                            return IgnorePointer(
+                              child: WorkoutDetailMap(
+                                workout: workout,
+                                mapPadding: const EdgeInsets.all(20),
+                                interactive: false,
+                              ),
+                            );
+                          }
+                          final imgIndex = showMapSlide ? idx - 1 : idx;
+                          final item = imageSlides[imgIndex];
+                          return GestureDetector(
+                            onTap: () => ImageLightboxScreen.open(
+                              context,
+                              images: imageSlides,
+                              initialIndex: imgIndex,
+                            ),
+                            child: Image.network(
+                              item.url,
+                              headers: item.headers,
+                              width: double.infinity,
+                              height: 220,
+                              fit: BoxFit.cover,
+                              loadingBuilder:
+                                  (context, child, loadingProgress) {
+                                if (loadingProgress == null) return child;
+                                return Container(
+                                  height: 220,
+                                  color: colorScheme.surfaceContainerHighest,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(
+                                        strokeWidth: 2),
+                                  ),
+                                );
+                              },
+                              errorBuilder: (_, __, ___) => Container(
+                                height: 220,
+                                color: colorScheme.surfaceContainerHighest,
+                                child: Center(
+                                  child: Icon(
+                                    Icons.broken_image_outlined,
+                                    color: colorScheme.onSurfaceVariant,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                      if (totalSlides > 1)
+                        Positioned(
+                          right: 10,
+                          top: 10,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.black54,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: Text(
+                              '${_mediaIndex + 1}/$totalSlides',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -637,9 +716,23 @@ class _FeedPostItemState extends State<_FeedPostItem> {
             // Expanded Comments Drawer
             if (_commentsExpanded && workout.id != null) ...[
               const SizedBox(height: 8),
-              _CommentSection(
-                workoutId: workout.id!,
-                viewModel: widget.viewModel,
+              WorkoutCommentsWidget(
+                replies: widget.viewModel.workoutReplies[workout.id!] ?? [],
+                isLoading:
+                    widget.viewModel.loadingReplies[workout.id!] ?? false,
+                isSubmitting:
+                    widget.viewModel.replyingState[workout.id!] ?? false,
+                resolveUrl: widget.viewModel.resolveUrl,
+                headersForUrl: widget.viewModel.headersForUrl,
+                canEditReply: widget.viewModel.canEditReply,
+                canDeleteReply: (reply) =>
+                    widget.viewModel.canDeleteReply(workout, reply),
+                onSubmit: (content) =>
+                    widget.viewModel.postReply(workout.id!, content),
+                onEditReply: (replyId, content) =>
+                    widget.viewModel.updateReply(workout.id!, replyId, content),
+                onDeleteReply: (replyId) =>
+                    widget.viewModel.deleteReply(workout.id!, replyId),
               ),
             ],
           ],
@@ -679,214 +772,6 @@ class _StatBadge extends StatelessWidget {
             style: theme.textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CommentSection extends StatefulWidget {
-  const _CommentSection({
-    required this.workoutId,
-    required this.viewModel,
-  });
-
-  final int workoutId;
-  final HomeViewModel viewModel;
-
-  @override
-  State<_CommentSection> createState() => _CommentSectionState();
-}
-
-class _CommentSectionState extends State<_CommentSection> {
-  final TextEditingController _commentController = TextEditingController();
-
-  @override
-  void dispose() {
-    _commentController.dispose();
-    super.dispose();
-  }
-
-  String _cleanHtml(String html) {
-    return html
-        .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
-        .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n')
-        .replaceAll(RegExp(r'<[^>]*>'), '')
-        .trim();
-  }
-
-  String _getReplyAuthor(WorkoutReply reply) {
-    if (reply.user != null) {
-      final name = reply.user!.name.trim();
-      if (name.isNotEmpty) return name;
-      if (reply.user!.username.isNotEmpty) return reply.user!.username;
-    }
-    if (reply.actorName != null && reply.actorName!.isNotEmpty) {
-      return reply.actorName!;
-    }
-    return 'User';
-  }
-
-  String? _getReplyAvatarUrl(WorkoutReply reply) {
-    final raw = reply.avatarUrl ?? reply.user?.iconUrl;
-    return widget.viewModel.resolveUrl(raw);
-  }
-
-  Future<void> _submitComment() async {
-    final text = _commentController.text;
-    if (text.trim().isEmpty) return;
-
-    final success = await widget.viewModel.postReply(widget.workoutId, text);
-    if (success) {
-      _commentController.clear();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final replies = widget.viewModel.workoutReplies[widget.workoutId] ?? [];
-    final isLoading =
-        widget.viewModel.loadingReplies[widget.workoutId] ?? false;
-    final isReplying =
-        widget.viewModel.replyingState[widget.workoutId] ?? false;
-
-    final authHeaders = widget.viewModel.authHeaders;
-
-    final l10n = AppLocalizations.of(context);
-
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (isLoading && replies.isEmpty)
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 12.0),
-              child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
-            )
-          else if (replies.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: Text(
-                l10n?.noCommentsYet ??
-                    'No comments yet. Be the first to comment!',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            )
-          else
-            ListView.separated(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: replies.length,
-              separatorBuilder: (context, index) => const SizedBox(height: 8),
-              itemBuilder: (context, index) {
-                final reply = replies[index];
-                final authorName = _getReplyAuthor(reply);
-                final avatarUrl = _getReplyAvatarUrl(reply);
-                final content = _cleanHtml(reply.content);
-
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CircleAvatar(
-                      radius: 14,
-                      backgroundColor: colorScheme.secondaryContainer,
-                      backgroundImage: avatarUrl != null
-                          ? NetworkImage(
-                              avatarUrl,
-                              headers:
-                                  authHeaders.isNotEmpty ? authHeaders : null,
-                            )
-                          : null,
-                      child: avatarUrl == null
-                          ? Text(
-                              authorName.characters.first.toUpperCase(),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: colorScheme.onSecondaryContainer,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            )
-                          : null,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: colorScheme.surface,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              authorName,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              content,
-                              style: theme.textTheme.bodyMedium,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  controller: _commentController,
-                  decoration: InputDecoration(
-                    hintText: l10n?.addComment ?? 'Add a comment...',
-                    isDense: true,
-                    filled: true,
-                    fillColor: colorScheme.surface,
-                    contentPadding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(20),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                  onSubmitted: (_) => _submitComment(),
-                ),
-              ),
-              const SizedBox(width: 8),
-              IconButton.filled(
-                icon: isReplying
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : const Icon(Icons.send, size: 18),
-                onPressed: isReplying ? null : _submitComment,
-              ),
-            ],
           ),
         ],
       ),

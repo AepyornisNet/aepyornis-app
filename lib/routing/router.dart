@@ -182,6 +182,7 @@ GoRouter createRouter(AuthRepository authRepository) {
                     final workoutDetailViewModel = WorkoutDetailViewModel(
                       workoutRepository: context.read(),
                       authRepository: context.read(),
+                      apiClient: context.read(),
                     );
 
                     workoutDetailViewModel.loadWorkout.run(id);
