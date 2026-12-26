@@ -3,6 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:aepyornis_app/ui/auth/login/view_models/login_viewmodel.dart';
 import 'package:aepyornis_app/ui/core/ui/main_scaffold.dart';
+import 'package:aepyornis_app/ui/equipment/view_models/equipment_detail_viewmodel.dart';
+import 'package:aepyornis_app/ui/equipment/view_models/equipment_edit_viewmodel.dart';
+import 'package:aepyornis_app/ui/equipment/view_models/equipment_list_viewmodel.dart';
+import 'package:aepyornis_app/ui/equipment/widgets/equipment_detail_screen.dart';
+import 'package:aepyornis_app/ui/equipment/widgets/equipment_edit_screen.dart';
+import 'package:aepyornis_app/ui/equipment/widgets/equipment_list_screen.dart';
 import 'package:aepyornis_app/ui/home/view_models/home_viewmodel.dart';
 import 'package:aepyornis_app/ui/home/widgets/home_screen.dart';
 import 'package:aepyornis_app/ui/measurement/view_models/measurement_list_viewmodel.dart';
@@ -141,6 +147,59 @@ GoRouter createRouter(AuthRepository authRepository) {
             ),
           );
         },
+      ),
+      GoRoute(
+        path: Routes.equipment,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) {
+          return EquipmentListScreen(
+            viewModel: EquipmentListViewModel(
+              equipmentRepository: context.read(),
+            ),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: 'create',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) {
+              return EquipmentEditScreen(
+                viewModel: EquipmentEditViewModel(
+                  equipmentRepository: context.read(),
+                ),
+              );
+            },
+          ),
+          GoRoute(
+            path: ':id',
+            parentNavigatorKey: _rootNavigatorKey,
+            builder: (context, state) {
+              final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+              return EquipmentDetailScreen(
+                viewModel: EquipmentDetailViewModel(
+                  equipmentRepository: context.read(),
+                  equipmentId: id,
+                ),
+              );
+            },
+            routes: [
+              GoRoute(
+                path: 'edit',
+                parentNavigatorKey: _rootNavigatorKey,
+                builder: (context, state) {
+                  final id =
+                      int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+                  return EquipmentEditScreen(
+                    viewModel: EquipmentEditViewModel(
+                      equipmentRepository: context.read(),
+                      equipmentId: id,
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         branches: [

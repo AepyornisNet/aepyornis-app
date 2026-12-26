@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/map_data/map_data.dart';
+import 'package:aepyornis_app/domain/models/planned_workout/planned_workout.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 import 'package:aepyornis_app/domain/models/user_summary/user_summary.dart';
 import 'package:aepyornis_app/domain/models/workout_attachment/workout_attachment.dart';
@@ -52,6 +53,10 @@ abstract class Workout with _$Workout {
     @JsonKey(name: 'locked') @Default(false) bool locked,
     @JsonKey(name: 'has_file') @Default(false) bool hasFile,
     @JsonKey(name: 'has_tracks') @Default(false) bool hasTracks,
+    @JsonKey(name: 'store_original_file') @Default(true) bool storeOriginalFile,
+    @JsonKey(name: 'metric_preferences')
+    Map<String, dynamic>? metricPreferences,
+    @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
     @JsonKey(name: 'activity_pub_published')
     @Default(false)
     bool activityPubPublished,
@@ -115,6 +120,9 @@ extension WorkoutOwnership on Workout {
   String? get apiRef => (publicUUID != null && publicUUID!.isNotEmpty)
       ? publicUUID
       : id?.toString();
+
+  bool get hasPlannedWorkout =>
+      plannedWorkout != null && plannedWorkout!.steps.isNotEmpty;
 
   WorkoutAttachment? get routeImageAttachment {
     for (final att in attachments) {

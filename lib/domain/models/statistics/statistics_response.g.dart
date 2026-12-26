@@ -46,9 +46,16 @@ _StatisticData _$StatisticDataFromJson(Map<String, dynamic> json) =>
       workouts: (json['workouts'] as num?)?.toInt(),
       durationSeconds: (json['duration_seconds'] as num?)?.toDouble(),
       distance: (json['distance'] as num?)?.toDouble(),
+      up: (json['up'] as num?)?.toDouble(),
+      down: (json['down'] as num?)?.toDouble(),
+      repetitions: (json['repetitions'] as num?)?.toInt(),
+      weight: (json['weight'] as num?)?.toDouble(),
       averageSpeed: (json['average_speed'] as num?)?.toDouble(),
       averageSpeedNoPause: (json['average_speed_no_pause'] as num?)?.toDouble(),
       maxSpeed: (json['max_speed'] as num?)?.toDouble(),
+      averageHeartRate: (json['average_heart_rate'] as num?)?.toDouble(),
+      averagePower: (json['average_power'] as num?)?.toDouble(),
+      averageCadence: (json['average_cadence'] as num?)?.toDouble(),
       duration: (json['duration'] as num?)?.toDouble(),
     );
 
@@ -58,9 +65,16 @@ Map<String, dynamic> _$StatisticDataToJson(_StatisticData instance) =>
       'workouts': instance.workouts,
       'duration_seconds': instance.durationSeconds,
       'distance': instance.distance,
+      'up': instance.up,
+      'down': instance.down,
+      'repetitions': instance.repetitions,
+      'weight': instance.weight,
       'average_speed': instance.averageSpeed,
       'average_speed_no_pause': instance.averageSpeedNoPause,
       'max_speed': instance.maxSpeed,
+      'average_heart_rate': instance.averageHeartRate,
+      'average_power': instance.averagePower,
+      'average_cadence': instance.averageCadence,
       'duration': instance.duration,
     };
 

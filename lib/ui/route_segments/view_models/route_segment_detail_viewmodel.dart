@@ -32,10 +32,14 @@ class RouteSegmentDetailViewModel extends ChangeNotifier {
   Map<String, String>? headersForUrl(String? url) =>
       _apiClient.headersForUrl(url);
 
-  bool get canDeleteReplies {
+  bool canDeleteReply(WorkoutReply reply) {
+    final currentId = _authRepository?.currentUser?.id;
+    if (currentId != null &&
+        (reply.userId == currentId || reply.user?.isOwn == true)) {
+      return true;
+    }
     final seg = segment;
-    if (seg == null) return false;
-    if (seg.canEdit) return true;
+    if (seg != null && seg.canEdit) return true;
     return _authRepository?.currentUser?.admin ?? false;
   }
 

@@ -6,6 +6,7 @@ import 'package:http/testing.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
+import 'package:aepyornis_app/domain/models/app_info/app_info.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
 import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
 
@@ -67,10 +68,6 @@ class _FakeAuthRepository extends AuthRepository {
     notifyListeners();
     return const Success(true);
   }
-
-  @override
-  Future<Result<String>> refreshWorkouts() async =>
-      const Success('Workouts refreshed');
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -193,8 +190,10 @@ void main() {
       expect(applyRes?.getOrNull(), 5);
       expect(repo.lastPurgeDisabledData, isTrue);
 
-      final refreshRes = await vm.refreshWorkouts.runAsync();
-      expect(refreshRes?.getOrNull(), 'Workouts refreshed');
+      // When server disables auto-import, saving clears auto_import_directory.
+      vm.appInfo = const AppInfo(autoImportEnabled: false);
+      await vm.saveProfile.runAsync();
+      expect(repo.lastUpdatePayload?['auto_import_directory'], '');
     });
 
     test('ApiClient getProfile, updateProfile, and applyMetricPreferences work',

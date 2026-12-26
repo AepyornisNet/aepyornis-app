@@ -2,12 +2,22 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 import 'package:aepyornis_app/ui/core/utils/workout_type_l10n.dart';
+import 'package:aepyornis_app/ui/statistic/heatmap/view_models/heatmap_viewmodel.dart';
+import 'package:aepyornis_app/ui/statistic/heatmap/widgets/heatmap_view.dart';
 import 'package:aepyornis_app/ui/statistic/overview/view_models/statistic_overview_viewmodel.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/active_equipment_card.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/activity_consistency_grid.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/measurements_trend_card.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/sport_breakdown_card.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/statistics_kpi_bar.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/weekday_distribution_card.dart';
+import 'package:aepyornis_app/ui/statistic/overview/widgets/yearly_comparison_card.dart';
 
 class StatisticOverviewScreen extends StatefulWidget {
   const StatisticOverviewScreen({super.key, required this.viewModel});
@@ -45,21 +55,29 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
 
             return Column(
               children: [
-                // Top Nav bar (Overview / Records)
+                // Top Nav bar (Overview / Heatmap / Records)
                 Padding(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 16.0, vertical: 8.0),
+                      horizontal: 12.0, vertical: 8.0),
                   child: SegmentedButton<int>(
                     segments: [
                       ButtonSegment<int>(
                         value: 0,
-                        label: Text(l10n.overview),
-                        icon: const Icon(Icons.bar_chart_rounded, size: 18),
+                        label: Text(l10n.overview,
+                            overflow: TextOverflow.ellipsis),
+                        icon: const Icon(Icons.bar_chart_rounded, size: 17),
                       ),
                       ButtonSegment<int>(
                         value: 1,
-                        label: Text(l10n.records),
-                        icon: const Icon(Icons.emoji_events_outlined, size: 18),
+                        label:
+                            Text(l10n.heatmap, overflow: TextOverflow.ellipsis),
+                        icon: const Icon(Icons.map_outlined, size: 17),
+                      ),
+                      ButtonSegment<int>(
+                        value: 2,
+                        label:
+                            Text(l10n.records, overflow: TextOverflow.ellipsis),
+                        icon: const Icon(Icons.emoji_events_outlined, size: 17),
                       ),
                     ],
                     selected: {vm.selectedTabIndex},
@@ -71,20 +89,25 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                   ),
                 ),
 
-                // Filters bar
-                _buildFilterBar(context, vm, l10n),
+                // Filters bar (shown on Overview & Records; Heatmap has its own map controls)
+                if (vm.selectedTabIndex != 1)
+                  _buildFilterBar(context, vm, l10n),
 
                 // Body content
                 Expanded(
-                  child: vm.isLoading && vm.statistics == null
-                      ? const Center(child: CircularProgressIndicator())
-                      : vm.errorMessage != null && vm.statistics == null
-                          ? _buildErrorView(context, vm, l10n)
-                          : vm.selectedTabIndex == 0
-                              ? _buildOverviewTab(
-                                  context, vm, l10n, colorScheme)
-                              : _buildRecordsTab(
-                                  context, vm, l10n, colorScheme),
+                  child: vm.selectedTabIndex == 1
+                      ? HeatmapView(
+                          viewModel: context.read<HeatmapViewModel>(),
+                        )
+                      : vm.isLoading && vm.statistics == null
+                          ? const Center(child: CircularProgressIndicator())
+                          : vm.errorMessage != null && vm.statistics == null
+                              ? _buildErrorView(context, vm, l10n)
+                              : vm.selectedTabIndex == 0
+                                  ? _buildOverviewTab(
+                                      context, vm, l10n, colorScheme)
+                                  : _buildRecordsTab(
+                                      context, vm, l10n, colorScheme),
                 ),
               ],
             );
@@ -101,9 +124,10 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
   ) {
     final sinceOptions = [
       {'key': '7 days', 'label': l10n.days7},
-      {'key': '1 month', 'label': l10n.month1},
+      {'key': '30 days', 'label': l10n.days30},
       {'key': '3 months', 'label': l10n.months3},
       {'key': '6 months', 'label': l10n.months6},
+      {'key': 'ytd', 'label': l10n.yearToDate},
       {'key': '1 year', 'label': l10n.year1},
       {'key': '2 years', 'label': l10n.years2},
       {'key': '5 years', 'label': l10n.years5},
@@ -112,22 +136,14 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
     ];
 
     final perOptions = [
+      {'key': 'auto', 'label': l10n.auto},
       {'key': 'day', 'label': l10n.day},
       {'key': 'week', 'label': l10n.week},
       {'key': 'month', 'label': l10n.month},
       {'key': 'year', 'label': l10n.year},
     ];
 
-    // Available Workout Types from Statistics response & records
-    final typesSet = <String>{'all'};
-    if (vm.statistics?.buckets != null) {
-      typesSet.addAll(vm.statistics!.buckets!.keys);
-    }
-    for (final r in vm.records) {
-      if (r.workoutType != null && r.workoutType!.isNotEmpty) {
-        typesSet.add(r.workoutType!);
-      }
-    }
+    final typesList = vm.availableWorkoutTypes;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
@@ -138,7 +154,9 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
               children: [
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    initialValue: vm.since,
+                    initialValue: sinceOptions.any((o) => o['key'] == vm.since)
+                        ? vm.since
+                        : '1 year',
                     decoration: InputDecoration(
                       labelText: l10n.since,
                       contentPadding: const EdgeInsets.symmetric(
@@ -189,16 +207,16 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
           ],
           DropdownButtonFormField<String>(
             initialValue:
-                typesSet.contains(vm.workoutType) ? vm.workoutType : 'all',
+                typesList.contains(vm.workoutType) ? vm.workoutType : 'all',
             decoration: InputDecoration(
-              labelText: l10n.source == 'Source' ? 'Sport' : 'Sport',
+              labelText: l10n.workoutType,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            items: typesSet.map((t) {
+            items: typesList.map((t) {
               final formattedLabel = getLocalizedWorkoutTypeName(context, t);
               return DropdownMenuItem<String>(
                 value: t,
@@ -256,7 +274,12 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
     ColorScheme colorScheme,
   ) {
     final stats = vm.statistics;
-    if (stats == null || stats.buckets == null || stats.buckets!.isEmpty) {
+    final insights = vm.insights;
+    final resolvedPer = vm.resolvedPer;
+    final hasBuckets =
+        stats != null && stats.buckets != null && stats.buckets!.isNotEmpty;
+
+    if (!hasBuckets && insights == null) {
       return Center(
         child: Text(
           l10n.noStatisticsAvailable,
@@ -267,137 +290,284 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
       );
     }
 
-    final aggregated =
-        _aggregateBuckets(stats.buckets!, vm.workoutType, vm.per);
+    final aggregated = hasBuckets
+        ? _aggregateBuckets(stats.buckets!, vm.workoutType, resolvedPer)
+        : null;
     final speedUnit = preferredSpeedUnit(context);
     final isPace = isPaceWorkoutType(vm.workoutType);
 
-    if (aggregated.bucketKeys.isEmpty) {
-      return Center(
-        child: Text(
-          l10n.noStatisticsAvailable,
-          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
+    final availableVolumeMetrics = <({
+      String key,
+      String label,
+      IconData icon,
+      Color color,
+      List<double> series,
+      String Function(double) tooltip,
+      String Function(double) yAxis,
+    })>[
+      if (aggregated != null) ...[
+        (
+          key: 'duration_seconds',
+          label: l10n.total_duration,
+          icon: Icons.timer_outlined,
+          color: Colors.orange,
+          series: aggregated.durationSeries,
+          tooltip: (val) => formatWorkoutDuration(val.toInt()),
+          yAxis: (val) => '${(val / 3600).toStringAsFixed(1)}h',
         ),
-      );
-    }
+        (
+          key: 'distance',
+          label: l10n.total_distance,
+          icon: Icons.straighten,
+          color: Colors.green,
+          series: aggregated.distanceSeries,
+          tooltip: (val) => '${(val / 1000).toStringAsFixed(2)} km',
+          yAxis: (val) => '${(val / 1000).toStringAsFixed(0)} km',
+        ),
+        (
+          key: 'up',
+          label: l10n.total_up,
+          icon: Icons.terrain_rounded,
+          color: Colors.teal,
+          series: aggregated.upSeries,
+          tooltip: (val) => '${val.round()} m',
+          yAxis: (val) => '${val.round()}m',
+        ),
+        (
+          key: 'workouts',
+          label: l10n.workoutsCount,
+          icon: Icons.fitness_center_rounded,
+          color: colorScheme.primary,
+          series: aggregated.workoutsSeries,
+          tooltip: (val) => '${val.toInt()}',
+          yAxis: (val) => val.toInt().toString(),
+        ),
+        if (aggregated.hasRepetitions)
+          (
+            key: 'repetitions',
+            label: l10n.repetitions,
+            icon: Icons.repeat_rounded,
+            color: Colors.indigo,
+            series: aggregated.repetitionsSeries,
+            tooltip: (val) => '${val.toInt()}',
+            yAxis: (val) => val.toInt().toString(),
+          ),
+        if (aggregated.hasWeight)
+          (
+            key: 'weight',
+            label: l10n.weight,
+            icon: Icons.monitor_weight_outlined,
+            color: Colors.brown,
+            series: aggregated.weightSeries,
+            tooltip: (val) => '${val.toStringAsFixed(1)} kg',
+            yAxis: (val) => '${val.toStringAsFixed(0)}kg',
+          ),
+      ],
+    ];
+
+    final activeVolume = availableVolumeMetrics.isEmpty
+        ? null
+        : availableVolumeMetrics.firstWhere(
+            (m) => m.key == vm.selectedVolumeMetric,
+            orElse: () => availableVolumeMetrics.first,
+          );
 
     return RefreshIndicator(
       onRefresh: vm.loadData,
       child: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          // Stat Summary Header Cards
-          _buildSummaryCards(context, aggregated, l10n, colorScheme),
-          const SizedBox(height: 20),
-
-          // Chart 1: Workouts Count
-          _buildChartCard(
-            context,
-            title: l10n.workoutsCount,
-            icon: Icons.fitness_center_rounded,
-            chartWidget: _StatisticChart(
-              bucketKeys: aggregated.bucketKeys,
-              seriesData: aggregated.workoutsSeries,
-              per: vm.per,
-              tooltipFormatter: (val) => '${val.toInt()}',
-              yAxisFormatter: (val) => val.toInt().toString(),
-              chartColor: colorScheme.primary,
-            ),
-          ),
+          // 1. KPI Bar (from /statistics/insights) or legacy summary cards fallback
+          if (insights != null)
+            StatisticsKpiBar(insights: insights)
+          else if (aggregated != null)
+            _buildLegacySummaryCards(context, aggregated, l10n, colorScheme),
           const SizedBox(height: 16),
 
-          // Chart 2: Total Duration
-          _buildChartCard(
-            context,
-            title: l10n.total_duration,
-            icon: Icons.timer_outlined,
-            chartWidget: _StatisticChart(
-              bucketKeys: aggregated.bucketKeys,
-              seriesData: aggregated.durationSeries,
-              per: vm.per,
-              tooltipFormatter: (val) => formatWorkoutDuration(val.toInt()),
-              yAxisFormatter: (val) => '${(val / 3600).toStringAsFixed(1)}h',
-              chartColor: Colors.orange,
+          // 2. Primary Volume Trend Chart with Metric Switcher
+          if (aggregated != null &&
+              aggregated.bucketKeys.isNotEmpty &&
+              activeVolume != null) ...[
+            Card(
+              elevation: 1,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: availableVolumeMetrics.map((m) {
+                          final selected = m.key == activeVolume.key;
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              avatar: Icon(
+                                m.icon,
+                                size: 16,
+                                color: selected ? Colors.white : m.color,
+                              ),
+                              label: Text(m.label),
+                              selected: selected,
+                              selectedColor: m.color,
+                              labelStyle: TextStyle(
+                                color: selected ? Colors.white : null,
+                                fontWeight: selected ? FontWeight.bold : null,
+                              ),
+                              onSelected: (isSel) {
+                                if (isSel) vm.setSelectedVolumeMetric(m.key);
+                              },
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    SizedBox(
+                      height: 205,
+                      child: _StatisticChart(
+                        bucketKeys: aggregated.bucketKeys,
+                        seriesData: activeVolume.series,
+                        per: resolvedPer,
+                        tooltipFormatter: activeVolume.tooltip,
+                        yAxisFormatter: activeVolume.yAxis,
+                        chartColor: activeVolume.color,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
 
-          // Chart 3: Total Distance
-          _buildChartCard(
-            context,
-            title: l10n.total_distance,
-            icon: Icons.straighten,
-            chartWidget: _StatisticChart(
-              bucketKeys: aggregated.bucketKeys,
-              seriesData: aggregated.distanceSeries,
-              per: vm.per,
-              tooltipFormatter: (val) =>
-                  '${(val / 1000).toStringAsFixed(2)} km',
-              yAxisFormatter: (val) => '${(val / 1000).toStringAsFixed(0)} km',
-              chartColor: Colors.green,
+          // 3. Sport Breakdown (when viewing all sports)
+          if (vm.workoutType == 'all' && hasBuckets) ...[
+            SportBreakdownCard(
+              buckets: stats.buckets!,
+              onSelectSport: vm.setWorkoutType,
             ),
-          ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
 
-          // Chart 4: Average Speed / Pace
-          _buildChartCard(
-            context,
-            title: isPace ? l10n.average_pace : l10n.average_speed,
-            icon: Icons.speed,
-            chartWidget: _StatisticChart(
-              bucketKeys: aggregated.bucketKeys,
-              seriesData: aggregated.speedSeries,
-              per: vm.per,
-              tooltipFormatter: (val) => formatSpeedOrPace(
-                val,
-                workoutType: vm.workoutType,
-                speedUnit: speedUnit,
-                decimals: 1,
-              ),
-              yAxisFormatter: (val) => formatSpeedOrPace(
-                val,
-                workoutType: vm.workoutType,
-                speedUnit: speedUnit,
-                decimals: isPace ? 2 : 0,
-              ),
-              chartColor: Colors.blue,
-            ),
-          ),
-          const SizedBox(height: 16),
+          // 4. Activity Consistency Grid
+          if (insights != null && insights.dailyActivity.isNotEmpty) ...[
+            ActivityConsistencyGrid(dailyActivity: insights.dailyActivity),
+            const SizedBox(height: 16),
+          ],
 
-          // Chart 5: Max Speed / Pace
-          _buildChartCard(
-            context,
-            title: isPace ? l10n.max_pace : l10n.max_speed,
-            icon: Icons.flash_on,
-            chartWidget: _StatisticChart(
-              bucketKeys: aggregated.bucketKeys,
-              seriesData: aggregated.maxSpeedSeries,
-              per: vm.per,
-              tooltipFormatter: (val) => formatSpeedOrPace(
-                val,
-                workoutType: vm.workoutType,
-                speedUnit: speedUnit,
-                decimals: 1,
+          // 5. Weekday Distribution
+          if (insights != null && insights.weekdayTotals.isNotEmpty) ...[
+            WeekdayDistributionCard(weekdayTotals: insights.weekdayTotals),
+            const SizedBox(height: 16),
+          ],
+
+          // 6. Yearly Comparison
+          if (insights != null && insights.yearlyComparison.isNotEmpty) ...[
+            YearlyComparisonCard(series: insights.yearlyComparison),
+            const SizedBox(height: 16),
+          ],
+
+          // 7. Performance Charts (Speed/Pace, HR, Power, Cadence)
+          if (aggregated != null && aggregated.bucketKeys.isNotEmpty) ...[
+            if (aggregated.hasSpeed) ...[
+              _buildChartCard(
+                context,
+                title: isPace ? l10n.average_pace : l10n.average_speed,
+                icon: Icons.speed,
+                chartWidget: _StatisticChart(
+                  bucketKeys: aggregated.bucketKeys,
+                  seriesData: aggregated.speedSeries,
+                  per: resolvedPer,
+                  tooltipFormatter: (val) => formatSpeedOrPace(
+                    val,
+                    workoutType: vm.workoutType,
+                    speedUnit: speedUnit,
+                    decimals: 1,
+                  ),
+                  yAxisFormatter: (val) => formatSpeedOrPace(
+                    val,
+                    workoutType: vm.workoutType,
+                    speedUnit: speedUnit,
+                    decimals: isPace ? 2 : 0,
+                  ),
+                  chartColor: Colors.blue,
+                ),
               ),
-              yAxisFormatter: (val) => formatSpeedOrPace(
-                val,
-                workoutType: vm.workoutType,
-                speedUnit: speedUnit,
-                decimals: isPace ? 2 : 0,
+              const SizedBox(height: 16),
+            ],
+            if (aggregated.hasHeartRate) ...[
+              _buildChartCard(
+                context,
+                title: l10n.avgHeartRate,
+                icon: Icons.favorite_rounded,
+                chartWidget: _StatisticChart(
+                  bucketKeys: aggregated.bucketKeys,
+                  seriesData: aggregated.heartRateSeries,
+                  per: resolvedPer,
+                  tooltipFormatter: (val) => '${val.round()} bpm',
+                  yAxisFormatter: (val) => '${val.round()}',
+                  chartColor: Colors.red,
+                ),
               ),
-              chartColor: Colors.purple,
-            ),
-          ),
-          const SizedBox(height: 24),
+              const SizedBox(height: 16),
+            ],
+            if (aggregated.hasPower) ...[
+              _buildChartCard(
+                context,
+                title: l10n.avgPower,
+                icon: Icons.bolt_rounded,
+                chartWidget: _StatisticChart(
+                  bucketKeys: aggregated.bucketKeys,
+                  seriesData: aggregated.powerSeries,
+                  per: resolvedPer,
+                  tooltipFormatter: (val) => '${val.round()} W',
+                  yAxisFormatter: (val) => '${val.round()}W',
+                  chartColor: Colors.purple,
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+            if (aggregated.hasCadence) ...[
+              _buildChartCard(
+                context,
+                title: l10n.avgCadence,
+                icon: Icons.rotate_right_rounded,
+                chartWidget: _StatisticChart(
+                  bucketKeys: aggregated.bucketKeys,
+                  seriesData: aggregated.cadenceSeries,
+                  per: resolvedPer,
+                  tooltipFormatter: (val) => '${val.round()} rpm',
+                  yAxisFormatter: (val) => '${val.round()}',
+                  chartColor: Colors.deepOrange,
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ],
+
+          // 8. Active Equipment
+          if (insights != null && insights.activeEquipment.isNotEmpty) ...[
+            ActiveEquipmentCard(equipment: insights.activeEquipment),
+            const SizedBox(height: 16),
+          ],
+
+          // 9. Measurements Trend Card
+          if (vm.measurements.length >= 2) ...[
+            MeasurementsTrendCard(measurements: vm.measurements),
+            const SizedBox(height: 16),
+          ],
+
+          const SizedBox(height: 16),
         ],
       ),
     );
   }
 
-  Widget _buildSummaryCards(
+  Widget _buildLegacySummaryCards(
     BuildContext context,
     _AggregatedStats aggregated,
     AppLocalizations l10n,
@@ -553,7 +723,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header: Activity Type
             Row(
               children: [
                 Icon(Icons.emoji_events,
@@ -568,7 +737,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
               ],
             ),
             const Divider(height: 24),
-
             if (record.distance != null && record.distance!.value != null)
               _RecordRow(
                 icon: Icons.straighten,
@@ -578,7 +746,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 date: record.distance!.date,
                 workoutId: record.distance!.workoutId,
               ),
-
             if (record.duration != null && record.duration!.value != null)
               _RecordRow(
                 icon: Icons.timer_outlined,
@@ -587,7 +754,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 date: record.duration!.date,
                 workoutId: record.duration!.workoutId,
               ),
-
             if (record.maxSpeed != null && record.maxSpeed!.value != null)
               _RecordRow(
                 icon: Icons.flash_on,
@@ -601,7 +767,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 date: record.maxSpeed!.date,
                 workoutId: record.maxSpeed!.workoutId,
               ),
-
             if (record.averageSpeed != null &&
                 record.averageSpeed!.value != null)
               _RecordRow(
@@ -616,7 +781,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 date: record.averageSpeed!.date,
                 workoutId: record.averageSpeed!.workoutId,
               ),
-
             if (record.totalUp != null && record.totalUp!.value != null)
               _RecordRow(
                 icon: Icons.arrow_upward,
@@ -625,8 +789,6 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
                 date: record.totalUp!.date,
                 workoutId: record.totalUp!.workoutId,
               ),
-
-            // Distance milestone records
             if (record.distanceRecords != null &&
                 record.distanceRecords!.isNotEmpty) ...[
               const SizedBox(height: 12),
@@ -670,17 +832,25 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
     String selectedType,
     String per,
   ) {
-    final Map<String, double> workoutsMap = {};
-    final Map<String, double> durationMap = {};
-    final Map<String, double> distanceMap = {};
-    final Map<String, double> speedMap = {};
-    final Map<String, double> maxSpeedMap = {};
+    final workoutsMap = <String, double>{};
+    final durationMap = <String, double>{};
+    final distanceMap = <String, double>{};
+    final upMap = <String, double>{};
+    final repsMap = <String, double>{};
+    final weightMap = <String, double>{};
+    final speedMap = <String, double>{};
+    final hrSum = <String, double>{};
+    final hrWeight = <String, double>{};
+    final powSum = <String, double>{};
+    final powWeight = <String, double>{};
+    final cadSum = <String, double>{};
+    final cadWeight = <String, double>{};
 
     double totalWorkouts = 0;
     double totalDuration = 0;
     double totalDistance = 0;
 
-    final Set<String> rawBucketKeys = {};
+    final rawBucketKeys = <String>{};
 
     for (final entry in bucketsMap.entries) {
       final sportKey = entry.key;
@@ -693,25 +863,43 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
       if (sportBucket.buckets == null) continue;
 
       for (final bEntry in sportBucket.buckets!.entries) {
-        final rawKey = bEntry.key;
-        final normKey = _normalizeBucketKey(rawKey, per);
+        final normKey = _normalizeBucketKey(bEntry.key, per);
         final data = bEntry.value;
         rawBucketKeys.add(normKey);
 
         final workouts = (data.workouts ?? 0).toDouble();
         final duration = data.durationSeconds ?? (data.duration ?? 0);
         final distance = data.distance ?? 0;
+        final up = data.up ?? 0;
+        final reps = (data.repetitions ?? 0).toDouble();
+        final weight = data.weight ?? 0;
         final speed = data.averageSpeed ?? 0;
-        final maxSpeed = data.maxSpeed ?? 0;
+        final hr = data.averageHeartRate ?? 0;
+        final pow = data.averagePower ?? 0;
+        final cad = data.averageCadence ?? 0;
+        final w = duration > 0 ? duration : (workouts > 0 ? workouts : 1.0);
 
         workoutsMap[normKey] = (workoutsMap[normKey] ?? 0) + workouts;
         durationMap[normKey] = (durationMap[normKey] ?? 0) + duration;
         distanceMap[normKey] = (distanceMap[normKey] ?? 0) + distance;
+        upMap[normKey] = (upMap[normKey] ?? 0) + up;
+        repsMap[normKey] = (repsMap[normKey] ?? 0) + reps;
+        weightMap[normKey] = (weightMap[normKey] ?? 0) + weight;
         speedMap[normKey] =
             (speedMap[normKey] ?? 0) < speed ? speed : (speedMap[normKey] ?? 0);
-        maxSpeedMap[normKey] = (maxSpeedMap[normKey] ?? 0) < maxSpeed
-            ? maxSpeed
-            : (maxSpeedMap[normKey] ?? 0);
+
+        if (hr > 0) {
+          hrSum[normKey] = (hrSum[normKey] ?? 0) + hr * w;
+          hrWeight[normKey] = (hrWeight[normKey] ?? 0) + w;
+        }
+        if (pow > 0) {
+          powSum[normKey] = (powSum[normKey] ?? 0) + pow * w;
+          powWeight[normKey] = (powWeight[normKey] ?? 0) + w;
+        }
+        if (cad > 0) {
+          cadSum[normKey] = (cadSum[normKey] ?? 0) + cad * w;
+          cadWeight[normKey] = (cadWeight[normKey] ?? 0) + w;
+        }
 
         totalWorkouts += workouts;
         totalDuration += duration;
@@ -721,19 +909,26 @@ class _StatisticOverviewScreenState extends State<StatisticOverviewScreen> {
 
     final sortedKeys = rawBucketKeys.toList()..sort();
 
-    final workoutsSeries = sortedKeys.map((k) => workoutsMap[k] ?? 0).toList();
-    final durationSeries = sortedKeys.map((k) => durationMap[k] ?? 0).toList();
-    final distanceSeries = sortedKeys.map((k) => distanceMap[k] ?? 0).toList();
-    final speedSeries = sortedKeys.map((k) => speedMap[k] ?? 0).toList();
-    final maxSpeedSeries = sortedKeys.map((k) => maxSpeedMap[k] ?? 0).toList();
+    List<double> weightedAvg(
+      Map<String, double> sums,
+      Map<String, double> weights,
+    ) =>
+        sortedKeys
+            .map((k) => (weights[k] ?? 0) > 0 ? (sums[k]! / weights[k]!) : 0.0)
+            .toList();
 
     return _AggregatedStats(
       bucketKeys: sortedKeys,
-      workoutsSeries: workoutsSeries,
-      durationSeries: durationSeries,
-      distanceSeries: distanceSeries,
-      speedSeries: speedSeries,
-      maxSpeedSeries: maxSpeedSeries,
+      workoutsSeries: sortedKeys.map((k) => workoutsMap[k] ?? 0).toList(),
+      durationSeries: sortedKeys.map((k) => durationMap[k] ?? 0).toList(),
+      distanceSeries: sortedKeys.map((k) => distanceMap[k] ?? 0).toList(),
+      upSeries: sortedKeys.map((k) => upMap[k] ?? 0).toList(),
+      repetitionsSeries: sortedKeys.map((k) => repsMap[k] ?? 0).toList(),
+      weightSeries: sortedKeys.map((k) => weightMap[k] ?? 0).toList(),
+      speedSeries: sortedKeys.map((k) => speedMap[k] ?? 0).toList(),
+      heartRateSeries: weightedAvg(hrSum, hrWeight),
+      powerSeries: weightedAvg(powSum, powWeight),
+      cadenceSeries: weightedAvg(cadSum, cadWeight),
       totalWorkouts: totalWorkouts.toInt(),
       totalDuration: totalDuration,
       totalDistance: totalDistance,
@@ -789,8 +984,13 @@ class _AggregatedStats {
     required this.workoutsSeries,
     required this.durationSeries,
     required this.distanceSeries,
+    required this.upSeries,
+    required this.repetitionsSeries,
+    required this.weightSeries,
     required this.speedSeries,
-    required this.maxSpeedSeries,
+    required this.heartRateSeries,
+    required this.powerSeries,
+    required this.cadenceSeries,
     required this.totalWorkouts,
     required this.totalDuration,
     required this.totalDistance,
@@ -800,12 +1000,24 @@ class _AggregatedStats {
   final List<double> workoutsSeries;
   final List<double> durationSeries;
   final List<double> distanceSeries;
+  final List<double> upSeries;
+  final List<double> repetitionsSeries;
+  final List<double> weightSeries;
   final List<double> speedSeries;
-  final List<double> maxSpeedSeries;
+  final List<double> heartRateSeries;
+  final List<double> powerSeries;
+  final List<double> cadenceSeries;
 
   final int totalWorkouts;
   final double totalDuration;
   final double totalDistance;
+
+  bool get hasRepetitions => repetitionsSeries.any((v) => v > 0);
+  bool get hasWeight => weightSeries.any((v) => v > 0);
+  bool get hasSpeed => speedSeries.any((v) => v > 0);
+  bool get hasHeartRate => heartRateSeries.any((v) => v > 0);
+  bool get hasPower => powerSeries.any((v) => v > 0);
+  bool get hasCadence => cadenceSeries.any((v) => v > 0);
 }
 
 class _SummaryTile extends StatelessWidget {

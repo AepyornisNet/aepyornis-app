@@ -2150,7 +2150,7 @@ abstract class AppLocalizations {
   /// No description provided for @actionsSettingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Refresh workouts & apply metric visibility'**
+  /// **'Apply metric visibility to existing workouts'**
   String get actionsSettingsSubtitle;
 
   /// No description provided for @refreshAllWorkouts.
@@ -2932,6 +2932,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Upload'**
   String get cropAndUpload;
+
+  /// No description provided for @tabPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get tabPlanned;
+
+  /// No description provided for @plannedWorkout.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned workout'**
+  String get plannedWorkout;
+
+  /// No description provided for @inTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'In target'**
+  String get inTarget;
+
+  /// No description provided for @belowTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Below'**
+  String get belowTarget;
+
+  /// No description provided for @aboveTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Above'**
+  String get aboveTarget;
+
+  /// No description provided for @showTargets.
+  ///
+  /// In en, this message translates to:
+  /// **'Targets'**
+  String get showTargets;
+
+  /// No description provided for @planned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get planned;
+
+  /// No description provided for @actual.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual'**
+  String get actual;
+
+  /// No description provided for @target.
+  ///
+  /// In en, this message translates to:
+  /// **'Target'**
+  String get target;
+
+  /// No description provided for @actualAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual avg'**
+  String get actualAvg;
+
+  /// No description provided for @step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get step;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get skipped;
+
+  /// No description provided for @intensityWarmup.
+  ///
+  /// In en, this message translates to:
+  /// **'Warmup'**
+  String get intensityWarmup;
+
+  /// No description provided for @intensityActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get intensityActive;
+
+  /// No description provided for @intensityRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest'**
+  String get intensityRest;
+
+  /// No description provided for @intensityRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery'**
+  String get intensityRecovery;
+
+  /// No description provided for @intensityCooldown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooldown'**
+  String get intensityCooldown;
+
+  /// No description provided for @intensityInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get intensityInterval;
+
+  /// No description provided for @heatmap.
+  ///
+  /// In en, this message translates to:
+  /// **'Heatmap'**
+  String get heatmap;
+
+  /// No description provided for @colorMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Color mode'**
+  String get colorMode;
+
+  /// No description provided for @colorModeFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire'**
+  String get colorModeFire;
+
+  /// No description provided for @colorModeOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get colorModeOcean;
+
+  /// No description provided for @colorModeSport.
+  ///
+  /// In en, this message translates to:
+  /// **'By sport'**
+  String get colorModeSport;
+
+  /// No description provided for @intensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Intensity'**
+  String get intensity;
+
+  /// No description provided for @showStartPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Show start points'**
+  String get showStartPoints;
+
+  /// No description provided for @includeIndoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Include indoor workouts'**
+  String get includeIndoor;
+
+  /// No description provided for @fitToTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit to tracks'**
+  String get fitToTracks;
+
+  /// No description provided for @workoutsAtThisSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 workout at this spot} other{{count} workouts pass here}}'**
+  String workoutsAtThisSpot(int count);
+
+  /// No description provided for @noTracksFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS tracks found for these filters'**
+  String get noTracksFound;
+
+  /// No description provided for @yearToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Year to date'**
+  String get yearToDate;
+
+  /// No description provided for @days30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get days30;
+
+  /// No description provided for @auto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get auto;
+
+  /// No description provided for @activeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Active days'**
+  String get activeDays;
+
+  /// No description provided for @currentStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Current streak'**
+  String get currentStreak;
+
+  /// No description provided for @longestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get longestStreak;
+
+  /// No description provided for @sportBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport breakdown'**
+  String get sportBreakdown;
+
+  /// No description provided for @activityConsistency.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity consistency'**
+  String get activityConsistency;
+
+  /// No description provided for @weekdayDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday distribution'**
+  String get weekdayDistribution;
+
+  /// No description provided for @yearlyComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly comparison'**
+  String get yearlyComparison;
+
+  /// No description provided for @activeEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Active equipment'**
+  String get activeEquipment;
+
+  /// No description provided for @measurementsTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Measurements trend'**
+  String get measurementsTrend;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @equipmentSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage gear and default workout types'**
+  String get equipmentSubtitle;
+
+  /// No description provided for @addEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add equipment'**
+  String get addEquipment;
+
+  /// No description provided for @editEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit equipment'**
+  String get editEquipment;
+
+  /// No description provided for @deleteEquipment.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete equipment'**
+  String get deleteEquipment;
+
+  /// No description provided for @deleteEquipmentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"?'**
+  String deleteEquipmentConfirm(String name);
+
+  /// No description provided for @defaultForWorkoutTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Default for workout types'**
+  String get defaultForWorkoutTypes;
+
+  /// No description provided for @filterWorkoutTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter workout types...'**
+  String get filterWorkoutTypes;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get active;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @usageStats.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage statistics'**
+  String get usageStats;
+
+  /// No description provided for @lastUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used'**
+  String get lastUsed;
+
+  /// No description provided for @noEquipmentFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No equipment found'**
+  String get noEquipmentFound;
+
+  /// No description provided for @equipmentSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment saved'**
+  String get equipmentSaved;
+
+  /// No description provided for @equipmentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipment deleted'**
+  String get equipmentDeleted;
+
+  /// No description provided for @purgeMetricsAndFileOnSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently purge {metrics} and original file on save'**
+  String purgeMetricsAndFileOnSave(String metrics);
+
+  /// No description provided for @purgeFileOnSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently purge original file on save'**
+  String get purgeFileOnSave;
+
+  /// No description provided for @purgeMetricsOnSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently purge {metrics} data on save'**
+  String purgeMetricsOnSave(String metrics);
 }
 
 class _AppLocalizationsDelegate

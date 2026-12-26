@@ -721,7 +721,7 @@ class _RouteSegmentDetailScreenState extends State<RouteSegmentDetailScreen> {
                   isSubmitting: widget.viewModel.isSubmittingReply,
                   resolveUrl: widget.viewModel.resolveUrl,
                   headersForUrl: widget.viewModel.headersForUrl,
-                  canDeleteReply: (_) => widget.viewModel.canDeleteReplies,
+                  canDeleteReply: widget.viewModel.canDeleteReply,
                   onSubmit: widget.viewModel.createReply,
                   onDeleteReply: widget.viewModel.deleteReply,
                 ),

@@ -3,10 +3,21 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:aepyornis_app/data/repositories/auth/auth_repository.dart';
 import 'package:aepyornis_app/data/services/api/api_client.dart';
 import 'package:aepyornis_app/domain/models/route_segment/route_segment_detail.dart';
+import 'package:aepyornis_app/domain/models/user/user.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/domain/models/workout_reply/workout_reply.dart';
 import 'package:aepyornis_app/ui/route_segments/view_models/route_segment_detail_viewmodel.dart';
+
+class _FakeAuthRepo extends Fake implements AuthRepository {
+  _FakeAuthRepo(this._user);
+  final User? _user;
+
+  @override
+  User? get currentUser => _user;
+}
 
 void main() {
   group('Route Segment Detail & Workout Matches', () {
@@ -158,6 +169,29 @@ void main() {
 
       final gpxRes = await vm.downloadGpx.runAsync();
       expect(utf8.decode(gpxRes!.getOrThrow()), '<gpx></gpx>');
+    });
+
+    test(
+        'reply author can delete own route segment reply without segment edit permission',
+        () {
+      final client = ApiClient()..apiUrlProvider = () => 'https://example.com';
+      final vm = RouteSegmentDetailViewModel(
+        apiClient: client,
+        segmentId: 42,
+        authRepository: _FakeAuthRepo(const User(id: 7, admin: false)),
+      );
+      vm.segment = RouteSegmentDetail.fromJson({
+        'id': 42,
+        'name': 'River Sprint',
+        'can_edit': false,
+      });
+
+      final ownReply = const WorkoutReply(id: 1, userId: 7, content: 'Nice!');
+      final otherReply =
+          const WorkoutReply(id: 2, userId: 99, content: 'Great');
+
+      expect(vm.canDeleteReply(ownReply), isTrue);
+      expect(vm.canDeleteReply(otherReply), isFalse);
     });
   });
 }

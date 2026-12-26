@@ -9,6 +9,7 @@ import 'package:aepyornis_app/data/services/share_intent_service.dart';
 import 'package:aepyornis_app/domain/models/equipment/equipment.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
 import 'package:aepyornis_app/domain/models/workout_type/workout_type.dart';
+import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
 
 class WorkoutCreateViewModel extends ChangeNotifier {
   static const List<String> supportedExtensions = [
@@ -26,6 +27,7 @@ class WorkoutCreateViewModel extends ChangeNotifier {
   })  : _workoutRepository = workoutRepository,
         _authRepository = authRepository,
         _shareIntentService = shareIntentService {
+    _applyProfileMetricDefaults();
     _shareIntentService?.addListener(_onShareIntentChanged);
     _checkAndProcessShareIntent();
   }
@@ -127,6 +129,119 @@ class WorkoutCreateViewModel extends ChangeNotifier {
   final List<int> _selectedEquipmentIds = [];
   List<int> get selectedEquipmentIds => _selectedEquipmentIds;
 
+  // Per-workout metric storage & visibility (matching ab82926c)
+  static const List<String> metricKeys = ProfileSettingsViewModel.allMetricKeys;
+  static const List<String> _privateByDefaultMetrics = [
+    'heart-rate',
+    'respiration-rate',
+  ];
+
+  bool _hasOriginalFile = false;
+  bool get hasOriginalFile => _hasOriginalFile;
+
+  bool _storeOriginalFile = true;
+  bool get storeOriginalFile => _storeOriginalFile;
+
+  Map<String, MetricPreference> _metricPreferences =
+      _defaultMetricPreferences();
+  Map<String, MetricPreference> get metricPreferences => _metricPreferences;
+
+  Map<String, MetricPreference> _initialMetricPreferences =
+      _defaultMetricPreferences();
+
+  bool _purgeDisabledData = false;
+  bool get purgeDisabledData => _purgeDisabledData;
+
+  bool get showOriginalFileWarning {
+    if (!_storeOriginalFile) return false;
+    return metricKeys.any((k) => !(_metricPreferences[k]?.store ?? true));
+  }
+
+  bool get willPurgeOriginalFile => !_storeOriginalFile && _hasOriginalFile;
+
+  List<String> get newlyDisabledMetricKeys {
+    return metricKeys
+        .where((key) =>
+            (_initialMetricPreferences[key]?.store ?? true) &&
+            !(_metricPreferences[key]?.store ?? true))
+        .toList();
+  }
+
+  bool get showPurgeOption =>
+      _isEditMode &&
+      (willPurgeOriginalFile || newlyDisabledMetricKeys.isNotEmpty);
+
+  static String _defaultVisibilityForMetric(String key) =>
+      _privateByDefaultMetrics.contains(key) ? '' : 'public';
+
+  static Map<String, MetricPreference> _defaultMetricPreferences() {
+    return {
+      for (final key in metricKeys)
+        key: MetricPreference(visibility: _defaultVisibilityForMetric(key)),
+    };
+  }
+
+  static Map<String, MetricPreference> _normalizeMetricPreferences(
+    Map<String, dynamic>? raw,
+  ) {
+    final base = _defaultMetricPreferences();
+    if (raw == null) return base;
+    for (final key in metricKeys) {
+      final entry = raw[key];
+      if (entry is Map<String, dynamic>) {
+        final store = entry['store'] is bool ? entry['store'] as bool : true;
+        final vis = entry['visibility'] is String
+            ? entry['visibility'] as String
+            : _defaultVisibilityForMetric(key);
+        base[key] = MetricPreference(store: store, visibility: vis);
+      }
+    }
+    return base;
+  }
+
+  void _applyProfileMetricDefaults() {
+    final profile = _authRepository?.currentUser?.profile;
+    if (profile == null) return;
+    _storeOriginalFile = profile.storeOriginalFile;
+    final normalized =
+        _normalizeMetricPreferences(profile.defaultMetricPreferences);
+    _metricPreferences = Map.of(normalized);
+    _initialMetricPreferences = Map.of(normalized);
+    _visibility = profile.defaultWorkoutVisibility;
+  }
+
+  void setStoreOriginalFile(bool value) {
+    if (value != _storeOriginalFile) {
+      _storeOriginalFile = value;
+      if (!showPurgeOption) {
+        _purgeDisabledData = false;
+      }
+      notifyListeners();
+    }
+  }
+
+  void setMetricStore(String key, bool store) {
+    final current = _metricPreferences[key] ?? const MetricPreference();
+    _metricPreferences[key] = current.copyWith(store: store);
+    if (!showPurgeOption) {
+      _purgeDisabledData = false;
+    }
+    notifyListeners();
+  }
+
+  void setMetricVisibility(String key, String visibility) {
+    final current = _metricPreferences[key] ?? const MetricPreference();
+    _metricPreferences[key] = current.copyWith(visibility: visibility);
+    notifyListeners();
+  }
+
+  void setPurgeDisabledData(bool value) {
+    if (value != _purgeDisabledData) {
+      _purgeDisabledData = value;
+      notifyListeners();
+    }
+  }
+
   // Computed field visibility
   WorkoutTypeOption? get currentTypeOption {
     try {
@@ -202,6 +317,14 @@ class WorkoutCreateViewModel extends ChangeNotifier {
         _weightKg = workout.totalWeight;
         _manualNotes = workout.notes;
         _customType = workout.customType ?? '';
+
+        _hasOriginalFile = workout.hasFile;
+        _storeOriginalFile = workout.storeOriginalFile;
+        final normalizedPrefs =
+            _normalizeMetricPreferences(workout.metricPreferences);
+        _initialMetricPreferences = Map.of(normalizedPrefs);
+        _metricPreferences = Map.of(normalizedPrefs);
+        _purgeDisabledData = false;
 
         _selectedEquipmentIds.clear();
         if (workout.equipment.isNotEmpty) {
@@ -504,6 +627,13 @@ class WorkoutCreateViewModel extends ChangeNotifier {
       'visibility': _visibility,
       'notes': _manualNotes,
       'equipment_ids': _selectedEquipmentIds,
+      'store_original_file': _storeOriginalFile,
+      'metric_preferences': {
+        for (final key in metricKeys)
+          key: (_metricPreferences[key] ?? const MetricPreference()).toJson(),
+      },
+      if (_isEditMode && showPurgeOption)
+        'purge_disabled_data': _purgeDisabledData,
     };
 
     if (showLocation && _location.isNotEmpty) {

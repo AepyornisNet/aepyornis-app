@@ -387,7 +387,7 @@
     }
   },
   "actionsSettings": "Actions",
-  "actionsSettingsSubtitle": "Refresh workouts & apply metric visibility",
+  "actionsSettingsSubtitle": "Apply metric visibility to existing workouts",
   "refreshAllWorkouts": "Refresh all your workouts",
   "refreshAllWorkoutsSubtitle": "This will recalculate statistics for all your workouts",
   "refreshAllWorkoutsConfirm": "Are you sure you want to refresh all your workouts? This may take several minutes.",
@@ -524,5 +524,94 @@
   "editProfileLabel": "Edit profile",
   "cropAvatarTitle": "Crop profile picture",
   "cropAvatarHint": "Pinch to zoom and drag to adjust",
-  "cropAndUpload": "Upload"
+  "cropAndUpload": "Upload",
+  "tabPlanned": "Planned",
+  "plannedWorkout": "Planned workout",
+  "inTarget": "In target",
+  "belowTarget": "Below",
+  "aboveTarget": "Above",
+  "showTargets": "Targets",
+  "planned": "Planned",
+  "actual": "Actual",
+  "target": "Target",
+  "actualAvg": "Actual avg",
+  "step": "Step",
+  "open": "Open",
+  "skipped": "Skipped",
+  "intensityWarmup": "Warmup",
+  "intensityActive": "Active",
+  "intensityRest": "Rest",
+  "intensityRecovery": "Recovery",
+  "intensityCooldown": "Cooldown",
+  "intensityInterval": "Interval",
+  "heatmap": "Heatmap",
+  "colorMode": "Color mode",
+  "colorModeFire": "Fire",
+  "colorModeOcean": "Ocean",
+  "colorModeSport": "By sport",
+  "intensity": "Intensity",
+  "showStartPoints": "Show start points",
+  "includeIndoor": "Include indoor workouts",
+  "fitToTracks": "Fit to tracks",
+  "workoutsAtThisSpot": "{count, plural, =1{1 workout at this spot} other{{count} workouts pass here}}",
+  "@workoutsAtThisSpot": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noTracksFound": "No GPS tracks found for these filters",
+  "yearToDate": "Year to date",
+  "days30": "30 days",
+  "auto": "Auto",
+  "activeDays": "Active days",
+  "currentStreak": "Current streak",
+  "longestStreak": "Longest streak",
+  "sportBreakdown": "Sport breakdown",
+  "activityConsistency": "Activity consistency",
+  "weekdayDistribution": "Weekday distribution",
+  "yearlyComparison": "Yearly comparison",
+  "activeEquipment": "Active equipment",
+  "measurementsTrend": "Measurements trend",
+  "edit": "Edit",
+  "equipmentSubtitle": "Manage gear and default workout types",
+  "addEquipment": "Add equipment",
+  "editEquipment": "Edit equipment",
+  "deleteEquipment": "Delete equipment",
+  "deleteEquipmentConfirm": "Are you sure you want to delete \"{name}\"?",
+  "@deleteEquipmentConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultForWorkoutTypes": "Default for workout types",
+  "filterWorkoutTypes": "Filter workout types...",
+  "clearAll": "Clear all",
+  "active": "Active",
+  "inactive": "Inactive",
+  "usageStats": "Usage statistics",
+  "lastUsed": "Last used",
+  "noEquipmentFound": "No equipment found",
+  "equipmentSaved": "Equipment saved",
+  "equipmentDeleted": "Equipment deleted",
+  "purgeMetricsAndFileOnSave": "Permanently purge {metrics} and original file on save",
+  "@purgeMetricsAndFileOnSave": {
+    "placeholders": {
+      "metrics": {
+        "type": "String"
+      }
+    }
+  },
+  "purgeFileOnSave": "Permanently purge original file on save",
+  "purgeMetricsOnSave": "Permanently purge {metrics} data on save",
+  "@purgeMetricsOnSave": {
+    "placeholders": {
+      "metrics": {
+        "type": "String"
+      }
+    }
+  }
 }

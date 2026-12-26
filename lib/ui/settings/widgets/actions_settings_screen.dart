@@ -16,7 +16,6 @@ class _ActionsSettingsScreenState extends State<ActionsSettingsScreen> {
   void initState() {
     super.initState();
     widget.viewModel.applyMetricPreferences.addListener(_onApplyMetricsResult);
-    widget.viewModel.refreshWorkouts.addListener(_onRefreshWorkoutsResult);
     widget.viewModel.loadProfile.run();
   }
 
@@ -25,17 +24,13 @@ class _ActionsSettingsScreenState extends State<ActionsSettingsScreen> {
     super.didUpdateWidget(oldWidget);
     oldWidget.viewModel.applyMetricPreferences
         .removeListener(_onApplyMetricsResult);
-    oldWidget.viewModel.refreshWorkouts
-        .removeListener(_onRefreshWorkoutsResult);
     widget.viewModel.applyMetricPreferences.addListener(_onApplyMetricsResult);
-    widget.viewModel.refreshWorkouts.addListener(_onRefreshWorkoutsResult);
   }
 
   @override
   void dispose() {
     widget.viewModel.applyMetricPreferences
         .removeListener(_onApplyMetricsResult);
-    widget.viewModel.refreshWorkouts.removeListener(_onRefreshWorkoutsResult);
     super.dispose();
   }
 
@@ -59,55 +54,6 @@ class _ActionsSettingsScreenState extends State<ActionsSettingsScreen> {
         ),
       );
     }
-  }
-
-  void _onRefreshWorkoutsResult() {
-    if (!mounted) return;
-    final res = widget.viewModel.refreshWorkouts.value;
-    if (res == null) return;
-    final l10n = AppLocalizations.of(context)!;
-
-    if (res.isSuccess()) {
-      final msg = res.getOrNull();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            (msg != null && msg.isNotEmpty) ? msg : l10n.workoutsRefreshed,
-          ),
-        ),
-      );
-    } else {
-      final err = res.exceptionOrNull();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('${l10n.profileUpdateFailed}: ${err ?? ''}'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
-      );
-    }
-  }
-
-  Future<void> _confirmAndRefreshWorkouts() async {
-    final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.refreshAllWorkouts),
-        content: Text(l10n.refreshAllWorkoutsConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.continueButton),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
-    widget.viewModel.refreshWorkouts.run();
   }
 
   Future<void> _confirmAndApplyMetrics(bool purge) async {
@@ -152,50 +98,6 @@ class _ActionsSettingsScreenState extends State<ActionsSettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
-          _buildSectionHeader(context, l10n.workoutsCount),
-          const SizedBox(height: 6),
-          Card(
-            margin: EdgeInsets.zero,
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    l10n.refreshAllWorkouts,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.refreshAllWorkoutsSubtitle,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ),
-                  ),
-                  const SizedBox(height: 12),
-                  ValueListenableBuilder<bool>(
-                    valueListenable: widget.viewModel.refreshWorkouts.isRunning,
-                    builder: (context, isRefreshing, _) {
-                      return FilledButton.icon(
-                        onPressed:
-                            isRefreshing ? null : _confirmAndRefreshWorkouts,
-                        icon: isRefreshing
-                            ? const SizedBox(
-                                width: 18,
-                                height: 18,
-                                child:
-                                    CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Icon(Icons.refresh_rounded),
-                        label: Text(l10n.refresh),
-                      );
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
           _buildSectionHeader(context, l10n.metricStorageAndVisibility),
           const SizedBox(height: 6),
           Card(

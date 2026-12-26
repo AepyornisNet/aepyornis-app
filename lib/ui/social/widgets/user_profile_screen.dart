@@ -284,6 +284,9 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
             }
             final workout = vm.workouts[index];
             return WorkoutFeedCard(
+              key: ValueKey(
+                'profile_feed_card_${workout.publicUUID ?? workout.id ?? index}',
+              ),
               workout: workout,
               isOwnWorkout: vm.isOwnWorkout(workout),
               resolveUrl: vm.resolveUrl,

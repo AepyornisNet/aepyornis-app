@@ -12,6 +12,7 @@ import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_chart.dar
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_data.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_map.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_photos_widget.dart';
+import 'package:aepyornis_app/ui/workout/detail/widgets/workout_planned_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_records_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_route_segments_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_zone_distribution_widget.dart';
@@ -264,22 +265,42 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
     final vm = widget.viewModel;
     final details = workout.data?.details;
     final hasPoints = details != null && details.points.isNotEmpty;
+    final hasPlanned = workout.hasPlannedWorkout;
     final photos = workout.photoAttachments;
     final showPhotosTab =
         photos.isNotEmpty || (vm.isCurrentOwner && !workout.isRemote);
     final showMap = workout.hasGeoInfo;
 
+    Tab buildIconTab(IconData icon, String label) => Tab(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18),
+              const SizedBox(width: 6),
+              Text(label),
+            ],
+          ),
+        );
+
     final tabs = <Tab>[
-      Tab(text: l10n?.tabOverview ?? 'Overview'),
-      if (hasPoints) Tab(text: l10n?.tabAnalysis ?? 'Analysis'),
+      buildIconTab(Icons.info_outline_rounded, l10n?.tabOverview ?? 'Overview'),
+      if (hasPoints)
+        buildIconTab(Icons.show_chart_rounded, l10n?.tabAnalysis ?? 'Analysis'),
+      if (hasPlanned)
+        buildIconTab(
+          Icons.track_changes_rounded,
+          l10n?.tabPlanned ?? 'Planned',
+        ),
       if (showPhotosTab)
-        Tab(
-          text: photos.isNotEmpty
+        buildIconTab(
+          Icons.photo_library_outlined,
+          photos.isNotEmpty
               ? '${l10n?.tabPhotos ?? 'Photos'} (${photos.length})'
               : (l10n?.tabPhotos ?? 'Photos'),
         ),
-      Tab(
-        text: workout.repliesCount > 0
+      buildIconTab(
+        Icons.chat_bubble_outline_rounded,
+        workout.repliesCount > 0
             ? '${l10n?.tabComments ?? 'Comments'} (${workout.repliesCount})'
             : (l10n?.tabComments ?? 'Comments'),
       ),
@@ -288,6 +309,11 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
     final tabViews = <Widget>[
       _buildOverviewTab(context, workout, hasPoints),
       if (hasPoints) _buildAnalysisTab(workout),
+      if (hasPlanned)
+        WorkoutPlannedWidget(
+          plannedWorkout: workout.plannedWorkout!,
+          workoutType: workout.type.value,
+        ),
       if (showPhotosTab)
         SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 32),
@@ -395,6 +421,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
         WorkoutDetailChart(
           workoutDetails: details,
           workoutType: workout.type.value,
+          plannedWorkout: workout.plannedWorkout,
         ),
         WorkoutZoneDistributionWidget(
           workoutDetails: details,

@@ -5,6 +5,7 @@ import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/routing/routes.dart';
 import 'package:aepyornis_app/domain/models/workout_type/workout_type.dart';
 import 'package:aepyornis_app/ui/core/utils/workout_type_l10n.dart';
+import 'package:aepyornis_app/ui/settings/view_models/profile_settings_viewmodel.dart';
 import 'package:aepyornis_app/ui/workout/create/view_models/workout_create_viewmodel.dart';
 
 class WorkoutCreateScreen extends StatefulWidget {
@@ -679,6 +680,9 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
                 const SizedBox(height: 16),
 
                 _buildOptionalPhotosSection(context, vm, l10n),
+                const SizedBox(height: 16),
+
+                _buildMetricPreferencesSection(context, vm, l10n, colorScheme),
                 const SizedBox(height: 24),
 
                 // Save Button
@@ -751,6 +755,168 @@ class _WorkoutCreateScreenState extends State<WorkoutCreateScreen> {
                     vm.isLoading ? null : () => vm.removePhoto(entry.key),
               );
             }).toList(),
+          ),
+        ],
+      ],
+    );
+  }
+
+  String _metricLabel(String key, AppLocalizations l10n) {
+    switch (key) {
+      case 'heart-rate':
+        return l10n.heartRate;
+      case 'cadence':
+        return l10n.cadence;
+      case 'speed':
+        return l10n.speed;
+      case 'power':
+        return l10n.power;
+      case 'temperature':
+        return l10n.metricTemperature;
+      case 'elevation':
+        return l10n.elevation;
+      case 'respiration-rate':
+        return l10n.metricRespirationRate;
+      default:
+        return key;
+    }
+  }
+
+  String _purgeConfirmationLabel(
+    WorkoutCreateViewModel vm,
+    AppLocalizations l10n,
+  ) {
+    final purgeFile = vm.willPurgeOriginalFile;
+    final disabledMetrics =
+        vm.newlyDisabledMetricKeys.map((k) => _metricLabel(k, l10n)).join(', ');
+
+    if (purgeFile && disabledMetrics.isNotEmpty) {
+      return l10n.purgeMetricsAndFileOnSave(disabledMetrics);
+    }
+    if (purgeFile) {
+      return l10n.purgeFileOnSave;
+    }
+    return l10n.purgeMetricsOnSave(disabledMetrics);
+  }
+
+  Widget _buildMetricPreferencesSection(
+    BuildContext context,
+    WorkoutCreateViewModel vm,
+    AppLocalizations l10n,
+    ColorScheme colorScheme,
+  ) {
+    final theme = Theme.of(context);
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(top: 8, bottom: 4),
+      initiallyExpanded: vm.showPurgeOption,
+      title: Text(
+        l10n.metricStorageAndVisibility,
+        style: theme.textTheme.titleSmall?.copyWith(
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.storeOriginalFiles),
+          value: vm.storeOriginalFile,
+          onChanged: vm.isLoading ? null : vm.setStoreOriginalFile,
+        ),
+        if (vm.showOriginalFileWarning) ...[
+          const SizedBox(height: 6),
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: Colors.amber.shade700),
+            ),
+            child: Text(
+              l10n.originalFileStorageWarning,
+              style: theme.textTheme.bodySmall,
+            ),
+          ),
+        ],
+        const SizedBox(height: 8),
+        ...WorkoutCreateViewModel.metricKeys.map((key) {
+          final pref = vm.metricPreferences[key] ?? const MetricPreference();
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    _metricLabel(key, l10n),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                ),
+                Switch(
+                  value: pref.store,
+                  onChanged:
+                      vm.isLoading ? null : (v) => vm.setMetricStore(key, v),
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  flex: 3,
+                  child: DropdownButtonFormField<String>(
+                    key: ValueKey('mp_${key}_${pref.visibility}'),
+                    initialValue: pref.visibility,
+                    isDense: true,
+                    decoration: const InputDecoration(
+                      border: OutlineInputBorder(),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 6,
+                      ),
+                    ),
+                    items: [
+                      DropdownMenuItem(value: '', child: Text(l10n.private)),
+                      DropdownMenuItem(
+                        value: 'followers',
+                        child: Text(l10n.followers),
+                      ),
+                      DropdownMenuItem(
+                        value: 'public',
+                        child: Text(l10n.public),
+                      ),
+                    ],
+                    onChanged: vm.isLoading || !pref.store
+                        ? null
+                        : (v) {
+                            if (v != null) vm.setMetricVisibility(key, v);
+                          },
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+        if (vm.showPurgeOption) ...[
+          const SizedBox(height: 10),
+          Container(
+            decoration: BoxDecoration(
+              color: colorScheme.errorContainer.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: colorScheme.error),
+            ),
+            child: CheckboxListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+              controlAffinity: ListTileControlAffinity.leading,
+              activeColor: colorScheme.error,
+              value: vm.purgeDisabledData,
+              onChanged: vm.isLoading
+                  ? null
+                  : (v) => vm.setPurgeDisabledData(v ?? false),
+              title: Text(
+                _purgeConfirmationLabel(vm, l10n),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.error,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           ),
         ],
       ],

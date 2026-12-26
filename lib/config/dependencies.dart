@@ -3,6 +3,8 @@ import 'package:provider/single_child_widget.dart';
 
 import '../data/repositories/auth/auth_repository.dart';
 import '../data/repositories/auth/auth_repository_remote.dart';
+import '../data/repositories/equipment/equipment_repository.dart';
+import '../data/repositories/equipment/equipment_repository_remote.dart';
 import '../data/repositories/measurement/measurement_repository.dart';
 import '../data/repositories/measurement/measurement_repository_remote.dart';
 import '../data/repositories/workout/workout_repository.dart';
@@ -26,6 +28,7 @@ import '../data/repositories/notification/notification_repository.dart';
 import '../data/repositories/notification/notification_repository_remote.dart';
 import '../data/repositories/statistics/statistics_repository.dart';
 import '../data/repositories/statistics/statistics_repository_remote.dart';
+import '../ui/statistic/heatmap/view_models/heatmap_viewmodel.dart';
 import '../ui/statistic/overview/view_models/statistic_overview_viewmodel.dart';
 
 /// Configure dependencies for remote data.
@@ -50,6 +53,10 @@ List<SingleChildWidget> get providersRemote {
               oauthService: context.read(),
               authStorageService: context.read(),
             ) as AuthRepository),
+    Provider(
+        create: (context) =>
+            EquipmentRepositoryRemote(apiClient: context.read())
+                as EquipmentRepository),
     Provider(
         create: (context) =>
             MeasurementRepositoryRemote(apiClient: context.read())
@@ -102,6 +109,11 @@ List<SingleChildWidget> get providersRemote {
             )),
     ChangeNotifierProvider(
         create: (context) => StatisticOverviewViewModel(
+              statisticsRepository: context.read(),
+              measurementRepository: context.read(),
+            )),
+    ChangeNotifierProvider(
+        create: (context) => HeatmapViewModel(
               statisticsRepository: context.read(),
             )),
     ChangeNotifierProvider(

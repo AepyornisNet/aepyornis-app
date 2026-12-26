@@ -36,6 +36,4 @@ abstract class AuthRepository extends ChangeNotifier {
   Future<Result<User>> uploadProfileAvatar(List<int> bytes, String filename);
 
   Future<Result<User>> deleteProfileAvatar();
-
-  Future<Result<String>> refreshWorkouts();
 }

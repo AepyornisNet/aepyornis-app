@@ -48,9 +48,6 @@ class FakeAuthRepository extends ChangeNotifier implements AuthRepository {
   Future<Result<bool>> enableActivityPub() async => const Success(true);
 
   @override
-  Future<Result<String>> refreshWorkouts() async => const Success('ok');
-
-  @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 

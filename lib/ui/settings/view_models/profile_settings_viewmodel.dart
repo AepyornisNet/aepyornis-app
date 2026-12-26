@@ -45,8 +45,6 @@ class ProfileSettingsViewModel extends ChangeNotifier {
     uploadAvatar = Command.createAsync(_uploadAvatar, initialValue: null);
     deleteAvatar =
         Command.createAsyncNoParam(_deleteAvatar, initialValue: null);
-    refreshWorkouts =
-        Command.createAsyncNoParam(_refreshWorkouts, initialValue: null);
     _applyUser(_authRepository.currentUser);
   }
 
@@ -73,7 +71,6 @@ class ProfileSettingsViewModel extends ChangeNotifier {
   late Command<({List<int> bytes, String filename}), Result<User>?>
       uploadAvatar;
   late Command<void, Result<User>?> deleteAvatar;
-  late Command<void, Result<String>?> refreshWorkouts;
 
   bool _isLoading = true;
   bool get isLoading => _isLoading;
@@ -257,7 +254,8 @@ class ProfileSettingsViewModel extends ChangeNotifier {
       'language': language,
       'theme': theme,
       'map_style': mapStyle,
-      'auto_import_directory': _autoImportDirectory,
+      'auto_import_directory':
+          appInfo?.autoImportEnabled == false ? '' : _autoImportDirectory,
       'api_active': _apiActive,
       'default_workout_visibility': defaultWorkoutVisibility,
       'store_original_file': storeOriginalFile,
@@ -352,9 +350,5 @@ class ProfileSettingsViewModel extends ChangeNotifier {
       (_) {},
     );
     return res;
-  }
-
-  Future<Result<String>> _refreshWorkouts() {
-    return _authRepository.refreshWorkouts();
   }
 }

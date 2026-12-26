@@ -1074,7 +1074,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get actionsSettingsSubtitle =>
-      'Refresh workouts & apply metric visibility';
+      'Apply metric visibility to existing workouts';
 
   @override
   String get refreshAllWorkouts => 'Refresh all your workouts';
@@ -1473,4 +1473,201 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cropAndUpload => 'Upload';
+
+  @override
+  String get tabPlanned => 'Planned';
+
+  @override
+  String get plannedWorkout => 'Planned workout';
+
+  @override
+  String get inTarget => 'In target';
+
+  @override
+  String get belowTarget => 'Below';
+
+  @override
+  String get aboveTarget => 'Above';
+
+  @override
+  String get showTargets => 'Targets';
+
+  @override
+  String get planned => 'Planned';
+
+  @override
+  String get actual => 'Actual';
+
+  @override
+  String get target => 'Target';
+
+  @override
+  String get actualAvg => 'Actual avg';
+
+  @override
+  String get step => 'Step';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get skipped => 'Skipped';
+
+  @override
+  String get intensityWarmup => 'Warmup';
+
+  @override
+  String get intensityActive => 'Active';
+
+  @override
+  String get intensityRest => 'Rest';
+
+  @override
+  String get intensityRecovery => 'Recovery';
+
+  @override
+  String get intensityCooldown => 'Cooldown';
+
+  @override
+  String get intensityInterval => 'Interval';
+
+  @override
+  String get heatmap => 'Heatmap';
+
+  @override
+  String get colorMode => 'Color mode';
+
+  @override
+  String get colorModeFire => 'Fire';
+
+  @override
+  String get colorModeOcean => 'Ocean';
+
+  @override
+  String get colorModeSport => 'By sport';
+
+  @override
+  String get intensity => 'Intensity';
+
+  @override
+  String get showStartPoints => 'Show start points';
+
+  @override
+  String get includeIndoor => 'Include indoor workouts';
+
+  @override
+  String get fitToTracks => 'Fit to tracks';
+
+  @override
+  String workoutsAtThisSpot(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts pass here',
+      one: '1 workout at this spot',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noTracksFound => 'No GPS tracks found for these filters';
+
+  @override
+  String get yearToDate => 'Year to date';
+
+  @override
+  String get days30 => '30 days';
+
+  @override
+  String get auto => 'Auto';
+
+  @override
+  String get activeDays => 'Active days';
+
+  @override
+  String get currentStreak => 'Current streak';
+
+  @override
+  String get longestStreak => 'Longest streak';
+
+  @override
+  String get sportBreakdown => 'Sport breakdown';
+
+  @override
+  String get activityConsistency => 'Activity consistency';
+
+  @override
+  String get weekdayDistribution => 'Weekday distribution';
+
+  @override
+  String get yearlyComparison => 'Yearly comparison';
+
+  @override
+  String get activeEquipment => 'Active equipment';
+
+  @override
+  String get measurementsTrend => 'Measurements trend';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get equipmentSubtitle => 'Manage gear and default workout types';
+
+  @override
+  String get addEquipment => 'Add equipment';
+
+  @override
+  String get editEquipment => 'Edit equipment';
+
+  @override
+  String get deleteEquipment => 'Delete equipment';
+
+  @override
+  String deleteEquipmentConfirm(String name) {
+    return 'Are you sure you want to delete \"$name\"?';
+  }
+
+  @override
+  String get defaultForWorkoutTypes => 'Default for workout types';
+
+  @override
+  String get filterWorkoutTypes => 'Filter workout types...';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get inactive => 'Inactive';
+
+  @override
+  String get usageStats => 'Usage statistics';
+
+  @override
+  String get lastUsed => 'Last used';
+
+  @override
+  String get noEquipmentFound => 'No equipment found';
+
+  @override
+  String get equipmentSaved => 'Equipment saved';
+
+  @override
+  String get equipmentDeleted => 'Equipment deleted';
+
+  @override
+  String purgeMetricsAndFileOnSave(String metrics) {
+    return 'Permanently purge $metrics and original file on save';
+  }
+
+  @override
+  String get purgeFileOnSave => 'Permanently purge original file on save';
+
+  @override
+  String purgeMetricsOnSave(String metrics) {
+    return 'Permanently purge $metrics data on save';
+  }
 }

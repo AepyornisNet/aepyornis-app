@@ -778,12 +778,22 @@ mixin _$StatisticData {
   @JsonKey(name: 'duration_seconds')
   double? get durationSeconds;
   double? get distance;
+  double? get up;
+  double? get down;
+  int? get repetitions;
+  double? get weight;
   @JsonKey(name: 'average_speed')
   double? get averageSpeed;
   @JsonKey(name: 'average_speed_no_pause')
   double? get averageSpeedNoPause;
   @JsonKey(name: 'max_speed')
   double? get maxSpeed;
+  @JsonKey(name: 'average_heart_rate')
+  double? get averageHeartRate;
+  @JsonKey(name: 'average_power')
+  double? get averagePower;
+  @JsonKey(name: 'average_cadence')
+  double? get averageCadence;
   double? get duration;
 
   /// Create a copy of StatisticData
@@ -811,12 +821,24 @@ mixin _$StatisticData {
                 other.durationSeconds == _this.durationSeconds) &&
             (identical(other.distance, _this.distance) ||
                 other.distance == _this.distance) &&
+            (identical(other.up, _this.up) || other.up == _this.up) &&
+            (identical(other.down, _this.down) || other.down == _this.down) &&
+            (identical(other.repetitions, _this.repetitions) ||
+                other.repetitions == _this.repetitions) &&
+            (identical(other.weight, _this.weight) ||
+                other.weight == _this.weight) &&
             (identical(other.averageSpeed, _this.averageSpeed) ||
                 other.averageSpeed == _this.averageSpeed) &&
             (identical(other.averageSpeedNoPause, _this.averageSpeedNoPause) ||
                 other.averageSpeedNoPause == _this.averageSpeedNoPause) &&
             (identical(other.maxSpeed, _this.maxSpeed) ||
                 other.maxSpeed == _this.maxSpeed) &&
+            (identical(other.averageHeartRate, _this.averageHeartRate) ||
+                other.averageHeartRate == _this.averageHeartRate) &&
+            (identical(other.averagePower, _this.averagePower) ||
+                other.averagePower == _this.averagePower) &&
+            (identical(other.averageCadence, _this.averageCadence) ||
+                other.averageCadence == _this.averageCadence) &&
             (identical(other.duration, _this.duration) ||
                 other.duration == _this.duration));
   }
@@ -831,16 +853,23 @@ mixin _$StatisticData {
         _this.workouts,
         _this.durationSeconds,
         _this.distance,
+        _this.up,
+        _this.down,
+        _this.repetitions,
+        _this.weight,
         _this.averageSpeed,
         _this.averageSpeedNoPause,
         _this.maxSpeed,
+        _this.averageHeartRate,
+        _this.averagePower,
+        _this.averageCadence,
         _this.duration);
   }
 
   @override
   String toString() {
     final _this = this as StatisticData;
-    return 'StatisticData(bucket: ${_this.bucket}, workouts: ${_this.workouts}, durationSeconds: ${_this.durationSeconds}, distance: ${_this.distance}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, duration: ${_this.duration})';
+    return 'StatisticData(bucket: ${_this.bucket}, workouts: ${_this.workouts}, durationSeconds: ${_this.durationSeconds}, distance: ${_this.distance}, up: ${_this.up}, down: ${_this.down}, repetitions: ${_this.repetitions}, weight: ${_this.weight}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, averageHeartRate: ${_this.averageHeartRate}, averagePower: ${_this.averagePower}, averageCadence: ${_this.averageCadence}, duration: ${_this.duration})';
   }
 }
 
@@ -855,9 +884,16 @@ abstract mixin class $StatisticDataCopyWith<$Res> {
       int? workouts,
       @JsonKey(name: 'duration_seconds') double? durationSeconds,
       double? distance,
+      double? up,
+      double? down,
+      int? repetitions,
+      double? weight,
       @JsonKey(name: 'average_speed') double? averageSpeed,
       @JsonKey(name: 'average_speed_no_pause') double? averageSpeedNoPause,
       @JsonKey(name: 'max_speed') double? maxSpeed,
+      @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+      @JsonKey(name: 'average_power') double? averagePower,
+      @JsonKey(name: 'average_cadence') double? averageCadence,
       double? duration});
 }
 
@@ -878,9 +914,16 @@ class _$StatisticDataCopyWithImpl<$Res>
     Object? workouts = freezed,
     Object? durationSeconds = freezed,
     Object? distance = freezed,
+    Object? up = freezed,
+    Object? down = freezed,
+    Object? repetitions = freezed,
+    Object? weight = freezed,
     Object? averageSpeed = freezed,
     Object? averageSpeedNoPause = freezed,
     Object? maxSpeed = freezed,
+    Object? averageHeartRate = freezed,
+    Object? averagePower = freezed,
+    Object? averageCadence = freezed,
     Object? duration = freezed,
   }) {
     return _then(StatisticData(
@@ -900,6 +943,22 @@ class _$StatisticDataCopyWithImpl<$Res>
           ? _self.distance
           : distance // ignore: cast_nullable_to_non_nullable
               as double?,
+      up: freezed == up
+          ? _self.up
+          : up // ignore: cast_nullable_to_non_nullable
+              as double?,
+      down: freezed == down
+          ? _self.down
+          : down // ignore: cast_nullable_to_non_nullable
+              as double?,
+      repetitions: freezed == repetitions
+          ? _self.repetitions
+          : repetitions // ignore: cast_nullable_to_non_nullable
+              as int?,
+      weight: freezed == weight
+          ? _self.weight
+          : weight // ignore: cast_nullable_to_non_nullable
+              as double?,
       averageSpeed: freezed == averageSpeed
           ? _self.averageSpeed
           : averageSpeed // ignore: cast_nullable_to_non_nullable
@@ -911,6 +970,18 @@ class _$StatisticDataCopyWithImpl<$Res>
       maxSpeed: freezed == maxSpeed
           ? _self.maxSpeed
           : maxSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averageHeartRate: freezed == averageHeartRate
+          ? _self.averageHeartRate
+          : averageHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averagePower: freezed == averagePower
+          ? _self.averagePower
+          : averagePower // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averageCadence: freezed == averageCadence
+          ? _self.averageCadence
+          : averageCadence // ignore: cast_nullable_to_non_nullable
               as double?,
       duration: freezed == duration
           ? _self.duration
@@ -1018,10 +1089,17 @@ extension StatisticDataPatterns on StatisticData {
             int? workouts,
             @JsonKey(name: 'duration_seconds') double? durationSeconds,
             double? distance,
+            double? up,
+            double? down,
+            int? repetitions,
+            double? weight,
             @JsonKey(name: 'average_speed') double? averageSpeed,
             @JsonKey(name: 'average_speed_no_pause')
             double? averageSpeedNoPause,
             @JsonKey(name: 'max_speed') double? maxSpeed,
+            @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+            @JsonKey(name: 'average_power') double? averagePower,
+            @JsonKey(name: 'average_cadence') double? averageCadence,
             double? duration)?
         $default, {
     required TResult orElse(),
@@ -1034,9 +1112,16 @@ extension StatisticDataPatterns on StatisticData {
             _that.workouts,
             _that.durationSeconds,
             _that.distance,
+            _that.up,
+            _that.down,
+            _that.repetitions,
+            _that.weight,
             _that.averageSpeed,
             _that.averageSpeedNoPause,
             _that.maxSpeed,
+            _that.averageHeartRate,
+            _that.averagePower,
+            _that.averageCadence,
             _that.duration);
       case _:
         return orElse();
@@ -1063,10 +1148,17 @@ extension StatisticDataPatterns on StatisticData {
             int? workouts,
             @JsonKey(name: 'duration_seconds') double? durationSeconds,
             double? distance,
+            double? up,
+            double? down,
+            int? repetitions,
+            double? weight,
             @JsonKey(name: 'average_speed') double? averageSpeed,
             @JsonKey(name: 'average_speed_no_pause')
             double? averageSpeedNoPause,
             @JsonKey(name: 'max_speed') double? maxSpeed,
+            @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+            @JsonKey(name: 'average_power') double? averagePower,
+            @JsonKey(name: 'average_cadence') double? averageCadence,
             double? duration)
         $default,
   ) {
@@ -1078,9 +1170,16 @@ extension StatisticDataPatterns on StatisticData {
             _that.workouts,
             _that.durationSeconds,
             _that.distance,
+            _that.up,
+            _that.down,
+            _that.repetitions,
+            _that.weight,
             _that.averageSpeed,
             _that.averageSpeedNoPause,
             _that.maxSpeed,
+            _that.averageHeartRate,
+            _that.averagePower,
+            _that.averageCadence,
             _that.duration);
       case _:
         throw StateError('Unexpected subclass');
@@ -1106,10 +1205,17 @@ extension StatisticDataPatterns on StatisticData {
             int? workouts,
             @JsonKey(name: 'duration_seconds') double? durationSeconds,
             double? distance,
+            double? up,
+            double? down,
+            int? repetitions,
+            double? weight,
             @JsonKey(name: 'average_speed') double? averageSpeed,
             @JsonKey(name: 'average_speed_no_pause')
             double? averageSpeedNoPause,
             @JsonKey(name: 'max_speed') double? maxSpeed,
+            @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+            @JsonKey(name: 'average_power') double? averagePower,
+            @JsonKey(name: 'average_cadence') double? averageCadence,
             double? duration)?
         $default,
   ) {
@@ -1121,9 +1227,16 @@ extension StatisticDataPatterns on StatisticData {
             _that.workouts,
             _that.durationSeconds,
             _that.distance,
+            _that.up,
+            _that.down,
+            _that.repetitions,
+            _that.weight,
             _that.averageSpeed,
             _that.averageSpeedNoPause,
             _that.maxSpeed,
+            _that.averageHeartRate,
+            _that.averagePower,
+            _that.averageCadence,
             _that.duration);
       case _:
         return null;
@@ -1139,9 +1252,16 @@ class _StatisticData implements StatisticData {
       this.workouts,
       @JsonKey(name: 'duration_seconds') this.durationSeconds,
       this.distance,
+      this.up,
+      this.down,
+      this.repetitions,
+      this.weight,
       @JsonKey(name: 'average_speed') this.averageSpeed,
       @JsonKey(name: 'average_speed_no_pause') this.averageSpeedNoPause,
       @JsonKey(name: 'max_speed') this.maxSpeed,
+      @JsonKey(name: 'average_heart_rate') this.averageHeartRate,
+      @JsonKey(name: 'average_power') this.averagePower,
+      @JsonKey(name: 'average_cadence') this.averageCadence,
       this.duration});
   factory _StatisticData.fromJson(Map<String, dynamic> json) =>
       _$StatisticDataFromJson(json);
@@ -1156,6 +1276,14 @@ class _StatisticData implements StatisticData {
   @override
   final double? distance;
   @override
+  final double? up;
+  @override
+  final double? down;
+  @override
+  final int? repetitions;
+  @override
+  final double? weight;
+  @override
   @JsonKey(name: 'average_speed')
   final double? averageSpeed;
   @override
@@ -1164,6 +1292,15 @@ class _StatisticData implements StatisticData {
   @override
   @JsonKey(name: 'max_speed')
   final double? maxSpeed;
+  @override
+  @JsonKey(name: 'average_heart_rate')
+  final double? averageHeartRate;
+  @override
+  @JsonKey(name: 'average_power')
+  final double? averagePower;
+  @override
+  @JsonKey(name: 'average_cadence')
+  final double? averageCadence;
   @override
   final double? duration;
 
@@ -1194,12 +1331,23 @@ class _StatisticData implements StatisticData {
                 other.durationSeconds == durationSeconds) &&
             (identical(other.distance, distance) ||
                 other.distance == distance) &&
+            (identical(other.up, up) || other.up == up) &&
+            (identical(other.down, down) || other.down == down) &&
+            (identical(other.repetitions, repetitions) ||
+                other.repetitions == repetitions) &&
+            (identical(other.weight, weight) || other.weight == weight) &&
             (identical(other.averageSpeed, averageSpeed) ||
                 other.averageSpeed == averageSpeed) &&
             (identical(other.averageSpeedNoPause, averageSpeedNoPause) ||
                 other.averageSpeedNoPause == averageSpeedNoPause) &&
             (identical(other.maxSpeed, maxSpeed) ||
                 other.maxSpeed == maxSpeed) &&
+            (identical(other.averageHeartRate, averageHeartRate) ||
+                other.averageHeartRate == averageHeartRate) &&
+            (identical(other.averagePower, averagePower) ||
+                other.averagePower == averagePower) &&
+            (identical(other.averageCadence, averageCadence) ||
+                other.averageCadence == averageCadence) &&
             (identical(other.duration, duration) ||
                 other.duration == duration));
   }
@@ -1207,13 +1355,28 @@ class _StatisticData implements StatisticData {
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode {
-    return Object.hash(runtimeType, bucket, workouts, durationSeconds, distance,
-        averageSpeed, averageSpeedNoPause, maxSpeed, duration);
+    return Object.hash(
+        runtimeType,
+        bucket,
+        workouts,
+        durationSeconds,
+        distance,
+        up,
+        down,
+        repetitions,
+        weight,
+        averageSpeed,
+        averageSpeedNoPause,
+        maxSpeed,
+        averageHeartRate,
+        averagePower,
+        averageCadence,
+        duration);
   }
 
   @override
   String toString() {
-    return 'StatisticData(bucket: $bucket, workouts: $workouts, durationSeconds: $durationSeconds, distance: $distance, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, duration: $duration)';
+    return 'StatisticData(bucket: $bucket, workouts: $workouts, durationSeconds: $durationSeconds, distance: $distance, up: $up, down: $down, repetitions: $repetitions, weight: $weight, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, averageHeartRate: $averageHeartRate, averagePower: $averagePower, averageCadence: $averageCadence, duration: $duration)';
   }
 }
 
@@ -1230,9 +1393,16 @@ abstract mixin class _$StatisticDataCopyWith<$Res>
       int? workouts,
       @JsonKey(name: 'duration_seconds') double? durationSeconds,
       double? distance,
+      double? up,
+      double? down,
+      int? repetitions,
+      double? weight,
       @JsonKey(name: 'average_speed') double? averageSpeed,
       @JsonKey(name: 'average_speed_no_pause') double? averageSpeedNoPause,
       @JsonKey(name: 'max_speed') double? maxSpeed,
+      @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+      @JsonKey(name: 'average_power') double? averagePower,
+      @JsonKey(name: 'average_cadence') double? averageCadence,
       double? duration});
 }
 
@@ -1253,9 +1423,16 @@ class __$StatisticDataCopyWithImpl<$Res>
     Object? workouts = freezed,
     Object? durationSeconds = freezed,
     Object? distance = freezed,
+    Object? up = freezed,
+    Object? down = freezed,
+    Object? repetitions = freezed,
+    Object? weight = freezed,
     Object? averageSpeed = freezed,
     Object? averageSpeedNoPause = freezed,
     Object? maxSpeed = freezed,
+    Object? averageHeartRate = freezed,
+    Object? averagePower = freezed,
+    Object? averageCadence = freezed,
     Object? duration = freezed,
   }) {
     return _then(_StatisticData(
@@ -1275,6 +1452,22 @@ class __$StatisticDataCopyWithImpl<$Res>
           ? _self.distance
           : distance // ignore: cast_nullable_to_non_nullable
               as double?,
+      up: freezed == up
+          ? _self.up
+          : up // ignore: cast_nullable_to_non_nullable
+              as double?,
+      down: freezed == down
+          ? _self.down
+          : down // ignore: cast_nullable_to_non_nullable
+              as double?,
+      repetitions: freezed == repetitions
+          ? _self.repetitions
+          : repetitions // ignore: cast_nullable_to_non_nullable
+              as int?,
+      weight: freezed == weight
+          ? _self.weight
+          : weight // ignore: cast_nullable_to_non_nullable
+              as double?,
       averageSpeed: freezed == averageSpeed
           ? _self.averageSpeed
           : averageSpeed // ignore: cast_nullable_to_non_nullable
@@ -1286,6 +1479,18 @@ class __$StatisticDataCopyWithImpl<$Res>
       maxSpeed: freezed == maxSpeed
           ? _self.maxSpeed
           : maxSpeed // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averageHeartRate: freezed == averageHeartRate
+          ? _self.averageHeartRate
+          : averageHeartRate // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averagePower: freezed == averagePower
+          ? _self.averagePower
+          : averagePower // ignore: cast_nullable_to_non_nullable
+              as double?,
+      averageCadence: freezed == averageCadence
+          ? _self.averageCadence
+          : averageCadence // ignore: cast_nullable_to_non_nullable
               as double?,
       duration: freezed == duration
           ? _self.duration

@@ -54,6 +54,27 @@ class WorkoutFeedCard extends StatefulWidget {
 class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
   bool _commentsExpanded = false;
   int _mediaIndex = 0;
+  final PageController _pageController = PageController();
+
+  @override
+  void didUpdateWidget(covariant WorkoutFeedCard oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final oldKey = oldWidget.workout.apiRef ?? oldWidget.workout.id?.toString();
+    final newKey = widget.workout.apiRef ?? widget.workout.id?.toString();
+    if (oldKey != newKey) {
+      _commentsExpanded = false;
+      _mediaIndex = 0;
+      if (_pageController.hasClients) {
+        _pageController.jumpToPage(0);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   void _toggleComments() {
     setState(() {
@@ -286,61 +307,35 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
                   height: 220,
                   width: double.infinity,
                   child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      PageView.builder(
-                        itemCount: totalSlides,
-                        onPageChanged: (idx) =>
-                            setState(() => _mediaIndex = idx),
-                        itemBuilder: (context, idx) {
-                          if (showMapSlide && idx == 0) {
-                            return IgnorePointer(
-                              child: WorkoutDetailMap(
-                                workout: workout,
-                                mapPadding: const EdgeInsets.all(20),
-                                interactive: false,
-                              ),
-                            );
-                          }
-                          final imgIndex = showMapSlide ? idx - 1 : idx;
-                          final item = imageSlides[imgIndex];
-                          return GestureDetector(
-                            onTap: () => ImageLightboxScreen.open(
-                              context,
-                              images: imageSlides,
-                              initialIndex: imgIndex,
-                            ),
-                            child: Image.network(
-                              item.url,
-                              headers: item.headers,
-                              width: double.infinity,
-                              height: 220,
-                              fit: BoxFit.cover,
-                              loadingBuilder:
-                                  (context, child, loadingProgress) {
-                                if (loadingProgress == null) return child;
-                                return Container(
-                                  height: 220,
-                                  color: colorScheme.surfaceContainerHighest,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(
-                                        strokeWidth: 2),
-                                  ),
-                                );
-                              },
-                              errorBuilder: (_, __, ___) => Container(
-                                height: 220,
-                                color: colorScheme.surfaceContainerHighest,
-                                child: Center(
-                                  child: Icon(
-                                    Icons.broken_image_outlined,
-                                    color: colorScheme.onSurfaceVariant,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                      if (totalSlides == 1)
+                        _buildMediaSlide(
+                          context: context,
+                          colorScheme: colorScheme,
+                          workout: workout,
+                          imageSlides: imageSlides,
+                          showMapSlide: showMapSlide,
+                          idx: 0,
+                        )
+                      else
+                        PageView.builder(
+                          controller: _pageController,
+                          physics: const PageScrollPhysics(
+                            parent: ClampingScrollPhysics(),
+                          ),
+                          itemCount: totalSlides,
+                          onPageChanged: (idx) =>
+                              setState(() => _mediaIndex = idx),
+                          itemBuilder: (context, idx) => _buildMediaSlide(
+                            context: context,
+                            colorScheme: colorScheme,
+                            workout: workout,
+                            imageSlides: imageSlides,
+                            showMapSlide: showMapSlide,
+                            idx: idx,
+                          ),
+                        ),
                       if (totalSlides > 1)
                         Positioned(
                           right: 10,
@@ -421,6 +416,64 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
               ),
             ],
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMediaSlide({
+    required BuildContext context,
+    required ColorScheme colorScheme,
+    required Workout workout,
+    required List<LightboxImageItem> imageSlides,
+    required bool showMapSlide,
+    required int idx,
+  }) {
+    if (showMapSlide && idx == 0) {
+      return IgnorePointer(
+        child: WorkoutDetailMap(
+          workout: workout,
+          mapPadding: const EdgeInsets.all(20),
+          interactive: false,
+        ),
+      );
+    }
+    final imgIndex = showMapSlide ? idx - 1 : idx;
+    final item = imageSlides[imgIndex];
+    return GestureDetector(
+      onTap: () => ImageLightboxScreen.open(
+        context,
+        images: imageSlides,
+        initialIndex: imgIndex,
+      ),
+      child: Image.network(
+        item.url,
+        headers: item.headers,
+        width: double.infinity,
+        height: 220,
+        fit: BoxFit.cover,
+        gaplessPlayback: true,
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Container(
+            width: double.infinity,
+            height: 220,
+            color: colorScheme.surfaceContainerHighest,
+            child: const Center(
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+          );
+        },
+        errorBuilder: (_, __, ___) => Container(
+          width: double.infinity,
+          height: 220,
+          color: colorScheme.surfaceContainerHighest,
+          child: Center(
+            child: Icon(
+              Icons.broken_image_outlined,
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
         ),
       ),
     );

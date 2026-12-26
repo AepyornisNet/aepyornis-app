@@ -34,9 +34,16 @@ abstract class StatisticData with _$StatisticData {
     int? workouts,
     @JsonKey(name: 'duration_seconds') double? durationSeconds,
     double? distance,
+    double? up,
+    double? down,
+    int? repetitions,
+    double? weight,
     @JsonKey(name: 'average_speed') double? averageSpeed,
     @JsonKey(name: 'average_speed_no_pause') double? averageSpeedNoPause,
     @JsonKey(name: 'max_speed') double? maxSpeed,
+    @JsonKey(name: 'average_heart_rate') double? averageHeartRate,
+    @JsonKey(name: 'average_power') double? averagePower,
+    @JsonKey(name: 'average_cadence') double? averageCadence,
     double? duration,
   }) = _StatisticData;
 

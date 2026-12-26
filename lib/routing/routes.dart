@@ -40,6 +40,10 @@ abstract final class Routes {
       '/people/profile?handle=${Uri.encodeComponent(handle)}';
   static const userProfileBase = '/people/profile';
   static const measurements = '/measurements';
+  static const equipment = '/equipment';
+  static const equipmentCreate = '/equipment/create';
+  static String equipmentDetail(int id) => '$equipment/$id';
+  static String equipmentEdit(int id) => '$equipment/$id/edit';
   static const routeSegments = '/route-segments';
   static String routeSegmentDetail(int id) => '$routeSegments/$id';
   static const notifications = '/notifications';

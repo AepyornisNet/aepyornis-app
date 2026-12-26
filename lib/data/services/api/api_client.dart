@@ -20,6 +20,8 @@ import 'package:aepyornis_app/domain/models/route_segment/route_segment_map.dart
 import 'package:aepyornis_app/domain/models/social/activitypub_profile_summary.dart';
 import 'package:aepyornis_app/domain/models/social/following_entry.dart';
 import 'package:aepyornis_app/domain/models/social/profile_block.dart';
+import 'package:aepyornis_app/domain/models/statistics/heatmap_track.dart';
+import 'package:aepyornis_app/domain/models/statistics/statistics_insights.dart';
 import 'package:aepyornis_app/domain/models/statistics/statistics_response.dart';
 import 'package:aepyornis_app/domain/models/statistics/totals.dart';
 import 'package:aepyornis_app/domain/models/user/user.dart';
@@ -511,33 +513,6 @@ class ApiClient {
     }
   }
 
-  Future<Result<String>> refreshWorkouts() async {
-    try {
-      final response = await _post(
-        _url('/api/v2/profile/refresh-workouts'),
-        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
-        body: jsonEncode({}),
-      );
-      if (response.statusCode == 200) {
-        final json = jsonDecode(utf8.decode(response.bodyBytes));
-        final results = json is Map<String, dynamic> ? json['results'] : null;
-        final msg = results is Map<String, dynamic>
-            ? (results['message'] as String?) ?? ''
-            : '';
-        return Success(msg);
-      } else if (response.statusCode == 401 || response.statusCode == 403) {
-        return _apiErrorFromResponse(
-          response,
-          fallbackMessage: 'Unauthorized',
-        );
-      } else {
-        return _apiErrorFromResponse(response);
-      }
-    } on Exception catch (e) {
-      return Failure(e);
-    }
-  }
-
   Future<Result<Workout>> uploadWorkoutFile({
     required List<int> bytes,
     required String filename,
@@ -733,11 +708,17 @@ class ApiClient {
   Future<Result<StatisticsResponse>> getStatistics({
     String? since,
     String? per,
+    String? workoutType,
   }) async {
     try {
       final queryParams = <String, String>{};
       if (since != null && since.isNotEmpty) queryParams['since'] = since;
       if (per != null && per.isNotEmpty) queryParams['per'] = per;
+      if (workoutType != null &&
+          workoutType.isNotEmpty &&
+          workoutType != 'all') {
+        queryParams['workout_type'] = workoutType;
+      }
 
       final uri = _url('/api/v2/statistics').replace(
           queryParameters: queryParams.isNotEmpty ? queryParams : null);
@@ -758,6 +739,105 @@ class ApiClient {
           }
         }
         return Failure(HttpException("Invalid response structure"));
+      } else {
+        return _apiErrorFromResponse(response);
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<StatisticsInsights>> getStatisticsInsights({
+    String? since,
+    String? workoutType,
+  }) async {
+    try {
+      final queryParams = <String, String>{};
+      if (since != null && since.isNotEmpty) queryParams['since'] = since;
+      if (workoutType != null &&
+          workoutType.isNotEmpty &&
+          workoutType != 'all') {
+        queryParams['workout_type'] = workoutType;
+      }
+
+      final uri = _url('/api/v2/statistics/insights').replace(
+        queryParameters: queryParams.isNotEmpty ? queryParams : null,
+      );
+      final response = await _get(uri);
+
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<StatisticsInsights, dynamic>(
+            decoded,
+            (json) => StatisticsInsights.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid insights response structure'));
+      } else {
+        return _apiErrorFromResponse(response);
+      }
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<List<HeatmapTrack>>> getWorkoutTracks({
+    String? type,
+    String? subType,
+    String? since,
+    bool includeIndoor = false,
+  }) async {
+    try {
+      final queryParams = <String, String>{};
+      if (type != null && type.isNotEmpty && type != 'all') {
+        queryParams['type'] = type;
+      }
+      if (subType != null && subType.isNotEmpty) {
+        queryParams['sub_type'] = subType;
+      }
+      if (since != null && since.isNotEmpty) {
+        queryParams['since'] = since;
+      }
+      if (includeIndoor) {
+        queryParams['include_indoor'] = 'true';
+      }
+
+      final uri = _url('/api/v2/workouts/tracks').replace(
+        queryParameters: queryParams.isNotEmpty ? queryParams : null,
+      );
+      final response = await _get(uri);
+
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse =
+              ApiResponse.fromJson<List<HeatmapTrack>, List<dynamic>>(
+            decoded,
+            (results) => results
+                .whereType<Map<String, dynamic>>()
+                .map(HeatmapTrack.fromJson)
+                .toList(),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        } else if (decoded is List) {
+          return Success(
+            decoded
+                .whereType<Map<String, dynamic>>()
+                .map(HeatmapTrack.fromJson)
+                .toList(),
+          );
+        }
+        return Failure(HttpException('Invalid workout tracks response'));
       } else {
         return _apiErrorFromResponse(response);
       }
@@ -1020,6 +1100,102 @@ class ApiClient {
         }
       }
       return Success([]);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Equipment>> getEquipmentById(int id) async {
+    try {
+      final response = await _get(_url('/api/v2/equipment/$id'));
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<Equipment, dynamic>(
+            decoded,
+            (json) => Equipment.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid equipment payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Equipment>> createEquipment(
+      Map<String, dynamic> payload) async {
+    try {
+      final response = await _post(
+        _url('/api/v2/equipment'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<Equipment, dynamic>(
+            decoded,
+            (json) => Equipment.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid equipment payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<Equipment>> updateEquipment(
+    int id,
+    Map<String, dynamic> payload,
+  ) async {
+    try {
+      final response = await _put(
+        _url('/api/v2/equipment/$id'),
+        extraHeaders: {HttpHeaders.contentTypeHeader: 'application/json'},
+        body: jsonEncode(payload),
+      );
+      if (response.statusCode == 200) {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) {
+          final apiResponse = ApiResponse.fromJson<Equipment, dynamic>(
+            decoded,
+            (json) => Equipment.fromJson(json as Map<String, dynamic>),
+          );
+          try {
+            return Success(apiResponse.getOrThrow());
+          } on Exception catch (e) {
+            return Failure(e);
+          }
+        }
+        return Failure(HttpException('Invalid equipment payload'));
+      }
+      return _apiErrorFromResponse(response);
+    } on Exception catch (e) {
+      return Failure(e);
+    }
+  }
+
+  Future<Result<void>> deleteEquipment(int id) async {
+    try {
+      final response = await _delete(_url('/api/v2/equipment/$id'));
+      if (response.statusCode == 200 || response.statusCode == 204) {
+        return const Success(0);
+      }
+      return _apiErrorFromResponse(response);
     } on Exception catch (e) {
       return Failure(e);
     }

@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/map_data_details/map_data_details.dart';
 import 'package:aepyornis_app/domain/models/map_point/map_point.dart';
+import 'package:aepyornis_app/domain/models/planned_workout/planned_workout.dart';
 import 'package:aepyornis_app/l10n/app_localizations.dart';
 import 'package:aepyornis_app/ui/core/utils/formatters.dart';
 
@@ -13,10 +14,12 @@ class WorkoutDetailChart extends StatefulWidget {
     super.key,
     required this.workoutDetails,
     this.workoutType,
+    this.plannedWorkout,
   });
 
   final MapDataDetails workoutDetails;
   final String? workoutType;
+  final PlannedWorkout? plannedWorkout;
 
   @override
   State<WorkoutDetailChart> createState() => _WorkoutDetailChartState();
@@ -25,6 +28,7 @@ class WorkoutDetailChart extends StatefulWidget {
 class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
   ChartMetricType _selectedMetric = ChartMetricType.speed;
   bool _useDistanceXAxis = false;
+  bool _showTargets = false;
 
   @override
   void initState() {
@@ -174,6 +178,119 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     }
   }
 
+  bool _targetMatchesMetric(String targetType, ChartMetricType metric) {
+    switch (metric) {
+      case ChartMetricType.power:
+        return targetType == 'power';
+      case ChartMetricType.heartRate:
+        return targetType == 'heart-rate' || targetType == 'heart_rate';
+      case ChartMetricType.speed:
+        return targetType == 'speed';
+      case ChartMetricType.cadence:
+        return targetType == 'cadence';
+      case ChartMetricType.elevation:
+        return false;
+    }
+  }
+
+  bool get _hasPlannedTargets {
+    final steps = widget.plannedWorkout?.steps;
+    if (steps == null || steps.isEmpty) return false;
+    return steps.any(
+      (s) =>
+          s.target != null &&
+          s.target!.type != 'open' &&
+          (s.target!.resolvedLow != null || s.target!.resolvedHigh != null) &&
+          s.startIndex != null &&
+          s.endIndex != null,
+    );
+  }
+
+  double? _convertTargetBound(
+    PlannedWorkoutTarget target,
+    double? value,
+    String speedUnit,
+  ) {
+    if (value == null || !value.isFinite) return null;
+    if (target.type == 'speed' || target.resolvedUnit == 'm_s') {
+      if (value <= 0) return null;
+      return convertSpeedOrPace(
+        value,
+        workoutType: widget.workoutType,
+        speedUnit: speedUnit,
+      );
+    }
+    return value;
+  }
+
+  ({List<FlSpot> lowSpots, List<FlSpot> highSpots}) _buildTargetBandSpots({
+    required List<MapPoint> points,
+    required bool useDist,
+    required String speedUnit,
+    required double fallbackMin,
+    required double fallbackMax,
+  }) {
+    final steps = widget.plannedWorkout?.steps;
+    if (!_showTargets || steps == null || steps.isEmpty || points.isEmpty) {
+      return (lowSpots: const [], highSpots: const []);
+    }
+
+    final lowSpots = <FlSpot>[];
+    final highSpots = <FlSpot>[];
+
+    for (final step in steps) {
+      final target = step.target;
+      if (target == null ||
+          !_targetMatchesMetric(target.type, _selectedMetric)) {
+        continue;
+      }
+      final startIdx = step.startIndex;
+      final endIdx = step.endIndex;
+      if (startIdx == null || endIdx == null) continue;
+      final clampedStart = startIdx.clamp(0, points.length - 1);
+      final clampedEnd = endIdx.clamp(0, points.length - 1);
+      if (clampedEnd <= clampedStart) continue;
+
+      final startPt = points[clampedStart];
+      final endPt = points[clampedEnd];
+      final startX = useDist
+          ? (startPt.totalDistance / 1000.0)
+          : (startPt.totalDuration / 1000000000.0 / 60.0);
+      final endX = useDist
+          ? (endPt.totalDistance / 1000.0)
+          : (endPt.totalDuration / 1000000000.0 / 60.0);
+      if (endX <= startX) continue;
+
+      final cLow = _convertTargetBound(target, target.resolvedLow, speedUnit);
+      final cHigh = _convertTargetBound(target, target.resolvedHigh, speedUnit);
+      if (cLow == null && cHigh == null) continue;
+
+      final double yLow;
+      final double yHigh;
+      if (cLow != null && cHigh != null) {
+        yLow = math.min(cLow, cHigh);
+        yHigh = math.max(cLow, cHigh);
+      } else if (cLow != null) {
+        yLow = cLow;
+        yHigh = math.max(cLow, fallbackMax);
+      } else {
+        yLow = math.min(cHigh!, fallbackMin);
+        yHigh = cHigh;
+      }
+
+      if (lowSpots.isNotEmpty) {
+        lowSpots.add(FlSpot.nullSpot);
+        highSpots.add(FlSpot.nullSpot);
+      }
+      lowSpots.add(FlSpot(startX, yLow));
+      lowSpots.add(FlSpot(endX, yLow));
+      highSpots.add(FlSpot(startX, yHigh));
+      highSpots.add(FlSpot(endX, yHigh));
+    }
+
+    return (lowSpots: lowSpots, highSpots: highSpots);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -229,6 +346,16 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
     // Downsample spots if too large (e.g. > 250 points) for slick performance
     final displaySpots = _downsampleSpots(cleanSpots, targetCount: 250);
 
+    final targetBands = _buildTargetBandSpots(
+      points: points,
+      useDist: useDist,
+      speedUnit: speedUnit,
+      fallbackMin: minVal,
+      fallbackMax: maxVal,
+    );
+    final hasActiveTargetBand =
+        targetBands.lowSpots.isNotEmpty && targetBands.highSpots.isNotEmpty;
+
     final color = _metricColor(_selectedMetric);
     final unit = _metricUnit(_selectedMetric, speedUnit);
     String formatChartVal(double value, {bool includeUnit = true}) {
@@ -249,38 +376,85 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // Metric selector chips
+            // Metric selector chips + optional planned target toggle
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: available.map((type) {
-                  final isSelected = type == _selectedMetric;
-                  final chipColor = _metricColor(type);
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: ChoiceChip(
-                      avatar: Icon(
-                        _metricIcon(type),
-                        size: 16,
-                        color: isSelected ? Colors.white : chipColor,
+                children: [
+                  ...available.map((type) {
+                    final isSelected = type == _selectedMetric;
+                    final chipColor = _metricColor(type);
+                    return Padding(
+                      padding: const EdgeInsets.only(right: 8.0),
+                      child: ChoiceChip(
+                        avatar: Icon(
+                          _metricIcon(type),
+                          size: 16,
+                          color: isSelected ? Colors.white : chipColor,
+                        ),
+                        label: Text(_metricName(type, context)),
+                        selected: isSelected,
+                        selectedColor: chipColor,
+                        labelStyle: TextStyle(
+                          color: isSelected ? Colors.white : null,
+                          fontWeight: isSelected ? FontWeight.bold : null,
+                        ),
+                        onSelected: (selected) {
+                          if (selected) {
+                            setState(() {
+                              _selectedMetric = type;
+                            });
+                          }
+                        },
                       ),
-                      label: Text(_metricName(type, context)),
-                      selected: isSelected,
-                      selectedColor: chipColor,
+                    );
+                  }),
+                  if (_hasPlannedTargets)
+                    FilterChip(
+                      avatar: Icon(
+                        Icons.track_changes_rounded,
+                        size: 16,
+                        color:
+                            _showTargets ? Colors.white : Colors.green.shade700,
+                      ),
+                      label: Text(l10n?.showTargets ?? 'Targets'),
+                      selected: _showTargets,
+                      selectedColor: Colors.green.shade700,
+                      checkmarkColor: Colors.white,
                       labelStyle: TextStyle(
-                        color: isSelected ? Colors.white : null,
-                        fontWeight: isSelected ? FontWeight.bold : null,
+                        color: _showTargets ? Colors.white : null,
+                        fontWeight: _showTargets ? FontWeight.bold : null,
                       ),
                       onSelected: (selected) {
-                        if (selected) {
-                          setState(() {
-                            _selectedMetric = type;
-                          });
-                        }
+                        setState(() {
+                          _showTargets = selected;
+                          if (selected) {
+                            // Auto-switch to a metric that has planned targets if current doesn't
+                            final steps = widget.plannedWorkout?.steps ?? [];
+                            final currentMatches = steps.any(
+                              (s) =>
+                                  s.target != null &&
+                                  _targetMatchesMetric(
+                                      s.target!.type, _selectedMetric),
+                            );
+                            if (!currentMatches) {
+                              for (final candidate in available) {
+                                if (steps.any(
+                                  (s) =>
+                                      s.target != null &&
+                                      _targetMatchesMetric(
+                                          s.target!.type, candidate),
+                                )) {
+                                  _selectedMetric = candidate;
+                                  break;
+                                }
+                              }
+                            }
+                          }
+                        });
                       },
                     ),
-                  );
-                }).toList(),
+                ],
               ),
             ),
             const SizedBox(height: 14),
@@ -384,6 +558,7 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                           touchTooltipData: LineTouchTooltipData(
                             getTooltipItems: (touchedSpots) {
                               return touchedSpots.map((spot) {
+                                if (spot.barIndex != 0) return null;
                                 final xLabel = useDist
                                     ? '${spot.x.toStringAsFixed(2)} km'
                                     : '${spot.x.toStringAsFixed(1)} min';
@@ -399,6 +574,15 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                             },
                           ),
                         ),
+                        betweenBarsData: hasActiveTargetBand
+                            ? [
+                                BetweenBarsData(
+                                  fromIndex: 1,
+                                  toIndex: 2,
+                                  color: Colors.green.withValues(alpha: 0.16),
+                                ),
+                              ]
+                            : const [],
                         lineBarsData: [
                           LineChartBarData(
                             spots: displaySpots,
@@ -408,10 +592,30 @@ class _WorkoutDetailChartState extends State<WorkoutDetailChart> {
                             color: color,
                             dotData: const FlDotData(show: false),
                             belowBarData: BarAreaData(
-                              show: true,
+                              show: !hasActiveTargetBand,
                               color: color.withValues(alpha: 0.15),
                             ),
                           ),
+                          if (hasActiveTargetBand) ...[
+                            LineChartBarData(
+                              spots: targetBands.lowSpots,
+                              isCurved: false,
+                              barWidth: 1.2,
+                              dashArray: [4, 4],
+                              color:
+                                  Colors.green.shade700.withValues(alpha: 0.7),
+                              dotData: const FlDotData(show: false),
+                            ),
+                            LineChartBarData(
+                              spots: targetBands.highSpots,
+                              isCurved: false,
+                              barWidth: 1.2,
+                              dashArray: [4, 4],
+                              color:
+                                  Colors.green.shade700.withValues(alpha: 0.7),
+                              dotData: const FlDotData(show: false),
+                            ),
+                          ],
                         ],
                       ),
                     ),

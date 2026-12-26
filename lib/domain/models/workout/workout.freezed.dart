@@ -68,6 +68,12 @@ mixin _$Workout {
   bool get hasFile;
   @JsonKey(name: 'has_tracks')
   bool get hasTracks;
+  @JsonKey(name: 'store_original_file')
+  bool get storeOriginalFile;
+  @JsonKey(name: 'metric_preferences')
+  Map<String, dynamic>? get metricPreferences;
+  @JsonKey(name: 'planned_workout')
+  PlannedWorkout? get plannedWorkout;
   @JsonKey(name: 'activity_pub_published')
   bool get activityPubPublished;
   @JsonKey(name: 'is_remote')
@@ -176,6 +182,12 @@ mixin _$Workout {
                 other.hasFile == _this.hasFile) &&
             (identical(other.hasTracks, _this.hasTracks) ||
                 other.hasTracks == _this.hasTracks) &&
+            (identical(other.storeOriginalFile, _this.storeOriginalFile) ||
+                other.storeOriginalFile == _this.storeOriginalFile) &&
+            const DeepCollectionEquality()
+                .equals(other.metricPreferences, _this.metricPreferences) &&
+            (identical(other.plannedWorkout, _this.plannedWorkout) ||
+                other.plannedWorkout == _this.plannedWorkout) &&
             (identical(other.activityPubPublished, _this.activityPubPublished) ||
                 other.activityPubPublished == _this.activityPubPublished) &&
             (identical(other.isRemote, _this.isRemote) ||
@@ -218,10 +230,8 @@ mixin _$Workout {
                 other.maxHeartRate == _this.maxHeartRate) &&
             (identical(other.averagePower, _this.averagePower) ||
                 other.averagePower == _this.averagePower) &&
-            (identical(other.maxPower, _this.maxPower) ||
-                other.maxPower == _this.maxPower) &&
-            (identical(other.likedByMe, _this.likedByMe) ||
-                other.likedByMe == _this.likedByMe) &&
+            (identical(other.maxPower, _this.maxPower) || other.maxPower == _this.maxPower) &&
+            (identical(other.likedByMe, _this.likedByMe) || other.likedByMe == _this.likedByMe) &&
             (identical(other.likesCount, _this.likesCount) || other.likesCount == _this.likesCount) &&
             (identical(other.repliesCount, _this.repliesCount) || other.repliesCount == _this.repliesCount) &&
             const DeepCollectionEquality().equals(other.recentLikes, _this.recentLikes) &&
@@ -256,6 +266,9 @@ mixin _$Workout {
       _this.locked,
       _this.hasFile,
       _this.hasTracks,
+      _this.storeOriginalFile,
+      const DeepCollectionEquality().hash(_this.metricPreferences),
+      _this.plannedWorkout,
       _this.activityPubPublished,
       _this.isRemote,
       _this.remoteUrl,
@@ -292,7 +305,7 @@ mixin _$Workout {
   @override
   String toString() {
     final _this = this as Workout;
-    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, activityPubPublished: ${_this.activityPubPublished}, isRemote: ${_this.isRemote}, remoteUrl: ${_this.remoteUrl}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, routeSegmentMatches: ${_this.routeSegmentMatches}, attachments: ${_this.attachments})';
+    return 'Workout(id: ${_this.id}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt}, userID: ${_this.userID}, user: ${_this.user}, date: ${_this.date}, dirty: ${_this.dirty}, equipment: ${_this.equipment}, data: ${_this.data}, name: ${_this.name}, notes: ${_this.notes}, publicUUID: ${_this.publicUUID}, customType: ${_this.customType}, subType: ${_this.subType}, type: ${_this.type}, visibility: ${_this.visibility}, locked: ${_this.locked}, hasFile: ${_this.hasFile}, hasTracks: ${_this.hasTracks}, storeOriginalFile: ${_this.storeOriginalFile}, metricPreferences: ${_this.metricPreferences}, plannedWorkout: ${_this.plannedWorkout}, activityPubPublished: ${_this.activityPubPublished}, isRemote: ${_this.isRemote}, remoteUrl: ${_this.remoteUrl}, addressString: ${_this.addressString}, totalDistance: ${_this.totalDistance}, totalDuration: ${_this.totalDuration}, pauseDuration: ${_this.pauseDuration}, totalWeight: ${_this.totalWeight}, totalRepetitions: ${_this.totalRepetitions}, totalUp: ${_this.totalUp}, totalDown: ${_this.totalDown}, averageSpeed: ${_this.averageSpeed}, averageSpeedNoPause: ${_this.averageSpeedNoPause}, maxSpeed: ${_this.maxSpeed}, minElevation: ${_this.minElevation}, maxElevation: ${_this.maxElevation}, averageCadence: ${_this.averageCadence}, maxCadence: ${_this.maxCadence}, averageHeartRate: ${_this.averageHeartRate}, maxHeartRate: ${_this.maxHeartRate}, averagePower: ${_this.averagePower}, maxPower: ${_this.maxPower}, likedByMe: ${_this.likedByMe}, likesCount: ${_this.likesCount}, repliesCount: ${_this.repliesCount}, recentLikes: ${_this.recentLikes}, intervalBests: ${_this.intervalBests}, climbs: ${_this.climbs}, routeSegmentMatches: ${_this.routeSegmentMatches}, attachments: ${_this.attachments})';
   }
 }
 
@@ -321,6 +334,10 @@ abstract mixin class $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'locked') bool locked,
       @JsonKey(name: 'has_file') bool hasFile,
       @JsonKey(name: 'has_tracks') bool hasTracks,
+      @JsonKey(name: 'store_original_file') bool storeOriginalFile,
+      @JsonKey(name: 'metric_preferences')
+      Map<String, dynamic>? metricPreferences,
+      @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
       @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
       @JsonKey(name: 'is_remote') bool isRemote,
       @JsonKey(name: 'remote_url') String? remoteUrl,
@@ -355,6 +372,7 @@ abstract mixin class $WorkoutCopyWith<$Res> {
 
   $UserSummaryCopyWith<$Res>? get user;
   $MapDataCopyWith<$Res>? get data;
+  $PlannedWorkoutCopyWith<$Res>? get plannedWorkout;
 }
 
 /// @nodoc
@@ -388,6 +406,9 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
     Object? locked = null,
     Object? hasFile = null,
     Object? hasTracks = null,
+    Object? storeOriginalFile = null,
+    Object? metricPreferences = freezed,
+    Object? plannedWorkout = freezed,
     Object? activityPubPublished = null,
     Object? isRemote = null,
     Object? remoteUrl = freezed,
@@ -496,6 +517,18 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
           ? _self.hasTracks
           : hasTracks // ignore: cast_nullable_to_non_nullable
               as bool,
+      storeOriginalFile: null == storeOriginalFile
+          ? _self.storeOriginalFile
+          : storeOriginalFile // ignore: cast_nullable_to_non_nullable
+              as bool,
+      metricPreferences: freezed == metricPreferences
+          ? _self.metricPreferences
+          : metricPreferences // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
+      plannedWorkout: freezed == plannedWorkout
+          ? _self.plannedWorkout
+          : plannedWorkout // ignore: cast_nullable_to_non_nullable
+              as PlannedWorkout?,
       activityPubPublished: null == activityPubPublished
           ? _self.activityPubPublished
           : activityPubPublished // ignore: cast_nullable_to_non_nullable
@@ -646,6 +679,20 @@ class _$WorkoutCopyWithImpl<$Res> implements $WorkoutCopyWith<$Res> {
       return _then(_self.copyWith(data: value));
     });
   }
+
+  /// Create a copy of Workout
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PlannedWorkoutCopyWith<$Res>? get plannedWorkout {
+    if (_self.plannedWorkout == null) {
+      return null;
+    }
+
+    return $PlannedWorkoutCopyWith<$Res>(_self.plannedWorkout!, (value) {
+      return _then(_self.copyWith(plannedWorkout: value));
+    });
+  }
 }
 
 /// Adds pattern-matching-related methods to [Workout].
@@ -761,6 +808,10 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'store_original_file') bool storeOriginalFile,
+            @JsonKey(name: 'metric_preferences')
+            Map<String, dynamic>? metricPreferences,
+            @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
             @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
             @JsonKey(name: 'is_remote') bool isRemote,
             @JsonKey(name: 'remote_url') String? remoteUrl,
@@ -819,6 +870,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.storeOriginalFile,
+            _that.metricPreferences,
+            _that.plannedWorkout,
             _that.activityPubPublished,
             _that.isRemote,
             _that.remoteUrl,
@@ -889,6 +943,10 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'store_original_file') bool storeOriginalFile,
+            @JsonKey(name: 'metric_preferences')
+            Map<String, dynamic>? metricPreferences,
+            @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
             @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
             @JsonKey(name: 'is_remote') bool isRemote,
             @JsonKey(name: 'remote_url') String? remoteUrl,
@@ -946,6 +1004,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.storeOriginalFile,
+            _that.metricPreferences,
+            _that.plannedWorkout,
             _that.activityPubPublished,
             _that.isRemote,
             _that.remoteUrl,
@@ -1015,6 +1076,10 @@ extension WorkoutPatterns on Workout {
             @JsonKey(name: 'locked') bool locked,
             @JsonKey(name: 'has_file') bool hasFile,
             @JsonKey(name: 'has_tracks') bool hasTracks,
+            @JsonKey(name: 'store_original_file') bool storeOriginalFile,
+            @JsonKey(name: 'metric_preferences')
+            Map<String, dynamic>? metricPreferences,
+            @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
             @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
             @JsonKey(name: 'is_remote') bool isRemote,
             @JsonKey(name: 'remote_url') String? remoteUrl,
@@ -1072,6 +1137,9 @@ extension WorkoutPatterns on Workout {
             _that.locked,
             _that.hasFile,
             _that.hasTracks,
+            _that.storeOriginalFile,
+            _that.metricPreferences,
+            _that.plannedWorkout,
             _that.activityPubPublished,
             _that.isRemote,
             _that.remoteUrl,
@@ -1131,6 +1199,10 @@ class _Workout implements Workout {
       @JsonKey(name: 'locked') this.locked = false,
       @JsonKey(name: 'has_file') this.hasFile = false,
       @JsonKey(name: 'has_tracks') this.hasTracks = false,
+      @JsonKey(name: 'store_original_file') this.storeOriginalFile = true,
+      @JsonKey(name: 'metric_preferences')
+      Map<String, dynamic>? metricPreferences,
+      @JsonKey(name: 'planned_workout') this.plannedWorkout,
       @JsonKey(name: 'activity_pub_published')
       this.activityPubPublished = false,
       @JsonKey(name: 'is_remote') this.isRemote = false,
@@ -1165,6 +1237,7 @@ class _Workout implements Workout {
       List<Map<String, dynamic>> routeSegmentMatches = const [],
       List<WorkoutAttachment> attachments = const []})
       : _equipment = equipment,
+        _metricPreferences = metricPreferences,
         _recentLikes = recentLikes,
         _intervalBests = intervalBests,
         _climbs = climbs,
@@ -1253,6 +1326,24 @@ class _Workout implements Workout {
   @override
   @JsonKey(name: 'has_tracks')
   final bool hasTracks;
+  @override
+  @JsonKey(name: 'store_original_file')
+  final bool storeOriginalFile;
+  final Map<String, dynamic>? _metricPreferences;
+  @override
+  @JsonKey(name: 'metric_preferences')
+  Map<String, dynamic>? get metricPreferences {
+    final value = _metricPreferences;
+    if (value == null) return null;
+    if (_metricPreferences is EqualUnmodifiableMapView)
+      return _metricPreferences;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(value);
+  }
+
+  @override
+  @JsonKey(name: 'planned_workout')
+  final PlannedWorkout? plannedWorkout;
   @override
   @JsonKey(name: 'activity_pub_published')
   final bool activityPubPublished;
@@ -1420,6 +1511,12 @@ class _Workout implements Workout {
             (identical(other.hasFile, hasFile) || other.hasFile == hasFile) &&
             (identical(other.hasTracks, hasTracks) ||
                 other.hasTracks == hasTracks) &&
+            (identical(other.storeOriginalFile, storeOriginalFile) ||
+                other.storeOriginalFile == storeOriginalFile) &&
+            const DeepCollectionEquality()
+                .equals(other.metricPreferences, _metricPreferences) &&
+            (identical(other.plannedWorkout, plannedWorkout) ||
+                other.plannedWorkout == plannedWorkout) &&
             (identical(other.activityPubPublished, activityPubPublished) ||
                 other.activityPubPublished == activityPubPublished) &&
             (identical(other.isRemote, isRemote) ||
@@ -1504,6 +1601,9 @@ class _Workout implements Workout {
       locked,
       hasFile,
       hasTracks,
+      storeOriginalFile,
+      const DeepCollectionEquality().hash(_metricPreferences),
+      plannedWorkout,
       activityPubPublished,
       isRemote,
       remoteUrl,
@@ -1539,7 +1639,7 @@ class _Workout implements Workout {
 
   @override
   String toString() {
-    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, activityPubPublished: $activityPubPublished, isRemote: $isRemote, remoteUrl: $remoteUrl, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, routeSegmentMatches: $routeSegmentMatches, attachments: $attachments)';
+    return 'Workout(id: $id, createdAt: $createdAt, updatedAt: $updatedAt, userID: $userID, user: $user, date: $date, dirty: $dirty, equipment: $equipment, data: $data, name: $name, notes: $notes, publicUUID: $publicUUID, customType: $customType, subType: $subType, type: $type, visibility: $visibility, locked: $locked, hasFile: $hasFile, hasTracks: $hasTracks, storeOriginalFile: $storeOriginalFile, metricPreferences: $metricPreferences, plannedWorkout: $plannedWorkout, activityPubPublished: $activityPubPublished, isRemote: $isRemote, remoteUrl: $remoteUrl, addressString: $addressString, totalDistance: $totalDistance, totalDuration: $totalDuration, pauseDuration: $pauseDuration, totalWeight: $totalWeight, totalRepetitions: $totalRepetitions, totalUp: $totalUp, totalDown: $totalDown, averageSpeed: $averageSpeed, averageSpeedNoPause: $averageSpeedNoPause, maxSpeed: $maxSpeed, minElevation: $minElevation, maxElevation: $maxElevation, averageCadence: $averageCadence, maxCadence: $maxCadence, averageHeartRate: $averageHeartRate, maxHeartRate: $maxHeartRate, averagePower: $averagePower, maxPower: $maxPower, likedByMe: $likedByMe, likesCount: $likesCount, repliesCount: $repliesCount, recentLikes: $recentLikes, intervalBests: $intervalBests, climbs: $climbs, routeSegmentMatches: $routeSegmentMatches, attachments: $attachments)';
   }
 }
 
@@ -1569,6 +1669,10 @@ abstract mixin class _$WorkoutCopyWith<$Res> implements $WorkoutCopyWith<$Res> {
       @JsonKey(name: 'locked') bool locked,
       @JsonKey(name: 'has_file') bool hasFile,
       @JsonKey(name: 'has_tracks') bool hasTracks,
+      @JsonKey(name: 'store_original_file') bool storeOriginalFile,
+      @JsonKey(name: 'metric_preferences')
+      Map<String, dynamic>? metricPreferences,
+      @JsonKey(name: 'planned_workout') PlannedWorkout? plannedWorkout,
       @JsonKey(name: 'activity_pub_published') bool activityPubPublished,
       @JsonKey(name: 'is_remote') bool isRemote,
       @JsonKey(name: 'remote_url') String? remoteUrl,
@@ -1605,6 +1709,8 @@ abstract mixin class _$WorkoutCopyWith<$Res> implements $WorkoutCopyWith<$Res> {
   $UserSummaryCopyWith<$Res>? get user;
   @override
   $MapDataCopyWith<$Res>? get data;
+  @override
+  $PlannedWorkoutCopyWith<$Res>? get plannedWorkout;
 }
 
 /// @nodoc
@@ -1638,6 +1744,9 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
     Object? locked = null,
     Object? hasFile = null,
     Object? hasTracks = null,
+    Object? storeOriginalFile = null,
+    Object? metricPreferences = freezed,
+    Object? plannedWorkout = freezed,
     Object? activityPubPublished = null,
     Object? isRemote = null,
     Object? remoteUrl = freezed,
@@ -1746,6 +1855,18 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
           ? _self.hasTracks
           : hasTracks // ignore: cast_nullable_to_non_nullable
               as bool,
+      storeOriginalFile: null == storeOriginalFile
+          ? _self.storeOriginalFile
+          : storeOriginalFile // ignore: cast_nullable_to_non_nullable
+              as bool,
+      metricPreferences: freezed == metricPreferences
+          ? _self._metricPreferences
+          : metricPreferences // ignore: cast_nullable_to_non_nullable
+              as Map<String, dynamic>?,
+      plannedWorkout: freezed == plannedWorkout
+          ? _self.plannedWorkout
+          : plannedWorkout // ignore: cast_nullable_to_non_nullable
+              as PlannedWorkout?,
       activityPubPublished: null == activityPubPublished
           ? _self.activityPubPublished
           : activityPubPublished // ignore: cast_nullable_to_non_nullable
@@ -1894,6 +2015,20 @@ class __$WorkoutCopyWithImpl<$Res> implements _$WorkoutCopyWith<$Res> {
 
     return $MapDataCopyWith<$Res>(_self.data!, (value) {
       return _then(_self.copyWith(data: value));
+    });
+  }
+
+  /// Create a copy of Workout
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $PlannedWorkoutCopyWith<$Res>? get plannedWorkout {
+    if (_self.plannedWorkout == null) {
+      return null;
+    }
+
+    return $PlannedWorkoutCopyWith<$Res>(_self.plannedWorkout!, (value) {
+      return _then(_self.copyWith(plannedWorkout: value));
     });
   }
 }

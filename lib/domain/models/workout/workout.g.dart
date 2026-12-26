@@ -33,6 +33,12 @@ _Workout _$WorkoutFromJson(Map<String, dynamic> json) => _Workout(
       locked: json['locked'] as bool? ?? false,
       hasFile: json['has_file'] as bool? ?? false,
       hasTracks: json['has_tracks'] as bool? ?? false,
+      storeOriginalFile: json['store_original_file'] as bool? ?? true,
+      metricPreferences: json['metric_preferences'] as Map<String, dynamic>?,
+      plannedWorkout: json['planned_workout'] == null
+          ? null
+          : PlannedWorkout.fromJson(
+              json['planned_workout'] as Map<String, dynamic>),
       activityPubPublished: json['activity_pub_published'] as bool? ?? false,
       isRemote: json['is_remote'] as bool? ?? false,
       remoteUrl: json['remote_url'] as String?,
@@ -102,6 +108,9 @@ Map<String, dynamic> _$WorkoutToJson(_Workout instance) => <String, dynamic>{
       'locked': instance.locked,
       'has_file': instance.hasFile,
       'has_tracks': instance.hasTracks,
+      'store_original_file': instance.storeOriginalFile,
+      'metric_preferences': instance.metricPreferences,
+      'planned_workout': instance.plannedWorkout,
       'activity_pub_published': instance.activityPubPublished,
       'is_remote': instance.isRemote,
       'remote_url': instance.remoteUrl,

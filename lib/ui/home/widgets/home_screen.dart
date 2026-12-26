@@ -306,6 +306,9 @@ class _HomeScreenState extends State<HomeScreen>
 
                         final workout = vm.workouts[index];
                         return WorkoutFeedCard(
+                          key: ValueKey(
+                            'home_feed_card_${workout.publicUUID ?? workout.id ?? index}',
+                          ),
                           workout: workout,
                           isOwnWorkout: vm.isOwnWorkout(workout),
                           resolveUrl: vm.resolveUrl,

@@ -224,11 +224,6 @@ class AuthRepositoryRemote extends AuthRepository {
     return res;
   }
 
-  @override
-  Future<Result<String>> refreshWorkouts() {
-    return _apiClient.refreshWorkouts();
-  }
-
   Future<bool> _fetchUser() async {
     final result = await _apiClient.whoAmI();
 
