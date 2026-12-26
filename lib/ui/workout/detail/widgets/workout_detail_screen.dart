@@ -343,6 +343,7 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
     ];
 
     return DefaultTabController(
+      key: ValueKey('workout_detail_tabs_${workout.id}_${tabs.length}'),
       length: tabs.length,
       child: NestedScrollView(
         headerSliverBuilder: (context, innerBoxIsScrolled) => [

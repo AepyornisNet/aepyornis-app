@@ -315,6 +315,7 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
                           colorScheme: colorScheme,
                           workout: workout,
                           imageSlides: imageSlides,
+                          hasRouteImage: routeImageUrl != null,
                           showMapSlide: showMapSlide,
                           idx: 0,
                         )
@@ -332,6 +333,7 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
                             colorScheme: colorScheme,
                             workout: workout,
                             imageSlides: imageSlides,
+                            hasRouteImage: routeImageUrl != null,
                             showMapSlide: showMapSlide,
                             idx: idx,
                           ),
@@ -426,6 +428,7 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
     required ColorScheme colorScheme,
     required Workout workout,
     required List<LightboxImageItem> imageSlides,
+    required bool hasRouteImage,
     required bool showMapSlide,
     required int idx,
   }) {
@@ -440,12 +443,17 @@ class _WorkoutFeedCardState extends State<WorkoutFeedCard> {
     }
     final imgIndex = showMapSlide ? idx - 1 : idx;
     final item = imageSlides[imgIndex];
+    final isRouteImageSlide = hasRouteImage && imgIndex == 0;
     return GestureDetector(
-      onTap: () => ImageLightboxScreen.open(
-        context,
-        images: imageSlides,
-        initialIndex: imgIndex,
-      ),
+      onTap: isRouteImageSlide
+          ? (workout.id != null
+              ? () => context.push(Routes.workoutWithId(workout.id!))
+              : null)
+          : () => ImageLightboxScreen.open(
+                context,
+                images: imageSlides,
+                initialIndex: imgIndex,
+              ),
       child: Image.network(
         item.url,
         headers: item.headers,

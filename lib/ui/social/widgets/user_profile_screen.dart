@@ -142,6 +142,7 @@ class _UserProfileScreenState extends State<UserProfileScreen> {
                       ),
                     )
                   : DefaultTabController(
+                      key: ValueKey('user_profile_tabs_$tabCount'),
                       length: tabCount,
                       child: Builder(
                         builder: (tabContext) => NestedScrollView(
