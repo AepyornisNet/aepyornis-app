@@ -107,7 +107,7 @@ class _WorkoutDetailMapState extends State<WorkoutDetailMap> {
 
   CameraUpdate? _buildCameraUpdate() {
     if (_points.isNotEmpty) {
-      return CameraUpdate.points(_points, padding: widget.mapPadding);
+      return CameraUpdate.points(_points, margin: widget.mapPadding);
     }
     if (_center != null) {
       return CameraUpdate.position(center: _center, zoom: 14.0);

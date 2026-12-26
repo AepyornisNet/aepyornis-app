@@ -67,7 +67,7 @@ class _HeatmapViewState extends State<HeatmapView> {
     if (pts.isEmpty) return;
 
     await controller.animateCamera(
-      CameraUpdate.points(pts, padding: const EdgeInsets.all(48)),
+      CameraUpdate.points(pts, margin: const EdgeInsets.all(48)),
       animation: const CameraAnimation.ease(
         duration: Duration(milliseconds: 500),
       ),

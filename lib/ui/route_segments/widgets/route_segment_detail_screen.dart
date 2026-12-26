@@ -1111,7 +1111,7 @@ class _SegmentPreviewMap extends StatelessWidget {
         style: _mapStyleFromUrl(styleUrl),
         initCamera: CameraUpdate.points(
           points,
-          padding: const EdgeInsets.all(28),
+          margin: const EdgeInsets.all(28),
         ),
       ),
       layers: [

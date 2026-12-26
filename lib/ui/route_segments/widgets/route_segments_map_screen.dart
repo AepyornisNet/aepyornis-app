@@ -63,7 +63,7 @@ class _RouteSegmentsMapScreenState extends State<RouteSegmentsMapScreen> {
     if (allPts.isEmpty) return;
 
     await controller.animateCamera(
-      CameraUpdate.points(allPts, padding: const EdgeInsets.all(48)),
+      CameraUpdate.points(allPts, margin: const EdgeInsets.all(48)),
       animation: const CameraAnimation.ease(
         duration: Duration(milliseconds: 500),
       ),
