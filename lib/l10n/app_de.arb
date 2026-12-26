@@ -578,5 +578,12 @@
   "equipmentDeleted": "Ausrüstung gelöscht",
   "purgeMetricsAndFileOnSave": "{metrics} und Originaldatei beim Speichern dauerhaft löschen",
   "purgeFileOnSave": "Originaldatei beim Speichern dauerhaft löschen",
-  "purgeMetricsOnSave": "{metrics}-Daten beim Speichern dauerhaft löschen"
+  "purgeMetricsOnSave": "{metrics}-Daten beim Speichern dauerhaft löschen",
+  "mapColorSolid": "Route",
+  "mapColorGrade": "Steigung",
+  "mapOverlays": "Karten-Overlays",
+  "mapShowSplits": "Distanz-Splits",
+  "mapShowArrows": "Richtungspfeile",
+  "map3DPitch": "3D-Ansicht",
+  "mapShowProfile": "Profil-Slider"
 }

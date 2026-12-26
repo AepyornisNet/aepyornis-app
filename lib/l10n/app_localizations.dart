@@ -3298,6 +3298,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Permanently purge {metrics} data on save'**
   String purgeMetricsOnSave(String metrics);
+
+  /// No description provided for @mapColorSolid.
+  ///
+  /// In en, this message translates to:
+  /// **'Route'**
+  String get mapColorSolid;
+
+  /// No description provided for @mapColorGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get mapColorGrade;
+
+  /// No description provided for @mapOverlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Map overlays'**
+  String get mapOverlays;
+
+  /// No description provided for @mapShowSplits.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance splits'**
+  String get mapShowSplits;
+
+  /// No description provided for @mapShowArrows.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction arrows'**
+  String get mapShowArrows;
+
+  /// No description provided for @map3DPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'3D view'**
+  String get map3DPitch;
+
+  /// No description provided for @mapShowProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile scrubber'**
+  String get mapShowProfile;
 }
 
 class _AppLocalizationsDelegate

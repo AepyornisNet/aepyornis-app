@@ -11,6 +11,7 @@ import 'package:aepyornis_app/ui/workout/detail/widgets/workout_climbs_widget.da
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_chart.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_data.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_detail_map.dart';
+import 'package:aepyornis_app/ui/workout/detail/widgets/workout_map_fullscreen_screen.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_photos_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_planned_widget.dart';
 import 'package:aepyornis_app/ui/workout/detail/widgets/workout_records_widget.dart';
@@ -49,16 +50,18 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
     }
   }
 
-  void _openFullScreenMap(Workout workout) {
+  void _openFullScreenMap(
+    Workout workout, {
+    (int, int)? highlightRange,
+    String? highlightLabel,
+  }) {
     Navigator.of(context, rootNavigator: true).push(
       MaterialPageRoute<void>(
         fullscreenDialog: true,
-        builder: (context) => Scaffold(
-          appBar: AppBar(title: Text(workout.name)),
-          body: WorkoutDetailMap(
-            workout: workout,
-            mapPadding: const EdgeInsets.all(32),
-          ),
+        builder: (context) => WorkoutMapFullscreenScreen(
+          workout: workout,
+          initialHighlightRange: highlightRange,
+          initialHighlightLabel: highlightLabel,
         ),
       ),
     );
@@ -313,6 +316,13 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
         WorkoutPlannedWidget(
           plannedWorkout: workout.plannedWorkout!,
           workoutType: workout.type.value,
+          onSelectStep: showMap
+              ? (range, label) => _openFullScreenMap(
+                    workout,
+                    highlightRange: range,
+                    highlightLabel: label,
+                  )
+              : null,
         ),
       if (showPhotosTab)
         SingleChildScrollView(
@@ -354,10 +364,13 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    WorkoutDetailMap(
-                      workout: workout,
-                      mapPadding: const EdgeInsets.all(24),
-                      interactive: false,
+                    GestureDetector(
+                      onTap: () => _openFullScreenMap(workout),
+                      child: WorkoutDetailMap(
+                        workout: workout,
+                        mapPadding: const EdgeInsets.all(24),
+                        interactive: false,
+                      ),
                     ),
                     Positioned(
                       right: 12,
@@ -432,6 +445,13 @@ class _WorkoutDetailScreenState extends State<WorkoutDetailScreen> {
         WorkoutClimbsWidget(
           workout: workout,
           workoutDetails: details,
+          onSelectClimb: workout.hasGeoInfo
+              ? (range, label) => _openFullScreenMap(
+                    workout,
+                    highlightRange: range,
+                    highlightLabel: label,
+                  )
+              : null,
         ),
         WorkoutRecordsWidget(
           workout: workout,

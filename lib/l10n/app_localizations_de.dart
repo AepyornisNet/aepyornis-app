@@ -1686,4 +1686,25 @@ class AppLocalizationsDe extends AppLocalizations {
   String purgeMetricsOnSave(String metrics) {
     return '$metrics-Daten beim Speichern dauerhaft löschen';
   }
+
+  @override
+  String get mapColorSolid => 'Route';
+
+  @override
+  String get mapColorGrade => 'Steigung';
+
+  @override
+  String get mapOverlays => 'Karten-Overlays';
+
+  @override
+  String get mapShowSplits => 'Distanz-Splits';
+
+  @override
+  String get mapShowArrows => 'Richtungspfeile';
+
+  @override
+  String get map3DPitch => '3D-Ansicht';
+
+  @override
+  String get mapShowProfile => 'Profil-Slider';
 }

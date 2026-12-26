@@ -613,5 +613,12 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mapColorSolid": "Route",
+  "mapColorGrade": "Grade",
+  "mapOverlays": "Map overlays",
+  "mapShowSplits": "Distance splits",
+  "mapShowArrows": "Direction arrows",
+  "map3DPitch": "3D view",
+  "mapShowProfile": "Profile scrubber"
 }

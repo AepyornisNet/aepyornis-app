@@ -8,10 +8,12 @@ class WorkoutPlannedWidget extends StatelessWidget {
     super.key,
     required this.plannedWorkout,
     this.workoutType,
+    this.onSelectStep,
   });
 
   final PlannedWorkout plannedWorkout;
   final String? workoutType;
+  final void Function((int, int) range, String label)? onSelectStep;
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +111,7 @@ class WorkoutPlannedWidget extends StatelessWidget {
               workoutType: workoutType,
               speedUnit: speedUnit,
               l10n: l10n,
+              onSelectStep: onSelectStep,
             ),
           ),
         ),
@@ -381,12 +384,14 @@ class _PlannedStepCard extends StatelessWidget {
     required this.workoutType,
     required this.speedUnit,
     required this.l10n,
+    this.onSelectStep,
   });
 
   final PlannedWorkoutStepExecution step;
   final String? workoutType;
   final String speedUnit;
   final AppLocalizations l10n;
+  final void Function((int, int) range, String label)? onSelectStep;
 
   String _intensityLabel(String intensity) {
     switch (intensity) {
@@ -487,177 +492,192 @@ class _PlannedStepCard extends StatelessWidget {
         step.belowTargetPercent != null ||
         step.aboveTargetPercent != null;
 
+    final canSelect = onSelectStep != null &&
+        step.startIndex != null &&
+        step.endIndex != null &&
+        step.endIndex! > step.startIndex!;
+
     return Card(
       margin: EdgeInsets.zero,
       elevation: 0.5,
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
           color: colorScheme.outlineVariant.withValues(alpha: 0.5),
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 26,
-                  height: 26,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: _intensityColor(step.intensity, colorScheme)
-                        .withValues(alpha: 0.14),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
-                    '${step.index}',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: _intensityColor(step.intensity, colorScheme),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: [
-                      Text(
-                        title,
-                        style: theme.textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      if (hasName && hasIntensity)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: _intensityColor(step.intensity, colorScheme)
-                                .withValues(alpha: 0.12),
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            _intensityLabel(step.intensity!),
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color:
-                                  _intensityColor(step.intensity, colorScheme),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 8,
-                    vertical: 3,
-                  ),
-                  decoration: BoxDecoration(
-                    color: statusColor.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    statusText,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: statusColor,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (step.notes != null && step.notes!.trim().isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                step.notes!.trim(),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: _StepMetricCell(
-                    label: l10n.planned,
-                    value: _formatPlannedAmount(),
-                  ),
-                ),
-                Expanded(
-                  child: _StepMetricCell(
-                    label: l10n.actual,
-                    value: _formatActualAmount(),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                Expanded(
-                  child: _StepMetricCell(
-                    label: l10n.target,
-                    value: targetText,
-                  ),
-                ),
-                Expanded(
-                  child: _StepMetricCell(
-                    label: l10n.actualAvg,
-                    value: actualAvgText,
-                  ),
-                ),
-              ],
-            ),
-            if (step.secondaryTarget != null &&
-                step.secondaryTarget!.type != 'open') ...[
-              const SizedBox(height: 6),
-              Text(
-                '+ ${WorkoutPlannedWidget.formatTarget(
-                  step.secondaryTarget,
-                  l10n: l10n,
-                  speedUnit: speedUnit,
-                  workoutType: workoutType,
-                )}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ],
-            if (hasStepCompliance) ...[
-              const SizedBox(height: 10),
+      child: InkWell(
+        onTap: canSelect
+            ? () => onSelectStep!(
+                  (step.startIndex!, step.endIndex!),
+                  title,
+                )
+            : null,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Row(
                 children: [
+                  Container(
+                    width: 26,
+                    height: 26,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: _intensityColor(step.intensity, colorScheme)
+                          .withValues(alpha: 0.14),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      '${step.index}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: _intensityColor(step.intensity, colorScheme),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
                   Expanded(
-                    child: _ComplianceBar(
-                      belowPercent: step.belowTargetPercent ?? 0,
-                      inPercent: step.inTargetPercent ?? 0,
-                      abovePercent: step.aboveTargetPercent ?? 0,
-                      height: 6,
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          title,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        if (hasName && hasIntensity)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color:
+                                  _intensityColor(step.intensity, colorScheme)
+                                      .withValues(alpha: 0.12),
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              _intensityLabel(step.intensity!),
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: _intensityColor(
+                                    step.intensity, colorScheme),
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    '${(step.inTargetPercent ?? 0).round()}%',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: colorScheme.onSurfaceVariant,
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: statusColor.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Text(
+                      statusText,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: statusColor,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                   ),
                 ],
               ),
+              if (step.notes != null && step.notes!.trim().isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  step.notes!.trim(),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: _StepMetricCell(
+                      label: l10n.planned,
+                      value: _formatPlannedAmount(),
+                    ),
+                  ),
+                  Expanded(
+                    child: _StepMetricCell(
+                      label: l10n.actual,
+                      value: _formatActualAmount(),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: _StepMetricCell(
+                      label: l10n.target,
+                      value: targetText,
+                    ),
+                  ),
+                  Expanded(
+                    child: _StepMetricCell(
+                      label: l10n.actualAvg,
+                      value: actualAvgText,
+                    ),
+                  ),
+                ],
+              ),
+              if (step.secondaryTarget != null &&
+                  step.secondaryTarget!.type != 'open') ...[
+                const SizedBox(height: 6),
+                Text(
+                  '+ ${WorkoutPlannedWidget.formatTarget(
+                    step.secondaryTarget,
+                    l10n: l10n,
+                    speedUnit: speedUnit,
+                    workoutType: workoutType,
+                  )}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
+              if (hasStepCompliance) ...[
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _ComplianceBar(
+                        belowPercent: step.belowTargetPercent ?? 0,
+                        inPercent: step.inTargetPercent ?? 0,
+                        abovePercent: step.aboveTargetPercent ?? 0,
+                        height: 6,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      '${(step.inTargetPercent ?? 0).round()}%',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

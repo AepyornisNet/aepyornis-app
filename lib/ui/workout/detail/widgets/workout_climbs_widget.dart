@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:aepyornis_app/domain/models/map_data_details/map_data_details.dart';
 import 'package:aepyornis_app/domain/models/workout/workout.dart';
+import 'package:aepyornis_app/ui/workout/detail/utils/route_map_helpers.dart';
 
 class WorkoutClimbItem {
   WorkoutClimbItem({
@@ -27,10 +28,12 @@ class WorkoutClimbsWidget extends StatelessWidget {
     super.key,
     required this.workout,
     required this.workoutDetails,
+    this.onSelectClimb,
   });
 
   final Workout workout;
   final MapDataDetails workoutDetails;
+  final void Function((int, int) range, String label)? onSelectClimb;
 
   List<WorkoutClimbItem> _detectClimbsAndDescents() {
     if (workout.climbs.isNotEmpty) {
@@ -209,7 +212,19 @@ class WorkoutClimbsWidget extends StatelessWidget {
                   DataColumn(label: Text('Category')),
                 ],
                 rows: climbs.map((c) {
+                  final label =
+                      c.isClimb ? 'Climb ${c.index}' : 'Descent ${c.index}';
+                  final range = onSelectClimb != null
+                      ? computeSegmentRange(
+                          workoutDetails.points,
+                          c.startDistanceMeters,
+                          c.startDistanceMeters + c.lengthMeters,
+                        )
+                      : null;
                   return DataRow(
+                    onSelectChanged: range != null
+                        ? (_) => onSelectClimb!(range, label)
+                        : null,
                     cells: [
                       DataCell(
                         Row(
@@ -224,9 +239,7 @@ class WorkoutClimbsWidget extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Text(
-                              c.isClimb
-                                  ? 'Climb ${c.index}'
-                                  : 'Descent ${c.index}',
+                              label,
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
                                 color: c.isClimb
